@@ -3,6 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { C, FONT } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D } from "../kit/tres";
+import anioN04 from "../datos/n04-anio.json";
 
 // Miniaturas 1280×720, una por video. Máximo 3–4 palabras, distintas al título, un solo foco visual.
 // Exportar: npx remotion still <id> out/miniaturas/<id>.png
@@ -170,3 +171,26 @@ export const MiniN03: React.FC = () => (
     </AbsoluteFill>
   </FondoNumpy1D>
 );
+
+// Foco: el filtro hecho visible (el gancho del video 4): 365 barras y solo las de más de 30 °C encendidas.
+export const MiniN04: React.FC = () => {
+  const anio = anioN04.anio as number[];
+  const w = 1140;
+  const h = 330;
+  const bw = w / anio.length;
+  const Y = (t: number) => h - (t / 40) * h;
+  return (
+    <FondoNumpy1D>
+      <AbsoluteFill style={{ padding: "150px 70px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, color: C.ink, lineHeight: 1, ...CONTORNO }}>
+          <span style={{ color: C.coral }}>24 DÍAS</span> &gt; 30 °C
+        </div>
+        <svg width={w} height={h + 10} style={{ filter: "drop-shadow(0 10px 0 #0008)" }}>
+          {anio.map((t, i) => (t > 30 ? null : <rect key={i} x={i * bw} y={Y(Math.max(0, t))} width={Math.max(1, bw - 0.5)} height={h - Y(Math.max(0, t))} fill={`${C.blue}55`} />))}
+          {anio.map((t, i) => (t > 30 ? <rect key={`c${i}`} x={i * bw - 3} y={Y(t)} width={9} height={h - Y(t)} rx={2} fill={C.coral} /> : null))}
+          <line x1={0} x2={w} y1={Y(30)} y2={Y(30)} stroke={C.yellow} strokeWidth={5} strokeDasharray="16 12" />
+        </svg>
+      </AbsoluteFill>
+    </FondoNumpy1D>
+  );
+};

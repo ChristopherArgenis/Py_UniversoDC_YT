@@ -174,3 +174,50 @@ Plantilla por video:
 
 **#:** #python #numpy #cienciadedatos #programacion
 **Comentario fijado:** 🧩 Reto: suma los cuadrados de los impares del 1 al 10 en UNA línea y sin for (pista: a % 2). ¿Cuánto te dio? Respóndelo aquí 👇 (el notebook de Colab está en la descripción). La respuesta, en el próximo video.
+
+---
+
+## Numpy 1D · 04 · Máscaras booleanas
+**Título:** Máscaras booleanas en NumPy | Numpy 1D
+**Alternativas:** Filtra datos sin for: máscaras de NumPy | Numpy 1D · Arreglos booleanos y máscaras | Numpy 1D
+**Plantilla:** A (4 bloques + respuesta del reto del video 3)
+**Video:** `out/N04-Mascaras.mp4` (4:13, 1920×1080)
+**Miniatura:** `Mini-N04-Mascaras` → "24 DÍAS > 30 °C" sobre las 365 barras del año con los días de calor en coral (el gancho)
+**Notebook:** Notebook/Numpy-1D/04-mascaras-booleanas.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Descripción:** `videos/n04-mascaras/descripcion.txt`
+
+**Descripción:**
+> Aprende máscaras booleanas en NumPy: filtra, cuenta y cambia datos con condiciones, sin escribir ciclos for.
+> Creas máscaras con comparaciones, las combinas con y, o y no, filtras arreglos, cuentas con sum, mides proporciones con mean y cambias valores con máscaras y np.where.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Numpy-1D/04-mascaras-booleanas.ipynb
+>
+> Video 4 de Numpy 1D, el curso de NumPy desde cero para llegar a Ciencia de Datos. Un año de temperaturas: cuántos días pasaron de 30 grados, cuál fue su promedio y qué días fueron. Tres preguntas, tres líneas, con código real y ejemplos de industria, ciencia y día a día.
+>
+> Capítulos:
+> 00:00 Tres preguntas
+> 00:20 Respuesta del reto
+> 00:36 ¿Qué es una máscara?
+> 00:55 Crear máscaras
+> 01:26 Filtrar con máscaras
+> 01:56 Reducir a respuestas
+> 02:22 Cambiar con máscaras
+> 02:45 Dónde se usa
+> 03:13 Plus: Ciencia de Datos
+> 03:35 Reto y resumen
+> 03:59 Cierre
+>
+> El código está en pantalla desde el minuto 00:55, y completo en el notebook.
+> Reto: de los números del 1 al 50, ¿cuántos son múltiplos de 3 o de 5? Una línea, con máscaras. Respóndelo en los comentarios.
+>
+> Video anterior: Operaciones vectorizadas en NumPy | Numpy 1D
+>
+> Fuentes: documentación oficial de NumPy (numpy.org). Ejemplos simplificados: el año de temperaturas es simulado y los demás datos son inventados.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #numpy #cienciadedatos #programacion
+
+**#:** #python #numpy #cienciadedatos #programacion
+**Comentario fijado:** 🧩 Reto: de los números del 1 al 50, ¿cuántos son múltiplos de 3 o de 5? UNA línea con máscaras. Respóndelo aquí 👇 (el notebook de Colab está en la descripción). La respuesta, en el próximo video.

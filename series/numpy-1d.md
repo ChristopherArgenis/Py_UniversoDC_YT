@@ -21,7 +21,7 @@ que son la base de pandas, Matplotlib y scikit-learn. Cada video sigue el conten
 | 1 | De listas a arreglos \| Numpy 1D | numpy arreglos / numpy array | `01-listas-a-arreglos.ipynb` | renderizado · notebook en main · por publicar |
 | 2 | Índices y cortes en NumPy \| Numpy 1D | numpy índices / slicing numpy | `02-indices-y-cortes.ipynb` | renderizado · por publicar |
 | 3 | Operaciones vectorizadas en NumPy \| Numpy 1D | operaciones vectorizadas numpy | `03-operaciones-vectorizadas.ipynb` | renderizado · por publicar |
-| 4 | Máscaras booleanas en NumPy \| Numpy 1D | máscaras booleanas numpy / filtrar numpy | `04-mascaras-booleanas.ipynb` | guion por aprobar |
+| 4 | Máscaras booleanas en NumPy \| Numpy 1D | máscaras booleanas numpy / filtrar numpy | `04-mascaras-booleanas.ipynb` | renderizado · por publicar |
 | 5 | (el dueño define el contenido) | | | |
 
 ## Video 1 · De listas a arreglos
@@ -104,7 +104,7 @@ Guion: `src/guiones/n03-vectorizadas.json` (aprobado). Video: `src/videos/N03Vec
 **Miniatura:** «×1,000,000» arriba; «CICLO FOR 74 ms» en rojo → «NUMPY 1.5 ms» en verde (3 palabras; el dato del gancho).
 
 ## Video 4 · Máscaras booleanas (Boolean Arrays and Masks)
-Guion: `src/guiones/n04-mascaras.json` (por aprobar). Duración estimada ~4:20–4:50.
+Guion: `src/guiones/n04-mascaras.json` (aprobado). Video: `src/videos/N04Mascaras.tsx` → 4:13. Título elegido: «Máscaras booleanas en NumPy | Numpy 1D».
 
 | Contenido del dueño | Capítulo | Qué se ve |
 |---|---|---|
