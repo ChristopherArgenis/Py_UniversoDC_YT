@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
+import * as THREE from "three";
 import { C, FONT } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D } from "../kit/tres";
@@ -46,8 +47,9 @@ const CONTORNO: React.CSSProperties = {
 };
 
 /** Fondo común de la serie Numpy 1D: cubos azules desenfocados + resplandor detrás del foco. */
-const FondoNumpy1D: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+const FondoNumpy1D: React.FC<{ children: React.ReactNode; sinCubo?: boolean }> = ({ children, sinCubo = false }) => (
   <AbsoluteFill style={{ backgroundColor: C.bg, overflow: "hidden" }}>
+    {!sinCubo && (
     <AbsoluteFill style={{ filter: "blur(6px)", opacity: 0.4 }}>
       <Escena3D width={1280} height={720} orbita={0} dist={12} altura={4} anguloInicial={-32} objetivo={[0, 0, 0]}>
         <group position={[3.2, -1.6, 0]}>
@@ -55,6 +57,7 @@ const FondoNumpy1D: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         </group>
       </Escena3D>
     </AbsoluteFill>
+    )}
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 760px 420px at 40% 58%, ${C.blue}55, transparent 72%)` }} />
     {children}
     <div style={{ position: "absolute", top: 44, left: 56 }}>
@@ -191,6 +194,174 @@ export const MiniN04: React.FC = () => {
           <line x1={0} x2={w} y1={Y(30)} y2={Y(30)} stroke={C.yellow} strokeWidth={5} strokeDasharray="16 12" />
         </svg>
       </AbsoluteFill>
+    </FondoNumpy1D>
+  );
+};
+
+// ---------- Video 4: dos propuestas que muestran el mecanismo (datos → máscara → solo pasan algunos) ----------
+
+const VALS_N04 = [21, 33, 19, 35, 28, 31, 24];
+const PASA_N04 = VALS_N04.map((v) => v > 30);
+
+const CasGrande: React.FC<{ v: string; fondo: string; color: string; borde?: string; w?: number }> = ({ v, fondo, color, borde = C.bg, w = 120 }) => (
+  <div
+    style={{
+      width: w,
+      height: 96,
+      borderRadius: 18,
+      background: fondo,
+      border: `6px solid ${borde}`,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontFamily: FONT,
+      fontWeight: 900,
+      fontSize: 56,
+      color,
+      boxShadow: "0 8px 0 #0008",
+    }}
+  >
+    {v}
+  </div>
+);
+
+const Etiqueta: React.FC<{ t: string; color: string }> = ({ t, color }) => (
+  <div style={{ width: 300, textAlign: "right", whiteSpace: "nowrap", fontFamily: FONT, fontWeight: 900, fontSize: 38, color, ...CONTORNO, WebkitTextStroke: `6px ${C.bg}` }}>{t}</div>
+);
+
+/** A · Plantilla con huecos: datos arriba, máscara > 30 en medio (True = hueco), y abajo solo caen los que pasan. */
+export const MiniN04A: React.FC = () => {
+  const w = 112;
+  const gap = 10;
+  return (
+    <FondoNumpy1D>
+      <AbsoluteFill style={{ padding: "140px 40px 30px 0px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 18 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <Etiqueta t="DATOS" color={C.ink} />
+          <div style={{ display: "flex", gap }}>
+            {VALS_N04.map((v, i) => (
+              <CasGrande key={i} v={String(v)} fondo={C.bg2} color={PASA_N04[i] ? C.coral : C.ink} w={w} />
+            ))}
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <Etiqueta t="MÁSCARA > 30" color={C.yellow} />
+          <div style={{ display: "flex", gap, padding: "14px 0", background: "#5a6390", borderRadius: 18, boxShadow: "0 8px 0 #0008", border: `5px solid ${C.bg}` }}>
+            {PASA_N04.map((p, i) => (
+              <div
+                key={i}
+                style={{
+                  width: w - 4,
+                  height: 62,
+                  margin: "0 2px",
+                  borderRadius: 12,
+                  background: p ? C.bg : "#5a6390",
+                  border: p ? `5px dashed ${C.green}` : "none",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontFamily: FONT,
+                  fontWeight: 900,
+                  fontSize: 40,
+                  color: p ? C.green : "#2b3157",
+                }}
+              >
+                {p ? "▼" : "✕"}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <Etiqueta t="SOLO PASAN" color={C.coral} />
+          <div style={{ display: "flex", gap }}>
+            {VALS_N04.map((v, i) =>
+              PASA_N04[i] ? (
+                <CasGrande key={i} v={String(v)} fondo={C.coral} color={C.bg} w={w} />
+              ) : (
+                <div key={i} style={{ width: w, height: 96 }} />
+              ),
+            )}
+          </div>
+        </div>
+      </AbsoluteFill>
+    </FondoNumpy1D>
+  );
+};
+
+/** B · Colador 3D: placa perforada; los cubos > 30 la atraviesan (coral, abajo) y los demás se quedan arriba (azul). */
+const Colador3D: React.FC = () => {
+  const cubo = new THREE.BoxGeometry(1, 1, 1);
+  const losa = new THREE.BoxGeometry(1.25, 0.16, 1.4);
+  const marco = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.25, 0.16, 1.4));
+  return (
+    <group>
+      {VALS_N04.map((_, i) => {
+        const x = (i - 3) * 1.3;
+        const pasa = PASA_N04[i];
+        return (
+          <group key={i}>
+            {pasa ? (
+              <lineSegments geometry={marco} position={[x, 0, 0]}>
+                <lineBasicMaterial color={C.green} />
+              </lineSegments>
+            ) : (
+              <mesh geometry={losa} position={[x, 0, 0]}>
+                <meshStandardMaterial color="#5a6390" roughness={0.6} />
+              </mesh>
+            )}
+            <mesh geometry={cubo} position={[x, pasa ? -1.9 : 0.6, 0]}>
+              <meshStandardMaterial color={pasa ? C.coral : C.blue} roughness={0.4} emissive={pasa ? C.coral : "#000"} emissiveIntensity={pasa ? 0.15 : 0} />
+            </mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
+/** Proyecta un punto 3D a píxeles con la misma cámara que usa Escena3D (para poner los números sobre los cubos). */
+const proyectar = (p: [number, number, number], cam: { w: number; h: number; dist: number; altura: number; ang: number; obj: [number, number, number]; fov: number }) => {
+  const c = new THREE.PerspectiveCamera(cam.fov, cam.w / cam.h, 0.1, 200);
+  const a = (cam.ang * Math.PI) / 180;
+  c.position.set(cam.obj[0] + Math.sin(a) * cam.dist, cam.obj[1] + cam.altura, cam.obj[2] + Math.cos(a) * cam.dist);
+  c.lookAt(...cam.obj);
+  c.updateMatrixWorld();
+  const v = new THREE.Vector3(...p).project(c);
+  return { x: ((v.x + 1) / 2) * cam.w, y: ((1 - v.y) / 2) * cam.h };
+};
+
+export const MiniN04B: React.FC = () => {
+  const cam = { w: 1280, h: 620, dist: 9.6, altura: 3.4, ang: -12, obj: [0, -0.7, 0] as [number, number, number], fov: 40 };
+  return (
+    <FondoNumpy1D sinCubo>
+      <div style={{ position: "absolute", top: 100, left: 0, width: 1280, height: 620 }}>
+        <Escena3D width={1280} height={620} orbita={0} dist={cam.dist} altura={cam.altura} anguloInicial={cam.ang} objetivo={cam.obj}>
+          <Colador3D />
+        </Escena3D>
+        {VALS_N04.map((v, i) => {
+          const pasa = PASA_N04[i];
+          const q = proyectar([(i - 3) * 1.3, pasa ? -1.9 : 0.6, 0.5], cam);
+          const f = proyectar([(i - 3) * 1.3, -0.75, 0], cam);
+          return (
+            <React.Fragment key={i}>
+              <div style={{ position: "absolute", left: q.x - 60, top: q.y - 34, width: 120, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 52, color: C.ink, ...CONTORNO, WebkitTextStroke: `6px ${C.bg}` }}>
+                {v}
+              </div>
+              {pasa && (
+                <div style={{ position: "absolute", left: f.x - 30, top: f.y - 34, width: 60, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 52, color: C.green, ...CONTORNO, WebkitTextStroke: `5px ${C.bg}` }}>
+                  ↓
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+      <div style={{ position: "absolute", top: 40, right: 60, textAlign: "right" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: C.yellow, lineHeight: 1, ...CONTORNO }}>MÁSCARA &gt; 30</div>
+      </div>
+      <div style={{ position: "absolute", bottom: 40, left: 60 }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: C.coral, lineHeight: 1, ...CONTORNO }}>SOLO PASAN</div>
+      </div>
     </FondoNumpy1D>
   );
 };
