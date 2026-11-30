@@ -125,6 +125,10 @@ Guion: `src/guiones/n04-mascaras.json` (aprobado). Video: `src/videos/N04Mascara
 **Miniatura (propuesta, ligada al título):** las 365 barras del año con solo las de más de 30 °C encendidas en coral y
 «24 DÍAS > 30 °C» (el filtro hecho visible; es el gancho del video).
 
+## Nota de formato
+El último video de Numpy 1D conserva el formato de la serie (sello y respuesta del reto al inicio). Desde la siguiente
+serie aplica la «LEY de apertura» de `CLAUDE.md` (sin sello ni repaso al inicio; trampa resuelta antes del 0:15).
+
 ## Cómo se enlazan
 - **Pantalla final:** siguiente video + lista de reproducción (prevista en `Cierre`).
 - **Tarjetas:** al video anterior cuando se usa un concepto suyo.
