@@ -1,8 +1,11 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { C, FONT } from "../kit/theme";
+import * as THREE from "three";
+import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
-import { Arreglo3D, Escena3D } from "../kit/tres";
+import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
+import anioN04 from "../datos/n04-anio.json";
+import ventasN05 from "../datos/n05-ventas.json";
 
 // Miniaturas 1280×720, una por video. Máximo 3–4 palabras, distintas al título, un solo foco visual.
 // Exportar: npx remotion still <id> out/miniaturas/<id>.png
@@ -45,8 +48,9 @@ const CONTORNO: React.CSSProperties = {
 };
 
 /** Fondo común de la serie Numpy 1D: cubos azules desenfocados + resplandor detrás del foco. */
-const FondoNumpy1D: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+const FondoNumpy1D: React.FC<{ children: React.ReactNode; sinCubo?: boolean }> = ({ children, sinCubo = false }) => (
   <AbsoluteFill style={{ backgroundColor: C.bg, overflow: "hidden" }}>
+    {!sinCubo && (
     <AbsoluteFill style={{ filter: "blur(6px)", opacity: 0.4 }}>
       <Escena3D width={1280} height={720} orbita={0} dist={12} altura={4} anguloInicial={-32} objetivo={[0, 0, 0]}>
         <group position={[3.2, -1.6, 0]}>
@@ -54,6 +58,7 @@ const FondoNumpy1D: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         </group>
       </Escena3D>
     </AbsoluteFill>
+    )}
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 760px 420px at 40% 58%, ${C.blue}55, transparent 72%)` }} />
     {children}
     <div style={{ position: "absolute", top: 44, left: 56 }}>
@@ -101,3 +106,420 @@ export const MiniN01: React.FC = () => (
     </AbsoluteFill>
   </FondoNumpy1D>
 );
+
+/** Casilla grande de miniatura. */
+const CasMini: React.FC<{ v: string; color?: string; fondo?: string }> = ({ v, color = C.ink, fondo = C.bg2 }) => (
+  <div
+    style={{
+      width: 168,
+      height: 150,
+      borderRadius: 22,
+      border: `6px solid ${C.bg}`,
+      background: fondo,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontFamily: FONT,
+      fontWeight: 900,
+      fontSize: 84,
+      color,
+      boxShadow: "0 10px 0 #0008",
+    }}
+  >
+    {v}
+  </div>
+);
+
+// Foco: la trampa del título (índices y cortes): cambias un corte y el ORIGINAL cambia. Se ve en el gancho y se explica en «Modificar con cortes».
+export const MiniN02: React.FC = () => (
+  <FondoNumpy1D>
+    <AbsoluteFill style={{ padding: "190px 0 0 0", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 44 }}>
+      <div style={{ position: "relative", display: "flex", gap: 14 }}>
+        <CasMini v="10" />
+        <CasMini v="0" color={C.bg} fondo={C.coral} />
+        <CasMini v="30" />
+        <CasMini v="40" />
+        <CasMini v="50" />
+        <div style={{ position: "absolute", top: -26, left: 182 - 8, width: 182 * 3 - 14 + 16, height: 190, border: `10px solid ${C.yellow}`, borderRadius: 30 }} />
+        <div style={{ position: "absolute", top: -112, left: 182 - 8, width: 182 * 3 - 14 + 16, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 64, color: C.yellow, ...CONTORNO, WebkitTextStroke: `8px ${C.bg}` }}>
+          [1:4]
+        </div>
+      </div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 100, color: C.ink, ...CONTORNO }}>
+        ¡CAMBIÓ EL <span style={{ color: C.coral }}>ORIGINAL</span>!
+      </div>
+    </AbsoluteFill>
+  </FondoNumpy1D>
+);
+
+/** Columna de una comparación de tiempos: chip y cifra grande. */
+const ColumnaTiempo: React.FC<{ chip: string; cifra: string; color: string }> = ({ chip, cifra, color }) => (
+  <div style={{ width: 500, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 56, color: C.bg, background: color, borderRadius: 16, padding: "6px 30px" }}>{chip}</div>
+    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 136, color, lineHeight: 1, whiteSpace: "nowrap", ...CONTORNO }}>{cifra}</div>
+  </div>
+);
+
+// Foco: el cambio que promete el título (vectorizar = adiós al for), medido en el gancho: for 74 ms → NumPy 1.5 ms.
+export const MiniN03: React.FC = () => (
+  <FondoNumpy1D>
+    <div style={{ position: "absolute", top: 50, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 56, color: C.yellow, letterSpacing: 2, ...CONTORNO, WebkitTextStroke: `7px ${C.bg}`, marginLeft: 260 }}>×1,000,000</div>
+    </div>
+    <AbsoluteFill style={{ padding: "120px 40px 40px", display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 }}>
+      <ColumnaTiempo chip="CICLO FOR" cifra="74 ms" color={C.coral} />
+      <svg width={140} height={115} viewBox="0 0 170 140" style={{ filter: "drop-shadow(0 8px 0 #0008)" }}>
+        <path d="M10 50 H100 V15 L160 70 L100 125 V90 H10 Z" fill={C.ink} stroke={C.bg} strokeWidth={8} strokeLinejoin="round" />
+      </svg>
+      <ColumnaTiempo chip="NUMPY" cifra="1.5 ms" color={C.green} />
+    </AbsoluteFill>
+  </FondoNumpy1D>
+);
+
+// Foco: el filtro hecho visible (el gancho del video 4): 365 barras y solo las de más de 30 °C encendidas.
+export const MiniN04: React.FC = () => {
+  const anio = anioN04.anio as number[];
+  const w = 1140;
+  const h = 330;
+  const bw = w / anio.length;
+  const Y = (t: number) => h - (t / 40) * h;
+  return (
+    <FondoNumpy1D>
+      <AbsoluteFill style={{ padding: "150px 70px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, color: C.ink, lineHeight: 1, ...CONTORNO }}>
+          <span style={{ color: C.coral }}>24 DÍAS</span> &gt; 30 °C
+        </div>
+        <svg width={w} height={h + 10} style={{ filter: "drop-shadow(0 10px 0 #0008)" }}>
+          {anio.map((t, i) => (t > 30 ? null : <rect key={i} x={i * bw} y={Y(Math.max(0, t))} width={Math.max(1, bw - 0.5)} height={h - Y(Math.max(0, t))} fill={`${C.blue}55`} />))}
+          {anio.map((t, i) => (t > 30 ? <rect key={`c${i}`} x={i * bw - 3} y={Y(t)} width={9} height={h - Y(t)} rx={2} fill={C.coral} /> : null))}
+          <line x1={0} x2={w} y1={Y(30)} y2={Y(30)} stroke={C.yellow} strokeWidth={5} strokeDasharray="16 12" />
+        </svg>
+      </AbsoluteFill>
+    </FondoNumpy1D>
+  );
+};
+
+// ---------- Video 4: dos propuestas que muestran el mecanismo (datos → máscara → solo pasan algunos) ----------
+
+const VALS_N04 = [21, 33, 19, 35, 28, 31, 24];
+const PASA_N04 = VALS_N04.map((v) => v > 30);
+
+const CasGrande: React.FC<{ v: string; fondo: string; color: string; borde?: string; w?: number }> = ({ v, fondo, color, borde = C.bg, w = 120 }) => (
+  <div
+    style={{
+      width: w,
+      height: 96,
+      borderRadius: 18,
+      background: fondo,
+      border: `6px solid ${borde}`,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontFamily: FONT,
+      fontWeight: 900,
+      fontSize: 56,
+      color,
+      boxShadow: "0 8px 0 #0008",
+    }}
+  >
+    {v}
+  </div>
+);
+
+const Etiqueta: React.FC<{ t: string; color: string }> = ({ t, color }) => (
+  <div style={{ width: 300, textAlign: "right", whiteSpace: "nowrap", fontFamily: FONT, fontWeight: 900, fontSize: 38, color, ...CONTORNO, WebkitTextStroke: `6px ${C.bg}` }}>{t}</div>
+);
+
+/** A · Plantilla con huecos: datos arriba, máscara > 30 en medio (True = hueco), y abajo solo caen los que pasan. */
+export const MiniN04A: React.FC = () => {
+  const w = 112;
+  const gap = 10;
+  return (
+    <FondoNumpy1D>
+      <AbsoluteFill style={{ padding: "140px 40px 30px 0px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 18 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <Etiqueta t="DATOS" color={C.ink} />
+          <div style={{ display: "flex", gap }}>
+            {VALS_N04.map((v, i) => (
+              <CasGrande key={i} v={String(v)} fondo={C.bg2} color={PASA_N04[i] ? C.coral : C.ink} w={w} />
+            ))}
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <Etiqueta t="MÁSCARA > 30" color={C.yellow} />
+          <div style={{ display: "flex", gap, padding: "14px 0", background: "#5a6390", borderRadius: 18, boxShadow: "0 8px 0 #0008", border: `5px solid ${C.bg}` }}>
+            {PASA_N04.map((p, i) => (
+              <div
+                key={i}
+                style={{
+                  width: w - 4,
+                  height: 62,
+                  margin: "0 2px",
+                  borderRadius: 12,
+                  background: p ? C.bg : "#5a6390",
+                  border: p ? `5px dashed ${C.green}` : "none",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontFamily: FONT,
+                  fontWeight: 900,
+                  fontSize: 40,
+                  color: p ? C.green : "#2b3157",
+                }}
+              >
+                {p ? "▼" : "✕"}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <Etiqueta t="SOLO PASAN" color={C.coral} />
+          <div style={{ display: "flex", gap }}>
+            {VALS_N04.map((v, i) =>
+              PASA_N04[i] ? (
+                <CasGrande key={i} v={String(v)} fondo={C.coral} color={C.bg} w={w} />
+              ) : (
+                <div key={i} style={{ width: w, height: 96 }} />
+              ),
+            )}
+          </div>
+        </div>
+      </AbsoluteFill>
+    </FondoNumpy1D>
+  );
+};
+
+/** B · Colador 3D: placa perforada; los cubos > 30 la atraviesan (coral, abajo) y los demás se quedan arriba (azul). */
+const Colador3D: React.FC = () => {
+  const cubo = new THREE.BoxGeometry(1, 1, 1);
+  const losa = new THREE.BoxGeometry(1.25, 0.16, 1.4);
+  const marco = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.25, 0.16, 1.4));
+  return (
+    <group>
+      {VALS_N04.map((_, i) => {
+        const x = (i - 3) * 1.3;
+        const pasa = PASA_N04[i];
+        return (
+          <group key={i}>
+            {pasa ? (
+              <lineSegments geometry={marco} position={[x, 0, 0]}>
+                <lineBasicMaterial color={C.green} />
+              </lineSegments>
+            ) : (
+              <mesh geometry={losa} position={[x, 0, 0]}>
+                <meshStandardMaterial color="#5a6390" roughness={0.6} />
+              </mesh>
+            )}
+            <mesh geometry={cubo} position={[x, pasa ? -1.9 : 0.6, 0]}>
+              <meshStandardMaterial color={pasa ? C.coral : C.blue} roughness={0.4} emissive={pasa ? C.coral : "#000"} emissiveIntensity={pasa ? 0.15 : 0} />
+            </mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
+/** Proyecta un punto 3D a píxeles con la misma cámara que usa Escena3D (para poner los números sobre los cubos). */
+const proyectar = (p: [number, number, number], cam: { w: number; h: number; dist: number; altura: number; ang: number; obj: [number, number, number]; fov: number }) => {
+  const c = new THREE.PerspectiveCamera(cam.fov, cam.w / cam.h, 0.1, 200);
+  const a = (cam.ang * Math.PI) / 180;
+  c.position.set(cam.obj[0] + Math.sin(a) * cam.dist, cam.obj[1] + cam.altura, cam.obj[2] + Math.cos(a) * cam.dist);
+  c.lookAt(...cam.obj);
+  c.updateMatrixWorld();
+  const v = new THREE.Vector3(...p).project(c);
+  return { x: ((v.x + 1) / 2) * cam.w, y: ((1 - v.y) / 2) * cam.h };
+};
+
+export const MiniN04B: React.FC = () => {
+  const cam = { w: 1280, h: 620, dist: 9.6, altura: 3.4, ang: -12, obj: [0, -0.7, 0] as [number, number, number], fov: 40 };
+  return (
+    <FondoNumpy1D sinCubo>
+      <div style={{ position: "absolute", top: 100, left: 0, width: 1280, height: 620 }}>
+        <Escena3D width={1280} height={620} orbita={0} dist={cam.dist} altura={cam.altura} anguloInicial={cam.ang} objetivo={cam.obj}>
+          <Colador3D />
+        </Escena3D>
+        {VALS_N04.map((v, i) => {
+          const pasa = PASA_N04[i];
+          const q = proyectar([(i - 3) * 1.3, pasa ? -1.9 : 0.6, 0.5], cam);
+          const f = proyectar([(i - 3) * 1.3, -0.75, 0], cam);
+          return (
+            <React.Fragment key={i}>
+              <div style={{ position: "absolute", left: q.x - 60, top: q.y - 34, width: 120, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 52, color: C.ink, ...CONTORNO, WebkitTextStroke: `6px ${C.bg}` }}>
+                {v}
+              </div>
+              {pasa && (
+                <div style={{ position: "absolute", left: f.x - 30, top: f.y - 34, width: 60, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 52, color: C.green, ...CONTORNO, WebkitTextStroke: `5px ${C.bg}` }}>
+                  ↓
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+      <div style={{ position: "absolute", top: 40, right: 60, textAlign: "right" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: C.yellow, lineHeight: 1, ...CONTORNO }}>MÁSCARA &gt; 30</div>
+      </div>
+      <div style={{ position: "absolute", bottom: 40, left: 60 }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: C.coral, lineHeight: 1, ...CONTORNO }}>SOLO PASAN</div>
+      </div>
+    </FondoNumpy1D>
+  );
+};
+
+// ---------- Video 5: muchos datos → pocos números (resumir) ----------
+
+const KpiMini: React.FC<{ t: string; v: string; color: string }> = ({ t, v, color }) => (
+  <div style={{ width: 400, background: `${C.bg2}f0`, border: `5px solid ${color}`, borderRadius: 22, padding: "10px 22px", boxShadow: "0 8px 0 #0008" }}>
+    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, color: C.ink }}>{t}</div>
+    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: 1.05, color, whiteSpace: "nowrap" }}>{v}</div>
+  </div>
+);
+
+export const MiniN05: React.FC = () => {
+  const v = ventasN05.ventas as number[];
+  const w = 520;
+  const h = 380;
+  const bw = w / v.length;
+  const Y = (x: number) => h - (x / 2400) * h;
+  const mejor = v.indexOf(Math.max(...v));
+  return (
+    <FondoNumpy1D sinCubo>
+      <AbsoluteFill style={{ padding: "130px 40px 40px 60px", display: "flex", flexDirection: "row", alignItems: "center", gap: 24 }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+          <svg width={w} height={h} style={{ filter: "drop-shadow(0 8px 0 #0008)" }}>
+            {v.map((x, i) => (
+              <rect key={i} x={i * bw + 2} y={Y(x)} width={bw - 4} height={h - Y(x)} rx={3} fill={i === mejor ? C.yellow : x > 1800 ? C.coral : `${C.blue}cc`} />
+            ))}
+          </svg>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 40, color: C.dim, ...CONTORNO, WebkitTextStroke: `5px ${C.bg}` }}>30 DÍAS</div>
+        </div>
+        <svg width={110} height={100} viewBox="0 0 170 140" style={{ filter: "drop-shadow(0 8px 0 #0008)", flexShrink: 0 }}>
+          <path d="M10 50 H100 V15 L160 70 L100 125 V90 H10 Z" fill={C.ink} stroke={C.bg} strokeWidth={8} strokeLinejoin="round" />
+        </svg>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <KpiMini t="TOTAL" v="$43,176" color={C.green} />
+          <KpiMini t="MEJOR DÍA" v="11" color={C.yellow} />
+          <KpiMini t="DÍAS > META" v="4" color={C.coral} />
+        </div>
+      </AbsoluteFill>
+    </FondoNumpy1D>
+  );
+};
+
+
+// ---------- Video 5: tres propuestas que llamen la atención ----------
+
+const VEN5 = ventasN05.ventas as number[];
+const MEJOR5 = VEN5.indexOf(Math.max(...VEN5));
+
+/** V1 · 3D: 30 torres (los días) a la izquierda y UN cubo gigante brillante con el resumen. */
+const Torres3D: React.FC<{ x0: number; fila?: boolean; soloMejor?: boolean }> = ({ x0, fila = false, soloMejor = false }) => {
+  const geo = new THREE.BoxGeometry(0.42, 1, 0.42);
+  return (
+    <group>
+      {VEN5.map((v, i) => {
+        const h = (v / 2127) * 3.2;
+        const col = fila ? i : i % 6;
+        const row = fila ? 0 : Math.floor(i / 6);
+        const x = x0 + col * (fila ? 0.62 : 0.6);
+        const z = fila ? 0 : -row * 0.6;
+        const mejor = i === MEJOR5;
+        const sobre = v > 1800 && !soloMejor;
+        return (
+          <mesh key={i} geometry={geo} position={[x, h / 2, z]} scale={[1, h, 1]}>
+            <meshStandardMaterial color={mejor ? C.yellow : sobre ? C.coral : C.blue} roughness={0.4} emissive={mejor ? C.yellow : "#000"} emissiveIntensity={mejor ? 0.45 : 0} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
+export const MiniN05V1: React.FC = () => {
+  const cam = { w: 1280, h: 720, dist: 12, altura: 4.2, ang: 18, obj: [0.6, 1.2, -1] as [number, number, number], fov: 38 };
+  const q = proyectar([3.6, 1.6, -1], cam);
+  return (
+    <FondoNumpy1D sinCubo>
+      <AbsoluteFill>
+        <Escena3D width={1280} height={720} orbita={0} dist={cam.dist} altura={cam.altura} anguloInicial={cam.ang} objetivo={cam.obj}>
+          <Torres3D x0={-4.6} />
+          <mesh position={[3.6, 1.6, -1]} rotation={[0.25, -0.55, 0]}>
+            <boxGeometry args={[2.9, 2.9, 2.9]} />
+            <meshStandardMaterial color={C.green} roughness={0.3} emissive={C.green} emissiveIntensity={0.35} />
+          </mesh>
+        </Escena3D>
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: q.x - 190, top: q.y - 60, width: 380, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 78, color: C.ink, ...CONTORNO }}>
+        $43,176
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 34, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 92, color: C.ink, ...CONTORNO }}>
+        30 DÍAS → <span style={{ color: C.yellow }}>1 NÚMERO</span>
+      </div>
+    </FondoNumpy1D>
+  );
+};
+
+/** V2 · 3D: las 30 torres en perspectiva y una que sobresale dorada: ¿cuál fue el mejor día? (argmax). */
+export const MiniN05V2: React.FC = () => {
+  const cam = { w: 1280, h: 720, dist: 15.5, altura: 2.4, ang: -6, obj: [-1.6, 1.3, 0] as [number, number, number], fov: 36 };
+  const x0 = -9;
+  const tope = proyectar([x0 + MEJOR5 * 0.62, 3.2 + 0.15, 0], cam);
+  return (
+    <FondoNumpy1D sinCubo>
+      <AbsoluteFill>
+        <Escena3D width={1280} height={720} orbita={0} dist={cam.dist} altura={cam.altura} anguloInicial={cam.ang} objetivo={cam.obj}>
+          <Torres3D x0={x0} fila soloMejor />
+        </Escena3D>
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: tope.x - 130, top: tope.y - 150, width: 260, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: C.bg, background: C.yellow, borderRadius: 18, padding: "4px 22px", boxShadow: "0 8px 0 #0008", whiteSpace: "nowrap" }}>DÍA 11</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: C.yellow, lineHeight: 1, ...CONTORNO }}>▼</div>
+      </div>
+      <div style={{ position: "absolute", right: 60, top: 150, textAlign: "right" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 96, lineHeight: 1, color: C.ink, ...CONTORNO }}>¿EL MEJOR</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 96, lineHeight: 1.05, color: C.yellow, ...CONTORNO }}>DÍA?</div>
+        <div style={{ marginTop: 14, display: "inline-block", fontFamily: MONO_MINI, fontWeight: 700, fontSize: 44, color: C.bg, background: C.coral, borderRadius: 14, padding: "4px 18px" }}>argmax()</div>
+      </div>
+    </FondoNumpy1D>
+  );
+};
+
+/** V3 · caos → orden: 30 números revueltos a la izquierda; a la derecha una sola tarjeta limpia con la respuesta. */
+export const MiniN05V3: React.FC = () => {
+  const r = semilla(5);
+  const pos = VEN5.map((_, i) => ({ x: 50 + (i % 5) * 100 + r() * 40, y: 150 + Math.floor(i / 5) * 72 + r() * 30, rot: (r() - 0.5) * 50, s: 26 + r() * 22 }));
+  return (
+    <FondoNumpy1D sinCubo>
+      {VEN5.map((v, i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: pos[i].x,
+            top: pos[i].y,
+            rotate: `${pos[i].rot}deg`,
+            fontFamily: FONT,
+            fontWeight: 900,
+            fontSize: pos[i].s,
+            color: i === MEJOR5 ? C.yellow : `${C.dim}`,
+            opacity: i === MEJOR5 ? 1 : 0.55,
+          }}
+        >
+          {v}
+        </div>
+      ))}
+      <svg width={130} height={110} viewBox="0 0 170 140" style={{ position: "absolute", left: 560, top: 330, filter: "drop-shadow(0 8px 0 #0008)" }}>
+        <path d="M10 50 H100 V15 L160 70 L100 125 V90 H10 Z" fill={C.ink} stroke={C.bg} strokeWidth={8} strokeLinejoin="round" />
+      </svg>
+      <div style={{ position: "absolute", left: 720, top: 130, width: 480, background: `${C.bg2}f5`, border: `8px solid ${C.green}`, borderRadius: 34, padding: "26px 30px", boxShadow: `0 0 80px ${C.green}55, 0 14px 0 #0009`, rotate: "-3deg" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: C.ink }}>PROMEDIO</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, lineHeight: 1, color: C.green }}>$1,439</div>
+        <div style={{ height: 8, background: `${C.dim}33`, borderRadius: 4, margin: "18px 0" }} />
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: C.ink }}>MEJOR DÍA</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, lineHeight: 1, color: C.yellow }}>11</div>
+      </div>
+      <div style={{ position: "absolute", left: 40, bottom: 30, fontFamily: FONT, fontWeight: 900, fontSize: 70, color: C.coral, ...CONTORNO }}>CAOS → ORDEN</div>
+    </FondoNumpy1D>
+  );
+};

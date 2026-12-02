@@ -43,7 +43,7 @@ Plantilla por video:
 **Plantilla:** A (6 bloques Concepto → Código)
 **Video:** `out/N01-ListasArreglos.mp4` (5:18, 1920×1080)
 **Miniatura:** `Mini-N01-ListasArreglos` → "1 MILLÓN DE NÚMEROS": LISTA [1, 2, 3] 36 MB (rojo) → NUMPY [1 2 3] 8 MB (verde). Dato del video (01:24).
-**Notebook:** Notebook/Numpy-1D/01-listas-a-arreglos.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Numpy-1D/01-listas-a-arreglos.ipynb (¿en main? **sí**: el link de Colab funciona)
 **Descripción:** `videos/n01-listas-arreglos/descripcion.txt`
 
 **Descripción:**
@@ -81,3 +81,191 @@ Plantilla por video:
 **#:** #python #numpy #cienciadedatos #programacion
 **Comentario fijado:** 🧩 Reto: crea 50 números entre 0 y 10 con linspace, conviértelos a enteros y grafícalos. ¿Por qué sale en escalones? Respóndelo aquí 👇 (el notebook de Colab está en la descripción). La respuesta, en el próximo video.
 
+---
+
+## Numpy 1D · 02 · Índices y cortes
+**Título:** Índices y cortes en NumPy | Numpy 1D
+**Alternativas:** Accede a los elementos al estilo NumPy | Numpy 1D · Cómo leer y cambiar un arreglo de NumPy | Numpy 1D
+**Plantilla:** A (3 bloques + respuesta del reto del video 1)
+**Video:** `out/N02-IndicesCortes.mp4` (4:02, 1920×1080)
+**Miniatura:** `Mini-N02-IndicesCortes` → casillas 10 [0 30 40] 50 con el corte [1:4] marcado + "¡CAMBIÓ EL ORIGINAL!" (la trampa del gancho)
+**Notebook:** Notebook/Numpy-1D/02-indices-y-cortes.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Descripción:** `videos/n02-indices-cortes/descripcion.txt`
+
+**Descripción:**
+> Aprende índices y cortes (slicing) en NumPy: cómo leer, cambiar y seleccionar los elementos de un arreglo.
+> Usas índices positivos y negativos, cortes con inicio, fin y paso, listas de posiciones (fancy indexing) y entiendes la diferencia entre vista y copia.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Numpy-1D/02-indices-y-cortes.ipynb
+>
+> Video 2 de Numpy 1D, el curso de NumPy desde cero para llegar a Ciencia de Datos. Cambias una parte de una lista y el original sigue igual; haces lo mismo con un arreglo y el original cambia. Aquí ves por qué, con código real y ejemplos de industria, ciencia y día a día.
+>
+> Capítulos:
+> 00:00 La trampa
+> 00:18 Respuesta del reto
+> 00:35 Tres formas de leer
+> 00:53 Índices de un arreglo
+> 01:28 Modificar con cortes
+> 02:10 Elementos dispersos
+> 02:37 Dónde se usa
+> 03:05 Plus: Ciencia de Datos
+> 03:26 Reto y resumen
+> 03:48 Cierre
+>
+> El código está en pantalla desde el minuto 00:53, y completo en el notebook.
+> Reto: del 1 al 10, invertido y uno de cada tres, en un solo corte. ¿Qué sale? Respóndelo en los comentarios.
+>
+> Video anterior: De listas a arreglos | Numpy 1D
+>
+> Fuentes: documentación oficial de NumPy (numpy.org). Ejemplos simplificados con datos inventados.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #numpy #cienciadedatos #programacion
+
+**#:** #python #numpy #cienciadedatos #programacion
+**Comentario fijado:** 🧩 Reto: crea los números del 1 al 10 con arange, inviértelos y quédate con uno de cada tres en UN solo corte. ¿Qué sale? Respóndelo aquí 👇 (el notebook de Colab está en la descripción). La respuesta, en el próximo video.
+
+---
+
+## Numpy 1D · 03 · Operaciones vectorizadas
+**Título:** Operaciones vectorizadas en NumPy | Numpy 1D
+**Alternativas:** Adiós al ciclo for: vectoriza con NumPy | Numpy 1D · Calcula sin ciclos for con NumPy | Numpy 1D
+**Plantilla:** A (5 bloques + respuesta del reto del video 2)
+**Video:** `out/N03-Vectorizadas.mp4` (4:46, 1920×1080)
+**Miniatura:** `Mini-N03-Vectorizadas` → ×1,000,000 · CICLO FOR 74 ms (rojo) → NUMPY 1.5 ms (verde) (el dato del gancho)
+**Notebook:** Notebook/Numpy-1D/03-operaciones-vectorizadas.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Descripción:** `videos/n03-vectorizadas/descripcion.txt`
+
+**Descripción:**
+> Aprende operaciones vectorizadas en NumPy: calcula con arreglos completos sin escribir ciclos for, y mucho más rápido.
+> Usas suma, resta, multiplicación y división con arreglos, potencias, división entera y residuo, combinas arreglos elemento a elemento, encadenas operaciones y usas funciones matemáticas como np.sqrt y np.exp.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Numpy-1D/03-operaciones-vectorizadas.ipynb
+>
+> Video 3 de Numpy 1D, el curso de NumPy desde cero para llegar a Ciencia de Datos. Un millón de temperaturas de Celsius a Fahrenheit: con un ciclo for tarda 74 milisegundos; con NumPy, 1.5. Aquí ves cómo y por qué, con código real y ejemplos de comercio, ciencia y día a día.
+>
+> Capítulos:
+> 00:00 Adiós al for
+> 00:22 Respuesta del reto
+> 00:34 ¿Qué es vectorizar?
+> 00:56 Operaciones vectorizadas
+> 01:18 Potencias, división entera y residuo
+> 01:52 Combinar arreglos
+> 02:22 Encadenar operaciones
+> 02:48 Funciones matemáticas
+> 03:13 Dónde se usa
+> 03:39 Plus: Ciencia de Datos
+> 04:05 Reto y resumen
+> 04:32 Cierre
+>
+> El código está en pantalla desde el minuto 00:56, y completo en el notebook.
+> Reto: suma los cuadrados de los números impares del 1 al 10, en una sola línea y sin for. Respóndelo en los comentarios.
+>
+> Video anterior: Índices y cortes en NumPy | Numpy 1D
+>
+> Fuentes: documentación oficial de NumPy (numpy.org). Tiempos medidos con timeit en el notebook (varían según la computadora). Ejemplos simplificados con datos inventados.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #numpy #cienciadedatos #programacion
+
+**#:** #python #numpy #cienciadedatos #programacion
+**Comentario fijado:** 🧩 Reto: suma los cuadrados de los impares del 1 al 10 en UNA línea y sin for (pista: a % 2). ¿Cuánto te dio? Respóndelo aquí 👇 (el notebook de Colab está en la descripción). La respuesta, en el próximo video.
+
+---
+
+## Numpy 1D · 04 · Máscaras booleanas
+**Título:** Máscaras booleanas en NumPy | Numpy 1D
+**Alternativas:** Filtra datos sin for: máscaras de NumPy | Numpy 1D · Arreglos booleanos y máscaras | Numpy 1D
+**Plantilla:** A (4 bloques + respuesta del reto del video 3)
+**Video:** `out/N04-Mascaras.mp4` (4:13, 1920×1080)
+**Miniatura (A, elegida por el dueño):** `Mini-N04-Mascaras` → DATOS [21 33 19 35 28 31 24] → MÁSCARA > 30 (plantilla con huecos) → SOLO PASAN [33 35 31]
+**Notebook:** Notebook/Numpy-1D/04-mascaras-booleanas.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Descripción:** `videos/n04-mascaras/descripcion.txt`
+
+**Descripción:**
+> Aprende máscaras booleanas en NumPy: filtra, cuenta y cambia datos con condiciones, sin escribir ciclos for.
+> Creas máscaras con comparaciones, las combinas con y, o y no, filtras arreglos, cuentas con sum, mides proporciones con mean y cambias valores con máscaras y np.where.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Numpy-1D/04-mascaras-booleanas.ipynb
+>
+> Video 4 de Numpy 1D, el curso de NumPy desde cero para llegar a Ciencia de Datos. Un año de temperaturas: cuántos días pasaron de 30 grados, cuál fue su promedio y qué días fueron. Tres preguntas, tres líneas, con código real y ejemplos de industria, ciencia y día a día.
+>
+> Capítulos:
+> 00:00 Tres preguntas
+> 00:20 Respuesta del reto
+> 00:36 ¿Qué es una máscara?
+> 00:55 Crear máscaras
+> 01:26 Filtrar con máscaras
+> 01:56 Reducir a respuestas
+> 02:22 Cambiar con máscaras
+> 02:45 Dónde se usa
+> 03:13 Plus: Ciencia de Datos
+> 03:35 Reto y resumen
+> 03:59 Cierre
+>
+> El código está en pantalla desde el minuto 00:55, y completo en el notebook.
+> Reto: de los números del 1 al 50, ¿cuántos son múltiplos de 3 o de 5? Una línea, con máscaras. Respóndelo en los comentarios.
+>
+> Video anterior: Operaciones vectorizadas en NumPy | Numpy 1D
+>
+> Fuentes: documentación oficial de NumPy (numpy.org). Ejemplos simplificados: el año de temperaturas es simulado y los demás datos son inventados.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #numpy #cienciadedatos #programacion
+
+**#:** #python #numpy #cienciadedatos #programacion
+**Comentario fijado:** 🧩 Reto: de los números del 1 al 50, ¿cuántos son múltiplos de 3 o de 5? UNA línea con máscaras. Respóndelo aquí 👇 (el notebook de Colab está en la descripción). La respuesta, en el próximo video.
+
+---
+
+## Numpy 1D · 05 · Resumir datos (último de la serie)
+**Título:** Resumir datos con NumPy | Numpy 1D
+**Alternativas:** Promedio, máximo y argmax en NumPy | Numpy 1D · Estadística básica con NumPy | Numpy 1D
+**Plantilla:** A (5 bloques + práctica guiada + respuesta del reto del video 4)
+**Video:** `out/N05-Resumir.mp4` (4:56, 1920×1080)
+**Miniatura (original, elegida por el dueño):** `Mini-N05-Resumir` → 30 DÍAS (barras) → TOTAL $43,176 · MEJOR DÍA 11 · DÍAS > META 4
+**Notebook:** Notebook/Numpy-1D/05-resumir-datos.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Descripción:** `videos/n05-resumir/descripcion.txt`
+
+**Descripción:**
+> Aprende a resumir datos con NumPy: total, promedio, mediana, desviación estándar, máximo, mínimo y en qué posición están.
+> Usas agregados como sum, mean, median y std, cuentas con máscaras, encuentras extremos con argmax y argmin, y resumes solo los datos filtrados.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Numpy-1D/05-resumir-datos.ipynb
+>
+> Video 5, el último de Numpy 1D, el curso de NumPy desde cero para llegar a Ciencia de Datos. Treinta días de ventas convertidos en cinco números: el total, el promedio, el mejor día, cuántos días se superó la meta y su promedio. Cerramos la serie con una práctica que usa todo lo aprendido.
+>
+> Capítulos:
+> 00:00 Un mes en 5 números
+> 00:25 Respuesta del reto
+> 00:41 ¿Qué es resumir?
+> 01:00 Agregados
+> 01:31 Contar con máscaras
+> 01:55 Posiciones extremas
+> 02:22 Resumir lo filtrado
+> 02:48 Práctica: el mes de ventas
+> 03:27 Dónde se usa
+> 03:54 Plus: Ciencia de Datos
+> 04:15 Reto y resumen
+> 04:41 Cierre
+>
+> El código está en pantalla desde el minuto 01:00, y completo en el notebook.
+> Reto final: con el mes de ventas, ¿cuántos días se vendió más que el promedio? ¿Qué día fue el peor? La solución está en el comentario fijado.
+>
+> Video anterior: Máscaras booleanas en NumPy | Numpy 1D
+>
+> Fuentes: documentación oficial de NumPy (numpy.org) y de pandas (pandas.pydata.org). Ejemplos simplificados: el mes de ventas es simulado y los demás datos son inventados.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #numpy #cienciadedatos #estadistica
+
+**#:** #python #numpy #cienciadedatos #estadistica
+**Comentario fijado:** 🧩 Solución del reto final: 1) 15 días se vendió más que el promedio → (ventas > ventas.mean()).sum(). 2) El peor día fue el 25, con $732 → ventas.argmin() + 1 y ventas.min(). ¿Te salió igual? 👇 Gracias por terminar Numpy 1D 🎉

@@ -85,6 +85,17 @@ Allá «el código solo en pantalla, 3–5 líneas, no son tutoriales, nunca dec
 - **Código de colores fijo** (`COL` en `curso.tsx`): dato/entrada = azul · resultado/salida = verde ·
   índice/eje = amarillo · función/método = coral · error/cuidado = morado.
 
+## LEY de apertura (desde la serie que sigue a Numpy 1D · consejo de YouTube)
+Numpy 1D termina con su formato actual. **En TODAS las series siguientes es obligatorio:**
+- **Nada antes del contenido:** sin saludo, sin presentación de serie (nada de «Esto es NumPy 1D, video 2» ni escena
+  `sello` al inicio) y **sin repaso del reto anterior al inicio** (escena `recuerda` fuera de la apertura).
+  El primer segundo ya es el gancho.
+- **Si el gancho es un bug o una trampa** (de memoria, de tipos, de vistas…): se muestra el código del problema desde
+  el cuadro 0 y **la solución en pantalla a más tardar en el segundo 0:15**; la explicación detallada viene después.
+- Dónde va lo que se quita: el nombre de la serie vive en el título, la miniatura y la barra de capítulos; la respuesta
+  del reto anterior va en el **comentario fijado** o, si hace falta, en una tarjeta breve **al final** (antes del cierre).
+- Las plantillas A, B y C de abajo se aplican **sin** las escenas `sello` y `recuerda` al inicio.
+
 ## Las 3 plantillas (todas abren con Gancho)
 Cada guion declara `"plantilla": "A" | "B" | "C"`. Los ids de escena de la tabla se usan tal cual en el JSON.
 
@@ -154,6 +165,7 @@ casos reales). C si la serie es una secuencia estricta (cada tema necesita el an
 - Antes de subir: `python3 scripts/notebook.py revisar <ruta>` (sin salidas, botón de Colab correcto, y una
   ejecución de prueba con las soluciones que debe pasar sin errores).
 - Botón "Open in Colab" arriba, con el link a su propia ruta en `main`.
+- Celdas que muestran un error a propósito (ej. `IndexError`): etiqueta `raises-exception`.
 
 ## Flujo (en orden, sin saltar pasos)
 1. **Plan:** público y nivel, palabra clave, plantilla (A/B/C), gancho, capítulos con tiempos, escenas 3D (si

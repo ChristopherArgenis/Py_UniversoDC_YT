@@ -1,0 +1,269 @@
+{
+  "_nota": "Numpy 1D · Video 5 (último de la serie). Plantilla A con 5 bloques en el orden que dio el dueño (el 5 es una práctica guiada que responde el gancho), más la respuesta del reto del video 4. Formato de Numpy 1D (sello y respuesta al inicio). Salidas verificadas con NumPy 2.5.3 / pandas 3. El mes de ventas es simulado (np.random.default_rng(11)).",
+  "id": "n05-resumir",
+  "titulo": "Resumir datos con NumPy | Numpy 1D",
+  "serie": "Numpy 1D",
+  "plantilla": "A",
+  "notebook": "Notebook/Numpy-1D/05-resumir-datos.ipynb",
+  "aprobado": true,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#5b8cff",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "Un mes en 5 números",
+      "pantalla": "Cuadro 0 lleno: 30 barras (ventas diarias de un mes) y una línea punteada en la meta de $1,800. g2: cinco tarjetas tipo tablero que se llenan: TOTAL $43,176 · PROMEDIO $1,439.2 · MEJOR DÍA 11 ($2,127, su barra se ilumina) · DÍAS SOBRE LA META 4 · PROMEDIO DE ESOS DÍAS $1,997.8. g3: abajo 'Resumir datos' (espacio reservado). Nota: Ejemplo simplificado (mes simulado).",
+      "codigo": [
+        "ventas = np.random.default_rng(11).normal(1500, 400, 30).round().astype(int)",
+        "ventas.sum()                      # 43176",
+        "ventas.mean()                     # 1439.2",
+        "ventas.argmax() + 1               # 11  (día con más ventas: 2127)",
+        "(ventas > 1800).sum()             # 4",
+        "ventas[ventas > 1800].mean()      # 1997.8"
+      ],
+      "voz": {
+        "g1": "Treinta días de ventas de una tienda. Treinta números… y una pregunta: ¿cómo te fue?",
+        "g2": "El total, el promedio, el mejor día, cuántos días superaste la meta y cuánto vendiste en esos días. Cinco respuestas, cinco líneas.",
+        "g3": "Hoy aprendes a resumir datos con NumPy, y cerramos la serie con todo lo aprendido."
+      }
+    },
+    {
+      "id": "sello",
+      "pantalla": "Sello 'NUMPY 1D' con los 5 videos; se ilumina el 5 ('Resumir datos').",
+      "voz": {
+        "s1": "Esto es Numpy uno de, video cinco: el último de la serie."
+      },
+      "sub": {
+        "s1": "Esto es Numpy 1D, video 5: el último de la serie."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "recuerda",
+      "capitulo": "Respuesta del reto",
+      "pantalla": "Tarjeta RESPUESTA DEL RETO: rejilla del 1 al 50; se iluminan los múltiplos de 3 (azul) y de 5 (amarillo); los que son de ambos (15, 30, 45) en verde. Abajo: ((n % 3 == 0) | (n % 5 == 0)).sum() → 23.",
+      "codigo": [
+        "n = np.arange(1, 51)",
+        "((n % 3 == 0) | (n % 5 == 0)).sum()    # 23"
+      ],
+      "voz": {
+        "m1": "La respuesta del reto: veintitrés. Una máscara para los múltiplos de tres, otra para los de cinco, y las unes con la barra vertical.",
+        "m2": "Al sumar la máscara cuentas los verdaderos. Y contar es justo una forma de resumir datos, el tema de hoy."
+      },
+      "sub": {
+        "m1": "La respuesta del reto: 23. Una máscara para los múltiplos de 3, otra para los de 5, y las unes con |."
+      }
+    },
+    {
+      "id": "teoria",
+      "capitulo": "¿Qué es resumir?",
+      "pantalla": "Three.js: fila de 7 cubos (temperaturas de la semana). t2: los cubos se deslizan al centro y se funden en un solo cubo grande con el valor 191 (la suma). t3: chips de agregados alrededor: sum · mean · min · max · std.",
+      "voz": {
+        "t1": "Resumir es convertir muchos números en uno solo que te diga algo: el total, el promedio, el más alto.",
+        "t2": "A esas funciones se les llama agregados: reciben un arreglo completo y devuelven un solo valor.",
+        "t3": "Y como todo en NumPy, trabajan sin ciclos, por dentro y muy rápido."
+      }
+    },
+    {
+      "id": "agregados",
+      "capitulo": "Agregados",
+      "pantalla": "Split: celda de consola con cada agregado y su resultado; a la derecha la fila de temperaturas con una 'regla' visual por agregado: suma (barra que se llena hasta 191), promedio (línea horizontal en 27.29 sobre las casillas), mínimo y máximo (casillas 19 y 35 resaltadas), mediana (casilla del centro tras ordenar: 28) y desviación estándar (flecha ± 5.67 alrededor del promedio).",
+      "codigo": [
+        "temps = np.array([21, 33, 19, 35, 28, 31, 24])",
+        "temps.sum()            # 191",
+        "temps.mean()           # 27.285714285714285",
+        "temps.min(), temps.max()   # (19, 35)",
+        "np.median(temps)       # 28.0",
+        "temps.std().round(2)   # 5.67"
+      ],
+      "voz": {
+        "a1": "Con las temperaturas de la semana: sum da el total, y mean el promedio.",
+        "a2": "Min y max te dan el valor más bajo y el más alto. Su diferencia es el rango: dieciséis grados.",
+        "a3": "La mediana es el valor del centro cuando ordenas los datos: veintiocho. A diferencia del promedio, no se deja jalar por valores extremos.",
+        "a4": "Y la desviación estándar mide qué tan dispersos están: en promedio, las temperaturas se alejan unos cinco punto siete grados del promedio."
+      },
+      "sub": {
+        "a1": "Con las temperaturas de la semana: sum() da el total, y mean() el promedio.",
+        "a2": "min() y max() te dan el valor más bajo y el más alto. Su diferencia es el rango: 16 grados.",
+        "a3": "La mediana es el valor del centro cuando ordenas los datos: 28. A diferencia del promedio, no se deja jalar por valores extremos.",
+        "a4": "Y la desviación estándar mide qué tan dispersos están: en promedio, las temperaturas se alejan ~5.7 grados del promedio."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "contar",
+      "capitulo": "Contar con máscaras",
+      "pantalla": "Celda con tres conteos y sus resultados; a la derecha la máscara de cada conteo convertida a 0 y 1 con su suma: temps > 30 → 3 (y 43 %); temps == 24 → 1; entre 20 y 30 → 3. Chip: 'contar = sumar una máscara'.",
+      "codigo": [
+        "(temps > 30).sum()                        # 3",
+        "np.count_nonzero(temps > 30)              # 3",
+        "(temps > 30).mean().round(2)              # 0.43",
+        "((temps >= 20) & (temps <= 30)).sum()     # 3"
+      ],
+      "voz": {
+        "c1": "Contar también es resumir. Ya lo viste en el video anterior: True vale uno, así que sumar una máscara cuenta cuántos cumplen.",
+        "c2": "Count nonzero hace lo mismo, con un nombre que se lee como lo que hace. Y el promedio de la máscara te da el porcentaje.",
+        "c3": "Combinando condiciones cuentas rangos: tres días estuvieron entre veinte y treinta grados."
+      },
+      "sub": {
+        "c2": "count_nonzero hace lo mismo, con un nombre que se lee como lo que hace. Y el promedio de la máscara te da el porcentaje.",
+        "c3": "Combinando condiciones cuentas rangos: 3 días estuvieron entre 20 y 30 grados."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "extremos",
+      "capitulo": "Posiciones extremas",
+      "pantalla": "Split: celda; a la derecha las temperaturas con sus índices y los nombres de los días: x1 se ilumina la posición 3 (jueves, 35) con chip 'argmax → 3'; x2 la posición 2 (miércoles, 19) con 'argmin → 2'; x3 la posición se usa para leer el día: dias[temps.argmax()] → 'jue'. x4: tarjeta Cuidado con un empate [5 9 2 9 1] → argmax() → 1 (la primera).",
+      "codigo": [
+        "temps.argmax(), temps.argmin()     # (3, 2)",
+        "dias = np.array([\"lun\", \"mar\", \"mié\", \"jue\", \"vie\", \"sáb\", \"dom\"])",
+        "dias[temps.argmax()]               # 'jue'",
+        "dias[temps.argmin()]               # 'mié'",
+        "---",
+        "np.array([5, 9, 2, 9, 1]).argmax()  # 1  (empate: la primera)"
+      ],
+      "voz": {
+        "x1": "Max te dice cuál fue la temperatura más alta, pero no cuándo. Para eso está arg max: te da la posición del máximo.",
+        "x2": "Y arg min, la del mínimo. Aquí, las posiciones tres y dos.",
+        "x3": "Con esa posición lees otro arreglo del mismo tamaño: el día más caluroso fue el jueves, y el más fresco, el miércoles.",
+        "x4": "Cuidado con los empates: si el máximo se repite, arg max devuelve solo la primera posición."
+      },
+      "sub": {
+        "x1": "max() te dice cuál fue la temperatura más alta, pero no cuándo. Para eso está argmax(): te da la posición del máximo.",
+        "x2": "Y argmin(), la del mínimo. Aquí, las posiciones 3 y 2.",
+        "x4": "Cuidado con los empates: si el máximo se repite, argmax() devuelve solo la primera posición."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "filtrados",
+      "capitulo": "Resumir lo filtrado",
+      "pantalla": "Split: celda; a la derecha las temperaturas: f1 los días > 30 caen a una fila nueva [33 35 31] y su promedio 33.0; f2 los demás [21 19 28 24] y su promedio 23.0, comparados en dos barras. f3: tarjeta Cuidado: temps[temps > 40] → [] vacío → .mean() → nan con el aviso 'Mean of empty slice'; consejo: revisar .size antes.",
+      "codigo": [
+        "temps[temps > 30].mean()    # 33.0",
+        "temps[temps <= 30].mean()   # 23.0",
+        "---",
+        "temps[temps > 40]           # array([], dtype=int64)",
+        "temps[temps > 40].mean()    # nan  (RuntimeWarning: Mean of empty slice)",
+        "temps[temps > 40].size      # 0"
+      ],
+      "voz": {
+        "f1": "Lo más poderoso: filtrar y luego resumir. El promedio solo de los días de calor fue de treinta y tres grados.",
+        "f2": "Y el de los demás, veintitrés. Así comparas grupos en dos líneas.",
+        "f3": "Cuidado: si el filtro no deja pasar a nadie, el promedio de un arreglo vacío da nan, que significa «no es un número», y NumPy te avisa. Antes de resumir, revisa con size cuántos quedaron."
+      },
+      "sub": {
+        "f1": "Lo más poderoso: filtrar y luego resumir. El promedio solo de los días de calor fue de 33 grados.",
+        "f2": "Y el de los demás, 23. Así comparas grupos en dos líneas.",
+        "f3": "Cuidado: si el filtro no deja pasar a nadie, el promedio de un arreglo vacío da nan (not a number), y NumPy te avisa. Antes de resumir, revisa con .size cuántos quedaron."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "practica",
+      "capitulo": "Práctica: el mes de ventas",
+      "pantalla": "Regresan las 30 barras del gancho. Una celda que se construye pregunta por pregunta; cada respuesta llena su tarjeta del tablero: p1 total y promedio; p2 mejor día con argmax + 1 (barra 11 iluminada); p3 máscara de la meta → 4 días (4 barras en coral) y su promedio 1997.8. Chip final: 'arreglos + índices + vectorizar + máscaras + agregados'.",
+      "codigo": [
+        "ventas = np.random.default_rng(11).normal(1500, 400, 30).round().astype(int)",
+        "print(ventas.sum(), ventas.mean().round(1))      # 43176 1439.2",
+        "dia = ventas.argmax() + 1                        # los días empiezan en 1",
+        "print(dia, ventas.max())                         # 11 2127",
+        "meta = ventas > 1800",
+        "print(meta.sum(), ventas[meta].mean().round(1))  # 4 1997.8"
+      ],
+      "voz": {
+        "p1": "Ahora, la práctica: regresamos al mes de ventas. Sum y mean nos dan el total, cuarenta y tres mil ciento setenta y seis pesos, y el promedio diario.",
+        "p2": "Arg max nos da la posición del mejor día. Le sumamos uno, porque las posiciones empiezan en cero y los días del mes en uno: el día once, con dos mil ciento veintisiete pesos.",
+        "p3": "Una máscara para la meta de mil ochocientos: cuatro días la superaron. Y filtrando, su promedio: casi dos mil pesos por día.",
+        "p4": "Fíjate: usaste todo lo de la serie. Arreglos, índices, operaciones vectorizadas, máscaras y agregados, en cinco líneas."
+      },
+      "sub": {
+        "p1": "Ahora, la práctica: regresamos al mes de ventas. sum() y mean() nos dan el total, $43,176, y el promedio diario.",
+        "p2": "argmax() nos da la posición del mejor día. Le sumamos 1, porque las posiciones empiezan en 0 y los días del mes en 1: el día 11, con $2,127.",
+        "p3": "Una máscara para la meta de $1,800: 4 días la superaron. Y filtrando, su promedio: casi $2,000 por día."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas que entran una por frase (espacio reservado). 1 INDUSTRIA: temperatura de un horno cada hora: min 180, max 230, rango 50 y argmax → hora 3. 2 CIENCIA: dos sensores con el mismo promedio (10.0) pero desviación 0.06 vs 1.41: el segundo es poco confiable; dos mini gráficas de puntos. 3 DÍA A DÍA: calificaciones por materia: promedio 8.0, mejor materia (argmax) Mate, a reforzar (argmin) Inglés. Nota: ejemplos simplificados.",
+      "codigo": [
+        "horno = np.array([180, 195, 210, 230, 225, 215, 205])",
+        "horno.max() - horno.min(), horno.argmax()        # 50, 3",
+        "---",
+        "a = np.array([10.0, 10.1, 9.9, 10.0, 10.0])",
+        "b = np.array([8.0, 12.0, 9.0, 11.0, 10.0])",
+        "a.mean(), b.mean()                 # 10.0, 10.0",
+        "a.std().round(2), b.std().round(2) # 0.06, 1.41",
+        "---",
+        "materias[cal.argmax()], materias[cal.argmin()]   # 'Mate', 'Inglés'"
+      ],
+      "voz": {
+        "e1": "En una fábrica: la temperatura de un horno cada hora. El rango te dice cuánto varió, y arg max en qué hora llegó al máximo.",
+        "e2": "En un laboratorio: dos sensores con el mismo promedio. Pero la desviación estándar revela que uno es estable y el otro brinca mucho: no es confiable.",
+        "e3": "Y en tu día a día: tu promedio del semestre, tu mejor materia y la que debes reforzar, con mean, arg max y arg min."
+      },
+      "sub": {
+        "e1": "En una fábrica: la temperatura de un horno cada hora. El rango te dice cuánto varió, y argmax() en qué hora llegó al máximo.",
+        "e3": "Y en tu día a día: tu promedio del semestre, tu mejor materia y la que debes reforzar, con mean(), argmax() y argmin()."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "Chip PLUS · CIENCIA DE DATOS. q1: s.describe() de pandas como tabla (count 7, mean 27.29, std 6.13, min 19, 25% 22.5, 50% 28, 75% 32, max 35), cada fila enlazada con su función de NumPy. q2: tarjeta Cuidado: std de NumPy 5.67 vs std de pandas 6.13 → ddof: NumPy divide entre n, pandas entre n − 1; temps.std(ddof=1) → 6.13.",
+      "codigo": [
+        "pd.Series(temps).describe()",
+        "# count 7 · mean 27.29 · std 6.13 · min 19 · 25% 22.5 · 50% 28 · 75% 32 · max 35",
+        "---",
+        "temps.std().round(2)          # 5.67  (NumPy: ddof=0)",
+        "pd.Series(temps).std()        # 6.13  (pandas: ddof=1)",
+        "temps.std(ddof=1).round(2)    # 6.13"
+      ],
+      "voz": {
+        "q1": "Plus de ciencia de datos: lo primero que haces con una tabla nueva en pandas es describe. Y lo que ves son estos mismos agregados, en una sola tabla.",
+        "q2": "Pero ojo: la desviación de pandas no coincide con la de NumPy. Pandas divide entre n menos uno, y NumPy entre n. Para que coincidan, usa d d o f igual a uno."
+      },
+      "sub": {
+        "q1": "Plus de Ciencia de Datos: lo primero que haces con una tabla nueva en pandas es describe(). Y lo que ves son estos mismos agregados, en una sola tabla.",
+        "q2": "Pero ojo: la desviación de pandas no coincide con la de NumPy. pandas divide entre n − 1, y NumPy entre n. Para que coincidan, usa ddof=1."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "Reto con las 30 barras del mes y dos preguntas; sticker 'Resuélvelo en el notebook de Colab · link en la descripción'. Luego 3 tarjetas de resumen.",
+      "codigo": [
+        "# con el mes de ventas:",
+        "# 1) ¿cuántos días se vendió más que el promedio?",
+        "# 2) ¿qué día fue el peor y cuánto se vendió?"
+      ],
+      "voz": {
+        "r1": "Tu último reto de la serie: con el mismo mes de ventas, ¿cuántos días se vendió más que el promedio? ¿Y qué día fue el peor?",
+        "r2": "Escribe tus respuestas en los comentarios. La solución estará en el comentario fijado.",
+        "r3": "En resumen: los agregados convierten muchos datos en un número; arg max y arg min te dicen dónde están los extremos; y filtrar antes de resumir te deja comparar grupos."
+      },
+      "sub": {
+        "r3": "En resumen: los agregados convierten muchos datos en un número; argmax y argmin te dicen dónde están los extremos; y filtrar antes de resumir te deja comparar grupos."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "Tarjeta de fin de serie: 'NUMPY 1D · COMPLETADO' con los 5 temas palomeados y AvisoNotebook abajo; luego el cierre estándar con la mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "Con esto terminamos Numpy uno de. Ya sabes crear, leer, calcular, filtrar y resumir arreglos. En la próxima serie vamos un paso más allá.",
+        "z2": "¿Te sirvió? Ve más videos en Universo Ciencia de Datos, y suscríbete."
+      },
+      "sub": {
+        "z1": "Con esto terminamos Numpy 1D. Ya sabes crear, leer, calcular, filtrar y resumir arreglos. En la próxima serie vamos un paso más allá."
+      },
+      "min": 14
+    }
+  ]
+}
