@@ -221,3 +221,51 @@ Plantilla por video:
 
 **#:** #python #numpy #cienciadedatos #programacion
 **Comentario fijado:** 🧩 Reto: de los números del 1 al 50, ¿cuántos son múltiplos de 3 o de 5? UNA línea con máscaras. Respóndelo aquí 👇 (el notebook de Colab está en la descripción). La respuesta, en el próximo video.
+
+---
+
+## Numpy 1D · 05 · Resumir datos (último de la serie)
+**Título:** Resumir datos con NumPy | Numpy 1D
+**Alternativas:** Promedio, máximo y argmax en NumPy | Numpy 1D · Estadística básica con NumPy | Numpy 1D
+**Plantilla:** A (5 bloques + práctica guiada + respuesta del reto del video 4)
+**Video:** `out/N05-Resumir.mp4` (4:56, 1920×1080)
+**Miniatura:** `Mini-N05-Resumir` → 30 DÍAS (barras) → TOTAL $43,176 · MEJOR DÍA 11 · DÍAS > META 4
+**Notebook:** Notebook/Numpy-1D/05-resumir-datos.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Descripción:** `videos/n05-resumir/descripcion.txt`
+
+**Descripción:**
+> Aprende a resumir datos con NumPy: total, promedio, mediana, desviación estándar, máximo, mínimo y en qué posición están.
+> Usas agregados como sum, mean, median y std, cuentas con máscaras, encuentras extremos con argmax y argmin, y resumes solo los datos filtrados.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Numpy-1D/05-resumir-datos.ipynb
+>
+> Video 5, el último de Numpy 1D, el curso de NumPy desde cero para llegar a Ciencia de Datos. Treinta días de ventas convertidos en cinco números: el total, el promedio, el mejor día, cuántos días se superó la meta y su promedio. Cerramos la serie con una práctica que usa todo lo aprendido.
+>
+> Capítulos:
+> 00:00 Un mes en 5 números
+> 00:25 Respuesta del reto
+> 00:41 ¿Qué es resumir?
+> 01:00 Agregados
+> 01:31 Contar con máscaras
+> 01:55 Posiciones extremas
+> 02:22 Resumir lo filtrado
+> 02:48 Práctica: el mes de ventas
+> 03:27 Dónde se usa
+> 03:54 Plus: Ciencia de Datos
+> 04:15 Reto y resumen
+> 04:41 Cierre
+>
+> El código está en pantalla desde el minuto 01:00, y completo en el notebook.
+> Reto final: con el mes de ventas, ¿cuántos días se vendió más que el promedio? ¿Qué día fue el peor? La solución está en el comentario fijado.
+>
+> Video anterior: Máscaras booleanas en NumPy | Numpy 1D
+>
+> Fuentes: documentación oficial de NumPy (numpy.org) y de pandas (pandas.pydata.org). Ejemplos simplificados: el mes de ventas es simulado y los demás datos son inventados.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #numpy #cienciadedatos #estadistica
+
+**#:** #python #numpy #cienciadedatos #estadistica
+**Comentario fijado:** 🧩 Solución del reto final: 1) 15 días se vendió más que el promedio → (ventas > ventas.mean()).sum(). 2) El peor día fue el 25, con $732 → ventas.argmin() + 1 y ventas.min(). ¿Te salió igual? 👇 Gracias por terminar Numpy 1D 🎉

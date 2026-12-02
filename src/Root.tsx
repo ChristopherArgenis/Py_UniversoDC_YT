@@ -7,7 +7,8 @@ import { N01, N01ListasArreglos } from "./videos/N01ListasArreglos";
 import { N02, N02IndicesCortes } from "./videos/N02IndicesCortes";
 import { N03, N03Vectorizadas } from "./videos/N03Vectorizadas";
 import { N04, N04Mascaras } from "./videos/N04Mascaras";
-import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniPlantilla } from "./miniaturas/Miniaturas";
+import { N05, N05Resumir } from "./videos/N05Resumir";
+import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniPlantilla } from "./miniaturas/Miniaturas";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
 // Cada miniatura: <Still id="Mini-NN-Nombre"> de 1280×720.
@@ -63,6 +64,15 @@ export const RemotionRoot: React.FC = () => (
       />
       <Still id="Mini-N04-Mascaras" component={MiniN04A} width={MINI_W} height={MINI_H} />
       <Still id="Mini-N04-Mascaras-B" component={MiniN04B} width={MINI_W} height={MINI_H} />
+      <Composition
+        id="N05-Resumir"
+        component={N05Resumir}
+        durationInFrames={planificar(N05).total}
+        fps={FPS}
+        width={W}
+        height={H}
+      />
+      <Still id="Mini-N05-Resumir" component={MiniN05} width={MINI_W} height={MINI_H} />
     </Folder>
     <Folder name="Miniaturas">
       <Still id="Mini-00-Plantilla" component={MiniPlantilla} width={MINI_W} height={MINI_H} />

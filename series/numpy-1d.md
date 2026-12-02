@@ -1,6 +1,6 @@
 # Serie: Numpy 1D
 
-**Estado:** video 1 aprobado y renderizado (5:18); falta merge a `main` y publicar. Nada se renderiza hasta aprobar cada guion.
+**Estado:** serie completa (5 videos renderizados); falta merge a `main` de los notebooks 2–5 y publicar. · video 1 aprobado y renderizado (5:18); falta merge a `main` y publicar. Nada se renderiza hasta aprobar cada guion.
 Los demás videos: el dueño define su contenido (como hizo con el 1); aquí se van agregando.
 
 ## Idea
@@ -22,7 +22,7 @@ que son la base de pandas, Matplotlib y scikit-learn. Cada video sigue el conten
 | 2 | Índices y cortes en NumPy \| Numpy 1D | numpy índices / slicing numpy | `02-indices-y-cortes.ipynb` | renderizado · por publicar |
 | 3 | Operaciones vectorizadas en NumPy \| Numpy 1D | operaciones vectorizadas numpy | `03-operaciones-vectorizadas.ipynb` | renderizado · por publicar |
 | 4 | Máscaras booleanas en NumPy \| Numpy 1D | máscaras booleanas numpy / filtrar numpy | `04-mascaras-booleanas.ipynb` | renderizado · por publicar |
-| 5 | Resumir datos con NumPy \| Numpy 1D (último) | resumir datos numpy / argmax numpy | `05-resumir-datos.ipynb` | guion por aprobar |
+| 5 | Resumir datos con NumPy \| Numpy 1D (último) | resumir datos numpy / argmax numpy | `05-resumir-datos.ipynb` | renderizado · por publicar |
 
 ## Video 1 · De listas a arreglos
 Guion: `src/guiones/n01-listas-arreglos.json` (aprobado). Video: `src/videos/N01ListasArreglos.tsx` → 5:18. Título elegido: «De listas a arreglos | Numpy 1D».
@@ -125,7 +125,7 @@ Guion: `src/guiones/n04-mascaras.json` (aprobado). Video: `src/videos/N04Mascara
 **Miniatura (A, elegida por el dueño):** DATOS → MÁSCARA > 30 (plantilla con huecos) → SOLO PASAN [33 35 31].
 
 ## Video 5 · Resumir datos (Summarizing Data) — último de la serie
-Guion: `src/guiones/n05-resumir.json` (por aprobar). Duración estimada ~5:10–5:50.
+Guion: `src/guiones/n05-resumir.json` (aprobado). Video: `src/videos/N05Resumir.tsx` → 4:56. Título elegido: «Resumir datos con NumPy | Numpy 1D».
 
 | Contenido del dueño | Capítulo | Qué se ve |
 |---|---|---|

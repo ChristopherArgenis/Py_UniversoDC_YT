@@ -5,6 +5,7 @@ import { C, FONT } from "../kit/theme";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D } from "../kit/tres";
 import anioN04 from "../datos/n04-anio.json";
+import ventasN05 from "../datos/n05-ventas.json";
 
 // Miniaturas 1280×720, una por video. Máximo 3–4 palabras, distintas al título, un solo foco visual.
 // Exportar: npx remotion still <id> out/miniaturas/<id>.png
@@ -365,3 +366,44 @@ export const MiniN04B: React.FC = () => {
     </FondoNumpy1D>
   );
 };
+
+// ---------- Video 5: muchos datos → pocos números (resumir) ----------
+
+const KpiMini: React.FC<{ t: string; v: string; color: string }> = ({ t, v, color }) => (
+  <div style={{ width: 400, background: `${C.bg2}f0`, border: `5px solid ${color}`, borderRadius: 22, padding: "10px 22px", boxShadow: "0 8px 0 #0008" }}>
+    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, color: C.ink }}>{t}</div>
+    <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: 1.05, color, whiteSpace: "nowrap" }}>{v}</div>
+  </div>
+);
+
+export const MiniN05: React.FC = () => {
+  const v = ventasN05.ventas as number[];
+  const w = 520;
+  const h = 380;
+  const bw = w / v.length;
+  const Y = (x: number) => h - (x / 2400) * h;
+  const mejor = v.indexOf(Math.max(...v));
+  return (
+    <FondoNumpy1D sinCubo>
+      <AbsoluteFill style={{ padding: "130px 40px 40px 60px", display: "flex", flexDirection: "row", alignItems: "center", gap: 24 }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+          <svg width={w} height={h} style={{ filter: "drop-shadow(0 8px 0 #0008)" }}>
+            {v.map((x, i) => (
+              <rect key={i} x={i * bw + 2} y={Y(x)} width={bw - 4} height={h - Y(x)} rx={3} fill={i === mejor ? C.yellow : x > 1800 ? C.coral : `${C.blue}cc`} />
+            ))}
+          </svg>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 40, color: C.dim, ...CONTORNO, WebkitTextStroke: `5px ${C.bg}` }}>30 DÍAS</div>
+        </div>
+        <svg width={110} height={100} viewBox="0 0 170 140" style={{ filter: "drop-shadow(0 8px 0 #0008)", flexShrink: 0 }}>
+          <path d="M10 50 H100 V15 L160 70 L100 125 V90 H10 Z" fill={C.ink} stroke={C.bg} strokeWidth={8} strokeLinejoin="round" />
+        </svg>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <KpiMini t="TOTAL" v="$43,176" color={C.green} />
+          <KpiMini t="MEJOR DÍA" v="11" color={C.yellow} />
+          <KpiMini t="DÍAS > META" v="4" color={C.coral} />
+        </div>
+      </AbsoluteFill>
+    </FondoNumpy1D>
+  );
+};
+

@@ -1,0 +1,1 @@
+{"_nota": "Mes SIMULADO de ventas (ejemplo simplificado): np.random.default_rng(11).normal(1500, 400, 30).round().astype(int). Lo usan el video 5 y su notebook.", "ventas": [1514, 2044, 1990, 1296, 1381, 1289, 1728, 1478, 1799, 761, 2127, 1461, 1772, 1445, 1348, 1685, 1830, 1419, 1439, 1774, 1152, 894, 1658, 1232, 732, 1174, 1313, 1023, 903, 1515]}
