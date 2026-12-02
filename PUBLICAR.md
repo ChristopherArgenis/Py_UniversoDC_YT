@@ -182,7 +182,7 @@ Plantilla por video:
 **Alternativas:** Filtra datos sin for: máscaras de NumPy | Numpy 1D · Arreglos booleanos y máscaras | Numpy 1D
 **Plantilla:** A (4 bloques + respuesta del reto del video 3)
 **Video:** `out/N04-Mascaras.mp4` (4:13, 1920×1080)
-**Miniatura:** `Mini-N04-Mascaras` → "24 DÍAS > 30 °C" sobre las 365 barras del año con los días de calor en coral (el gancho)
+**Miniatura (A, elegida por el dueño):** `Mini-N04-Mascaras` → DATOS [21 33 19 35 28 31 24] → MÁSCARA > 30 (plantilla con huecos) → SOLO PASAN [33 35 31]
 **Notebook:** Notebook/Numpy-1D/04-mascaras-booleanas.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
 **Descripción:** `videos/n04-mascaras/descripcion.txt`
 

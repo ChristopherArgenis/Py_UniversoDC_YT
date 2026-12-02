@@ -22,7 +22,7 @@ que son la base de pandas, Matplotlib y scikit-learn. Cada video sigue el conten
 | 2 | Índices y cortes en NumPy \| Numpy 1D | numpy índices / slicing numpy | `02-indices-y-cortes.ipynb` | renderizado · por publicar |
 | 3 | Operaciones vectorizadas en NumPy \| Numpy 1D | operaciones vectorizadas numpy | `03-operaciones-vectorizadas.ipynb` | renderizado · por publicar |
 | 4 | Máscaras booleanas en NumPy \| Numpy 1D | máscaras booleanas numpy / filtrar numpy | `04-mascaras-booleanas.ipynb` | renderizado · por publicar |
-| 5 | (el dueño define el contenido) | | | |
+| 5 | Resumir datos con NumPy \| Numpy 1D (último) | resumir datos numpy / argmax numpy | `05-resumir-datos.ipynb` | guion por aprobar |
 
 ## Video 1 · De listas a arreglos
 Guion: `src/guiones/n01-listas-arreglos.json` (aprobado). Video: `src/videos/N01ListasArreglos.tsx` → 5:18. Título elegido: «De listas a arreglos | Numpy 1D».
@@ -122,8 +122,30 @@ Guion: `src/guiones/n04-mascaras.json` (aprobado). Video: `src/videos/N04Mascara
 **Títulos (≤ 60):** 1. Máscaras booleanas en NumPy | Numpy 1D (38) · 2. Filtra datos sin for: máscaras de NumPy | Numpy 1D (50) ·
 3. Arreglos booleanos y máscaras | Numpy 1D (40).
 
-**Miniatura (propuesta, ligada al título):** las 365 barras del año con solo las de más de 30 °C encendidas en coral y
-«24 DÍAS > 30 °C» (el filtro hecho visible; es el gancho del video).
+**Miniatura (A, elegida por el dueño):** DATOS → MÁSCARA > 30 (plantilla con huecos) → SOLO PASAN [33 35 31].
+
+## Video 5 · Resumir datos (Summarizing Data) — último de la serie
+Guion: `src/guiones/n05-resumir.json` (por aprobar). Duración estimada ~5:10–5:50.
+
+| Contenido del dueño | Capítulo | Qué se ve |
+|---|---|---|
+| (gancho) | Un mes en 5 números | Mes simulado de ventas: total $43,176 · promedio $1,439.2 · mejor día 11 · 4 días > meta · $1,997.8 |
+| (reto del video 4) | Respuesta del reto | 23 múltiplos de 3 o de 5 (rejilla iluminada) |
+| (teoría) | ¿Qué es resumir? | **Three.js:** 7 cubos se funden en uno (la suma) |
+| 1. Summarizing Data with Aggregates | Agregados | sum, mean, min, max, rango, median, std |
+| 2. Counting with Boolean Masks | Contar con máscaras | `.sum()`, `np.count_nonzero`, `.mean()` como porcentaje, rangos |
+| 3. Finding Extreme Positions | Posiciones extremas | `argmax`/`argmin`, leer el día con la posición; cuidado: empates → la primera |
+| 4. Summarizing Masked Data | Resumir lo filtrado | promedio de grupos; cuidado: selección vacía → nan |
+| 5. Summarizing Data Practice | Práctica: el mes de ventas | Responde el gancho paso a paso con todo lo de la serie |
+| (3 ejemplos) | Dónde se usa | Horno (rango, argmax) · Sensores (misma media, distinta std) · Calificaciones |
+| (plus) | Plus: Ciencia de Datos | `describe()` de pandas; std de NumPy (ddof=0) vs pandas (ddof=1) |
+| (reto) | Reto y resumen | ¿Cuántos días > promedio (15)? ¿Peor día (25, $732)? → solución en el comentario fijado |
+
+**Títulos (≤ 60):** 1. Resumir datos con NumPy | Numpy 1D (34) · 2. Promedio, máximo y argmax en NumPy | Numpy 1D (45) ·
+3. Estadística básica con NumPy | Numpy 1D (39).
+
+**Miniatura (propuesta, ligada al título):** las 30 barras del mes que se «resumen» en un tablero de 3 cifras grandes
+(TOTAL $43,176 · MEJOR DÍA 11 · 4 DÍAS > META), con una flecha de las barras al tablero: muchos datos → pocos números.
 
 ## Nota de formato
 El último video de Numpy 1D conserva el formato de la serie (sello y respuesta del reto al inicio). Desde la siguiente
