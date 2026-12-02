@@ -229,7 +229,7 @@ Plantilla por video:
 **Alternativas:** Promedio, máximo y argmax en NumPy | Numpy 1D · Estadística básica con NumPy | Numpy 1D
 **Plantilla:** A (5 bloques + práctica guiada + respuesta del reto del video 4)
 **Video:** `out/N05-Resumir.mp4` (4:56, 1920×1080)
-**Miniatura:** `Mini-N05-Resumir` → 30 DÍAS (barras) → TOTAL $43,176 · MEJOR DÍA 11 · DÍAS > META 4
+**Miniatura (original, elegida por el dueño):** `Mini-N05-Resumir` → 30 DÍAS (barras) → TOTAL $43,176 · MEJOR DÍA 11 · DÍAS > META 4
 **Notebook:** Notebook/Numpy-1D/05-resumir-datos.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
 **Descripción:** `videos/n05-resumir/descripcion.txt`
 
