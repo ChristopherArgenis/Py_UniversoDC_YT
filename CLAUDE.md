@@ -99,6 +99,10 @@ Numpy 1D termina con su formato actual. **En TODAS las series siguientes es obli
   `scripts/logo_python.py` y `scripts/logo_pandas.py`): va **justo después del gancho** (≈0:15–0:20), nunca al
   inicio. Solo en el primer video de cada serie y en videos clave, no en todos.
   Logos oficiales sin alterar: pandas siempre en minúsculas y, a todo color, sobre fondo blanco (por eso su intro es clara).
+- **Logos SIEMPRE con sus colores originales (regla del dueño)**, en video, escenas 3D y miniaturas: nunca la versión
+  blanca ni de un solo color. pandas = barras azules `#150458` + cuadro amarillo `#FFCA00` + cuadro magenta `#E70488`;
+  Python = serpiente azul `#3776AB` + amarilla `#FFD43B`. Si la escena es oscura, el logo de pandas va sobre un panel
+  o tarjeta blanca (su guía pide color solo sobre blanco), no en blanco. (En «De listas a Series» quedó en blanco: no repetir.)
 
 ## Las 3 plantillas (todas abren con Gancho)
 Cada guion declara `"plantilla": "A" | "B" | "C"`. Los ids de escena de la tabla se usan tal cual en el JSON.
