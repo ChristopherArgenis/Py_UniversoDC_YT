@@ -1,6 +1,6 @@
 # Serie: Pandas básico
 
-**Estado:** video 1 en guion (esperando aprobación). Los demás videos los define el dueño poco a poco (como en Numpy 1D).
+**Estado:** video 1 renderizado (falta merge a main y subirlo). Los demás videos los define el dueño poco a poco (como en Numpy 1D).
 
 ## Idea
 Aprender **pandas desde cero**: de las listas y los arreglos de NumPy a las Series y los DataFrame, con datos reales
@@ -25,7 +25,7 @@ y ejemplos marcados como "Ejemplo simplificado". Cada video sigue el contenido y
 ## Videos
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
-| 1 | De listas a Series \| Pandas básico (elegido) | pandas series | `01-listas-a-series.ipynb` | guion por aprobar |
+| 1 | De listas a Series \| Pandas básico (elegido) | pandas series | `01-listas-a-series.ipynb` | renderizado |
 
 ## Video 1 · De listas a Series
 Guion: `src/guiones/p01-listas-series.json` → `out/guiones/p01-listas-series.md` (~6:16 estimado).

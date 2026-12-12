@@ -5,7 +5,7 @@
   "serie": "Pandas básico",
   "plantilla": "A",
   "notebook": "Notebook/Pandas-Basico/01-listas-a-series.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#e70488",
@@ -47,7 +47,8 @@
       "pantalla": "Intro-Pandas (7 s, sin voz): la tabla de 6 × 4 celdas se desarma y arma la marca de pandas a todo color sobre fondo claro; «Curso de pandas básico» + @UniversoCienciaDatos. La música baja durante la intro (trae sus propios efectos).",
       "voz": {},
       "min": 7.0,
-      "pausa": 0
+      "pausa": 0,
+      "limpia": true
     },
     {
       "id": "teoria",

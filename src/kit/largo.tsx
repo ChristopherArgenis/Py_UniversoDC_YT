@@ -32,6 +32,8 @@ export type EscenaGuion = {
   pausa?: number;
   /** Duración mínima de la escena en segundos. */
   min?: number;
+  /** Escena a pantalla completa (intro del logo): sin barra de capítulos ni handle, y la música más baja. */
+  limpia?: boolean;
 };
 
 export type Guion = {
@@ -62,6 +64,7 @@ export type EscenaPlan = {
   from: number;
   frames: number;
   lineas: LineaPlan[];
+  limpia?: boolean;
 };
 
 export type Plan = { escenas: EscenaPlan[]; total: number; vozCompleta: boolean };
@@ -94,7 +97,7 @@ export const planificar = (g: Guion): Plan => {
     });
     t += segAFrames(e.pausa ?? tiempos.pausa);
     const frames = Math.max(t, segAFrames(e.min ?? 0));
-    const plan: EscenaPlan = { id: e.id, capitulo: e.capitulo, from, frames, lineas };
+    const plan: EscenaPlan = { id: e.id, capitulo: e.capitulo, from, frames, lineas, limpia: e.limpia };
     from += frames;
     return plan;
   });
@@ -154,7 +157,13 @@ const MusicaFondo: React.FC<{ src: string; plan: Plan; alto?: number; bajo?: num
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         });
-        return (alto - (alto - bajo) * k) * entra * sale;
+        // En escenas limpias (intro del logo, con sus propios efectos) la música baja.
+        let limpia = 1;
+        for (const e of plan.escenas) {
+          if (!e.limpia) continue;
+          limpia = Math.min(limpia, interpolate(f, [e.from - 10, e.from + 6, e.from + e.frames - 6, e.from + e.frames + 10], [1, 0.35, 0.35, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+        }
+        return (alto - (alto - bajo) * k) * entra * sale * limpia;
       }}
     />
   );
@@ -345,6 +354,17 @@ const Entrada: React.FC<{ children: React.ReactNode; sinFundido?: boolean }> = (
   );
 };
 
+/** Oculta (con fundido corto) lo que lleva dentro durante las escenas `limpia`. */
+const FueraDeLimpias: React.FC<{ plan: Plan; children: React.ReactNode }> = ({ plan, children }) => {
+  const frame = useCurrentFrame();
+  let o = 1;
+  for (const e of plan.escenas) {
+    if (!e.limpia) continue;
+    o = Math.min(o, interpolate(frame, [e.from - 1, e.from, e.from + e.frames - 1, e.from + e.frames + 8], [1, 0, 0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  }
+  return <AbsoluteFill style={{ opacity: o, pointerEvents: "none" }}>{children}</AbsoluteFill>;
+};
+
 export const VideoLargo: React.FC<{
   guion: Guion;
   escenas: Escenas;
@@ -368,8 +388,10 @@ export const VideoLargo: React.FC<{
         );
       })}
       {extra}
-      <Handle />
-      <BarraCapitulos plan={plan} acento={acento} />
+      <FueraDeLimpias plan={plan}>
+        <Handle />
+        <BarraCapitulos plan={plan} acento={acento} />
+      </FueraDeLimpias>
       {guion.subtitulos !== false && <Subtitulos plan={plan} />}
       <Narracion id={guion.id} plan={plan} />
       <MusicaFondo src={guion.musica} plan={plan} />
