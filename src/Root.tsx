@@ -3,6 +3,7 @@ import { FPS, H, W } from "./kit/theme";
 import { planificar } from "./kit/largo";
 import { MINI_H, MINI_W } from "./kit/miniatura";
 import { Plantilla, PLANTILLA } from "./videos/Plantilla";
+import { INTRO_PY_FRAMES, IntroPython } from "./videos/IntroPython";
 import { N01, N01ListasArreglos } from "./videos/N01ListasArreglos";
 import { N02, N02IndicesCortes } from "./videos/N02IndicesCortes";
 import { N03, N03Vectorizadas } from "./videos/N03Vectorizadas";
@@ -17,6 +18,7 @@ import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, Mini
 export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Videos">
+      <Composition id="Intro-Python" component={IntroPython} durationInFrames={INTRO_PY_FRAMES} fps={FPS} width={W} height={H} />
       <Composition
         id="00-Plantilla"
         component={Plantilla}
