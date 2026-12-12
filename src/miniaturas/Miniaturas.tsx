@@ -527,28 +527,34 @@ export const MiniN05V3: React.FC = () => {
 // ---------- Pandas básico ----------
 // Reglas del Asistente de IA del canal (ver CLAUDE.md): máximo 3 elementos (texto de 2–4 palabras, logo grande,
 // un apoyo visual), fondo oscuro limpio, esquinas libres. Identidad de serie: este fondo, la paleta y el encuadre
-// (texto arriba a la izquierda, apoyo abajo a la izquierda, logo de pandas blanco a la derecha).
+// (texto arriba a la izquierda, apoyo abajo a la izquierda, logo de pandas a todo color en tarjeta blanca a la derecha).
 
 const MAGENTA_PD = "#e70488";
 
-/** Marca oficial de pandas (viewBox 210.21 × 280.43) en su versión blanca, la de fondos oscuros. */
+/**
+ * Marca oficial de pandas a todo color (viewBox 210.21 × 280.43): barras azules, cuadro amarillo y cuadro magenta.
+ * La guía de marca pide la versión a color solo sobre blanco, así que va en su propia tarjeta blanca.
+ */
 const LogoPandas: React.FC<{ alto: number }> = ({ alto }) => {
-  const R: [number, number, number, number][] = [
-    [35.81, 84.15, 24.09, 166.27],
-    [74.51, 43.03, 24.09, 50.02],
-    [74.51, 107.65, 24.09, 23.6],
-    [74.51, 145.78, 24.09, 50.02],
-    [112.41, 84.21, 24.09, 50.02],
-    [112.41, 148.84, 24.09, 23.6],
-    [112.41, 187.05, 24.09, 50.02],
-    [150.3, 30.0, 24.09, 166.27],
+  const AZUL = "#150458";
+  const R: [number, number, number, number, string][] = [
+    [35.81, 84.15, 24.09, 166.27, AZUL],
+    [74.51, 43.03, 24.09, 50.02, AZUL],
+    [74.51, 107.65, 24.09, 23.6, "#FFCA00"],
+    [74.51, 145.78, 24.09, 50.02, AZUL],
+    [112.41, 84.21, 24.09, 50.02, AZUL],
+    [112.41, 148.84, 24.09, 23.6, "#E70488"],
+    [112.41, 187.05, 24.09, 50.02, AZUL],
+    [150.3, 30.0, 24.09, 166.27, AZUL],
   ];
   return (
-    <svg height={alto} width={(alto * 210.21) / 280.43} viewBox="0 0 210.21 280.43" style={{ filter: "drop-shadow(0 12px 30px #000a)" }}>
-      {R.map(([x, y, w, h], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} fill="#ffffff" />
-      ))}
-    </svg>
+    <div style={{ background: "#ffffff", borderRadius: 40, padding: "28px 34px", boxShadow: "0 18px 50px #000b" }}>
+      <svg height={alto} width={(alto * 210.21) / 280.43} viewBox="0 0 210.21 280.43" style={{ display: "block" }}>
+        {R.map(([x, y, w, h, c], i) => (
+          <rect key={i} x={x} y={y} width={w} height={h} fill={c} />
+        ))}
+      </svg>
+    </div>
   );
 };
 
@@ -585,8 +591,8 @@ export const MiniP01: React.FC = () => (
       <FilaMini k="mar" v="95" />
       <FilaMini k="mié" v="140" />
     </div>
-    <div style={{ position: "absolute", left: 830, top: 80 }}>
-      <LogoPandas alto={500} />
+    <div style={{ position: "absolute", left: 800, top: 70 }}>
+      <LogoPandas alto={440} />
     </div>
   </FondoPandas>
 );

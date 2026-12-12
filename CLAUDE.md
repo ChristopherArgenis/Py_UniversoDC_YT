@@ -201,7 +201,8 @@ casos reales). C si la serie es una secuencia estricta (cada tema necesita el an
 2. **Texto grande y legible:** 2 a 4 palabras, sans-serif muy gruesa (Poppins 900), blanco o amarillo brillante,
    con borde oscuro o sombra (`CONTORNO`) para que se lea en el celular.
 3. **Alto contraste:** fondo oscuro limpio (azul marino profundo, gris carbón o negro degradado). Nunca fondo blanco
-   ni sobrecargado (por eso el logo de pandas va en su versión blanca, la oficial para fondos oscuros).
+   ni sobrecargado. El logo va con sus colores originales; el de pandas, como su marca pide color solo sobre blanco,
+   va dentro de una tarjeta blanca redondeada (el fondo sigue oscuro).
 4. **Elemento visual claro:** el logo grande y nítido, más un gráfico simple, una tabla limpia o una flecha de
    «antes y después», sin texto minúsculo. Nada de capturas con bloques largos de código.
 5. **Zonas seguras:** margen libre en las esquinas, sobre todo abajo a la derecha (la duración del video).

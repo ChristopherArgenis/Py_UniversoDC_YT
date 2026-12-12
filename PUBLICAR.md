@@ -277,7 +277,7 @@ Plantilla por video:
 **Alternativas:** Series de pandas desde cero | Pandas básico · Qué es una Series en pandas | Pandas básico
 **Plantilla:** A con la LEY de apertura (gancho con la trampa del NaN → intro 3D del logo de pandas → contenido)
 **Video:** `out/P01-ListasSeries.mp4` (5:06, 1920×1080)
-**Miniatura:** `Mini-P01-ListasSeries` → BUSCA POR NOMBRE · Series lun 120 · mar 95 · mié 140 · logo de pandas blanco (reglas del Asistente de IA)
+**Miniatura:** `Mini-P01-ListasSeries` → BUSCA POR NOMBRE · Series lun 120 · mar 95 · mié 140 · logo de pandas a todo color en tarjeta blanca (reglas del Asistente de IA)
 **Notebook:** Notebook/Pandas-Basico/01-listas-a-series.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
 **Descripción:** `videos/p01-listas-series/descripcion.txt`
 
