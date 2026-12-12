@@ -10,22 +10,23 @@ import { C, FONT, HANDLE } from "../kit/theme";
 
 // Intro 3D: dos serpientes llegan nadando y se enroscan hasta formar el logo de Python.
 // · Las serpientes en movimiento son tubos de Three.js que avanzan por su propio rastro (cada punto del cuerpo
-//   pasa por donde pasó la cabeza: así se mueve una serpiente de verdad).
-// · Al llegar se aplanan y se cambian por el modelo final hecho con Sculta (scripts/logo_python.py):
-//   mismo contorno y mismo perfil elíptico, por eso el cambio no se nota.
+//   pasa por donde pasó la cabeza: así se mueve una serpiente de verdad). Su ruta final es la «columna
+//   vertebral» de cada serpiente del logo oficial (scripts/logo_python.py comprueba que el tubo quepa dentro).
+// · Al llegar, el logo hecho con Sculta (public/intro/python-logo.glb) se «infla» alrededor del tubo hasta su
+//   grosor final y el tubo queda escondido dentro; luego se abren los ojos.
 // Todo sale de useCurrentFrame() (ver .claude/skills/threejs-remotion).
 
 export const INTRO_PY_FRAMES = 210;
 
-const GROSOR = datos.w;
+const GROSOR = 2 * datos.r;
 const PROF = datos.prof;
 const AZUL = datos.colores.azul;
 const AMARILLO = datos.colores.amarilla;
 
 const LLEGA = 104; // frame en que las dos ya están en su lugar
-const APLANA = 16; // frames que tarda en aplanarse
-const CAMBIO = LLEGA + APLANA; // frame del cambio al modelo de Sculta
-const OJOS = CAMBIO + 4;
+const CRECE = 18; // frames que tarda el logo en inflarse alrededor del tubo
+const CAMBIO = LLEGA + CRECE; // desde aquí solo queda el modelo de Sculta
+const OJOS = CAMBIO + 2;
 const TEXTO = CAMBIO + 14;
 const RETRASO_AMARILLA = 6;
 
@@ -51,7 +52,7 @@ function construirRuta(centro: number[][], fase: number): Ruta {
   const paso = 0.02;
   for (let d = aprox; d > 0; d -= paso) {
     // amplitud que se apaga al llegar a la cola: entra ondulando y termina recta
-    const amp = 0.32 * suave(0.25, 1.9, d);
+    const amp = 0.28 * suave(0.25, 1.9, d);
     const onda = Math.sin((d / 1.35) * Math.PI * 2 + fase);
     pts.push(
       P[0]
@@ -92,13 +93,13 @@ const Serpiente: React.FC<{ ruta: Ruta; color: string; retraso: number }> = ({ r
   const frame = useCurrentFrame();
   // la cabeza arranca ya dentro del cuadro (cuadro 0 lleno) y frena al llegar
   const total = ruta.aprox + ruta.largo;
-  const inicio = ruta.aprox - 1.75;
+  const inicio = ruta.aprox - 1.2;
   const cabeza = interpolate(frame - retraso, [0, LLEGA - retraso], [inicio, total], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.42, 0.05, 0.3, 1),
   });
-  const plano = interpolate(frame, [LLEGA, CAMBIO], [1, PROF / GROSOR], {
+  const plano = interpolate(frame, [LLEGA, CAMBIO], [1, (PROF * 0.8) / GROSOR], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
@@ -179,7 +180,7 @@ const Camara: React.FC = () => {
   // se acerca y gira de lado a casi de frente; al final, un vaivén muy lento para que se note el 3D
   const k = interpolate(frame, [0, CAMBIO], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const ang = interpolate(k, [0, 1], [-28, -6]) + interpolate(frame, [CAMBIO, INTRO_PY_FRAMES], [0, 12], { extrapolateLeft: "clamp" });
-  const dist = interpolate(k, [0, 1], [7.2, 5.7]);
+  const dist = interpolate(k, [0, 1], [7.8, 6.4]);
   const alto = interpolate(k, [0, 1], [-0.5, -0.9]);
   useLayoutEffect(() => {
     const r = (ang * Math.PI) / 180;
@@ -199,6 +200,11 @@ export const IntroPython: React.FC = () => {
   const rutaAmarilla = useMemo(() => construirRuta(datos.amarilla, Math.PI), []);
   const ojos = spring({ frame: frame - OJOS, fps, config: { damping: 9, mass: 0.5 } });
   const texto = spring({ frame: frame - TEXTO, fps, config: { damping: 200 } });
+  const infla = interpolate(frame, [LLEGA, CAMBIO], [0.02, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.back(1.6)),
+  });
   const halo = interpolate(frame, [LLEGA - 10, CAMBIO + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // brillo que barre el logo justo después del cambio
   const barrido = interpolate(frame, [CAMBIO, CAMBIO + 40], [-6, 6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -211,7 +217,7 @@ export const IntroPython: React.FC = () => {
         }}
       />
       <AbsoluteFill style={{ top: -150 }}>
-        <ThreeCanvas width={1920} height={1080} style={{ position: "absolute", inset: 0 }} gl={{ antialias: true, alpha: true }} dpr={1} camera={{ fov: 38, near: 0.1, far: 100 }}>
+        <ThreeCanvas width={1920} height={1230} style={{ position: "absolute", top: 0, left: 0 }} gl={{ antialias: true, alpha: true }} dpr={1} camera={{ fov: 38, near: 0.1, far: 100 }}>
           <Camara />
           <ambientLight intensity={0.5} />
           <directionalLight position={[3, 4, 7]} intensity={2.2} />
@@ -224,12 +230,12 @@ export const IntroPython: React.FC = () => {
             </>
           ) : null}
           {/* el modelo de Sculta se monta desde el inicio (oculto) para que ya esté cargado al cambiar */}
-          <group visible={frame >= CAMBIO}>
+          <group visible={frame >= LLEGA} scale={[1, 1, infla]}>
             <LogoSculta ojos={ojos} />
           </group>
         </ThreeCanvas>
       </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 150 }}>
+      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 110 }}>
         <div
           style={{
             fontFamily: FONT,
