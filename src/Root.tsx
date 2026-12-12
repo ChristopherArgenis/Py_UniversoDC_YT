@@ -4,6 +4,7 @@ import { planificar } from "./kit/largo";
 import { MINI_H, MINI_W } from "./kit/miniatura";
 import { Plantilla, PLANTILLA } from "./videos/Plantilla";
 import { INTRO_PY_FRAMES, IntroPython } from "./videos/IntroPython";
+import { INTRO_PD_FRAMES, IntroPandas } from "./videos/IntroPandas";
 import { N01, N01ListasArreglos } from "./videos/N01ListasArreglos";
 import { N02, N02IndicesCortes } from "./videos/N02IndicesCortes";
 import { N03, N03Vectorizadas } from "./videos/N03Vectorizadas";
@@ -19,6 +20,7 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Videos">
       <Composition id="Intro-Python" component={IntroPython} durationInFrames={INTRO_PY_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="Intro-Pandas" component={IntroPandas} durationInFrames={INTRO_PD_FRAMES} fps={FPS} width={W} height={H} />
       <Composition
         id="00-Plantilla"
         component={Plantilla}
