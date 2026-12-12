@@ -1,0 +1,305 @@
+{
+  "_nota": "pandas básico · Video 1. Primera serie con la LEY de apertura: sin saludo, sin sello y sin repaso; el gancho es una trampa (suma con NaN) y su solución sale en pantalla antes del segundo 15. Intro 3D de pandas justo después del gancho (primer video de la serie). Plantilla A con los 4 subtemas del dueño en su orden. Salidas verificadas con pandas 3.0.5 / NumPy 2.5.3 (los valores sueltos se muestran con print(), como en Numpy 1D). En pandas 2 el texto sale como object y ventas[0] da aviso en vez de error: se dice en pantalla.",
+  "id": "p01-listas-series",
+  "titulo": "De listas a Series | pandas básico",
+  "serie": "pandas básico",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Basico/01-listas-a-series.ipynb",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Por qué NaN?",
+      "pantalla": "Cuadro 0 lleno: Celda con tienda_a (lun, mar, mié) y tienda_b (mar, mié, jue) ya escritas y la salida de tienda_a + tienda_b con los dos NaN y los decimales marcados en morado (cuidado). g2: flechas que unen mar↔mar y mié↔mié; 'lun' y 'jue' quedan solos. g3 (antes de 0:15): segunda línea con .add(tienda_b, fill_value=0) y su salida en verde.",
+      "codigo": [
+        "tienda_a = pd.Series([10, 20, 30], index=['lun', 'mar', 'mié'])",
+        "tienda_b = pd.Series([1, 2, 3], index=['mar', 'mié', 'jue'])",
+        "tienda_a + tienda_b",
+        "# jue     NaN",
+        "# lun     NaN",
+        "# mar    21.0",
+        "# mié    32.0",
+        "# dtype: float64",
+        "---",
+        "tienda_a.add(tienda_b, fill_value=0)",
+        "# jue     3.0",
+        "# lun    10.0",
+        "# mar    21.0",
+        "# mié    32.0",
+        "# dtype: float64"
+      ],
+      "voz": {
+        "g1": "Sumas las ventas de dos tiendas con pandas… y te devuelve NaN y decimales.",
+        "g2": "Pandas suma por etiqueta, no por posición: el lunes solo existe en una tienda.",
+        "g3": "Si quieres que lo que falta cuente como cero, usa add con fill value igual a cero. Hoy entiendes por qué."
+      },
+      "sub": {
+        "g3": "Si quieres que lo que falta cuente como cero: .add(..., fill_value=0). Hoy entiendes por qué."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro-Pandas (7 s, sin voz): la tabla de 6 × 4 celdas se desarma y arma la marca de pandas a todo color sobre fondo claro; «Curso de pandas básico» + @UniversoCienciaDatos. La música baja durante la intro (trae sus propios efectos).",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0
+    },
+    {
+      "id": "teoria",
+      "capitulo": "De listas a Series",
+      "pantalla": "Three.js (escena 1 de 2): a la izquierda, el logo 3D de Python pequeño girando despacio sobre una fila de 4 celdas [120, 95, 140, 80] con sus posiciones 0 1 2 3 en amarillo. t2: a la derecha, el logo 3D de pandas (versión blanca, la de fondos oscuros) y las mismas celdas giran hasta formar una columna; a su izquierda entran las etiquetas lun · mar · mié · jue (índice, amarillo). Chip: «Series = valores + índice». t3: aparece una segunda columna con las etiquetas en otro orden y líneas unen cada etiqueta con su pareja.",
+      "voz": {
+        "t1": "Una lista de Python guarda valores en orden, y para encontrarlos usas su posición: cero, uno, dos…",
+        "t2": "Una Series de pandas guarda los mismos valores, pero cada uno con una etiqueta: su índice. Es como una columna de Excel con un nombre en cada fila.",
+        "t3": "Por eso pandas puede buscar y sumar por nombre: el lunes con el lunes, aunque estén en distinto lugar."
+      },
+      "sub": {
+        "t1": "Una lista de Python guarda valores en orden, y para encontrarlos usas su posición: 0, 1, 2…"
+      }
+    },
+    {
+      "id": "crear",
+      "capitulo": "Tu primera Series",
+      "pantalla": "Celda 1 que se escribe línea por línea con su salida real; resaltada la línea pd.Series(...). Etiquetas sobre la salida: índice (amarillo) · valores (azul) · dtype (verde). Celda 2 con index= y name=, y el diccionario de precios.",
+      "codigo": [
+        "import pandas as pd",
+        "ventas = pd.Series([120, 95, 140, 80])",
+        "ventas",
+        "# 0    120",
+        "# 1     95",
+        "# 2    140",
+        "# 3     80",
+        "# dtype: int64",
+        "print(type(ventas))     # <class 'pandas.Series'>",
+        "print(ventas.values)     # [120  95 140  80]",
+        "print(ventas.index)      # RangeIndex(start=0, stop=4, step=1)",
+        "---",
+        "ventas = pd.Series([120, 95, 140, 80],",
+        "                   index=['lun', 'mar', 'mié', 'jue'],",
+        "                   name='ventas')",
+        "ventas",
+        "# lun    120",
+        "# mar     95",
+        "# mié    140",
+        "# jue     80",
+        "# Name: ventas, dtype: int64",
+        "precios = pd.Series({'café': 35, 'té': 28, 'pan': 18})",
+        "precios",
+        "# café    35",
+        "# té      28",
+        "# pan     18",
+        "# dtype: int64"
+      ],
+      "voz": {
+        "c1": "Primero importamos pandas como pe de: así lo escribe todo el mundo.",
+        "c2": "Pe de punto Series, con ese mayúscula, recibe una lista. Mira la salida: a la izquierda, el índice; a la derecha, los valores; y abajo, el tipo de dato.",
+        "c3": "Por dentro, los valores son un arreglo de NumPy, el que ya conoces. Y si no le das un índice, pandas pone uno de cero a tres.",
+        "c4": "Con index le pones tus propias etiquetas, y con name le das un nombre a la Series.",
+        "c5": "Y si ya tienes un diccionario, sus claves se vuelven el índice, y sus valores, los datos."
+      },
+      "sub": {
+        "c1": "Primero importamos pandas como pd: así lo escribe todo el mundo.",
+        "c2": "pd.Series(), con S mayúscula, recibe una lista. Mira la salida: a la izquierda, el índice; a la derecha, los valores; y abajo, el tipo de dato.",
+        "c3": "Por dentro, los valores son un arreglo de NumPy, el que ya conoces. Y si no le das un índice, pandas pone uno de 0 a 3.",
+        "c4": "Con index= le pones tus propias etiquetas, y con name= le das un nombre a la Series."
+      },
+      "pausa": 1.0
+    },
+    {
+      "id": "indices",
+      "capitulo": "El índice",
+      "pantalla": "Split: a la derecha la columna ventas (lun 120 · mar 95 · mié 140 · jue 80) con etiquetas en amarillo y posiciones 0–3 en gris; cada línea de la celda ilumina la casilla que toca. .loc ilumina la etiqueta; .iloc, la posición. El corte 'mar':'mié' ilumina las dos (incluye el final). Luego `Cuidado` (morado): ventas[0] → KeyError: 0, y el índice de números [3, 2, 1] donde s[1] da 70 pero s.iloc[1] da 60. Nota pequeña: «En pandas 2, ventas[0] da un aviso en vez de error».",
+      "codigo": [
+        "print(ventas['mar'])          # 95",
+        "print(ventas.loc['mar'])      # 95   por etiqueta",
+        "print(ventas.iloc[0])         # 120  por posición",
+        "ventas.loc['mar':'mié']       # ¡incluye 'mié'!",
+        "# mar     95",
+        "# mié    140",
+        "# Name: ventas, dtype: int64",
+        "print('lun' in ventas)        # True  (busca en el índice)",
+        "---",
+        "ventas[0]                     # KeyError: 0",
+        "s = pd.Series([50, 60, 70], index=[3, 2, 1])",
+        "print(s[1], s.iloc[1])        # 70 60"
+      ],
+      "voz": {
+        "i1": "El índice es la forma de llegar a cada valor. Con corchetes y la etiqueta, o mejor con punto loc, buscas por nombre: el martes, noventa y cinco.",
+        "i2": "Con punto i loc buscas por posición, como en una lista: la posición cero es el lunes.",
+        "i3": "Ojo: al cortar con etiquetas, el final sí se incluye. De martes a miércoles te da los dos.",
+        "i4": "Y in pregunta si una etiqueta existe en el índice, no si existe un valor.",
+        "i5": "La trampa: ventas de cero ya no significa la posición cero. En pandas tres busca la etiqueta cero, y como no existe, da error.",
+        "i6": "Y si las etiquetas son números, es peor: s de uno te da la etiqueta uno, setenta, no la segunda posición. Usa loc para etiquetas e i loc para posiciones, y nunca te confundes."
+      },
+      "sub": {
+        "i1": "El índice es la forma de llegar a cada valor. Con [ ] y la etiqueta, o mejor con .loc, buscas por nombre: el martes, 95.",
+        "i2": "Con .iloc buscas por posición, como en una lista: la posición 0 es el lunes.",
+        "i4": "Y in pregunta si una etiqueta existe en el índice, no si existe un valor.",
+        "i5": "La trampa: ventas[0] ya no significa la posición 0. En pandas 3 busca la etiqueta 0, y como no existe, da error.",
+        "i6": "Y si las etiquetas son números, es peor: s[1] te da la etiqueta 1 (70), no la segunda posición. Usa .loc para etiquetas e .iloc para posiciones, y nunca te confundes."
+      },
+      "pausa": 1.0
+    },
+    {
+      "id": "sumar",
+      "capitulo": "Sumar por etiquetas",
+      "pantalla": "Tres filas con el mismo «+»: lista [10, 20, 30] + [1, 2, 3] → [10, 20, 30, 1, 2, 3] (las pega) · NumPy → [11 22 33] (por posición) · pandas → por etiqueta. Luego la celda de gastos de enero y febrero: dos columnas con etiquetas en distinto orden, líneas que unen renta↔renta y comida↔comida; luz e internet quedan solos → NaN (morado). Al final, la versión con fill_value=0 en verde.",
+      "codigo": [
+        "print([10, 20, 30] + [1, 2, 3])                      # [10, 20, 30, 1, 2, 3]",
+        "print(np.array([10, 20, 30]) + np.array([1, 2, 3]))  # [11 22 33]",
+        "---",
+        "enero   = pd.Series({'renta': 5000, 'comida': 3200, 'luz': 450})",
+        "febrero = pd.Series({'comida': 2900, 'renta': 5000, 'internet': 399})",
+        "enero + febrero",
+        "# comida       6100.0",
+        "# internet        NaN",
+        "# luz             NaN",
+        "# renta       10000.0",
+        "# dtype: float64",
+        "enero.add(febrero, fill_value=0)",
+        "# comida       6100.0",
+        "# internet      399.0",
+        "# luz           450.0",
+        "# renta       10000.0",
+        "# dtype: float64"
+      ],
+      "voz": {
+        "s1": "El mismo más hace tres cosas distintas. Con listas, las pega. Con NumPy, suma posición con posición.",
+        "s2": "Y con pandas, suma etiqueta con etiqueta. A esto se le llama alinear.",
+        "s3": "Tus gastos de enero y de febrero: la renta se suma con la renta y la comida con la comida, aunque estén en distinto orden.",
+        "s4": "Pero la luz solo está en enero y el internet solo en febrero: no tienen pareja, y el resultado es NaN, que significa «no hay dato».",
+        "s5": "El resultado incluye todas las etiquetas, ordenadas. Y como NaN es un número decimal, todo se vuelve float.",
+        "s6": "Con add y fill value igual a cero, lo que falta cuenta como cero y ya no pierdes datos."
+      },
+      "sub": {
+        "s1": "El mismo + hace tres cosas distintas. Con listas, las pega. Con NumPy, suma posición con posición.",
+        "s6": "Con .add() y fill_value=0, lo que falta cuenta como cero y ya no pierdes datos."
+      },
+      "pausa": 1.0
+    },
+    {
+      "id": "tipos",
+      "capitulo": "Tipos de datos",
+      "pantalla": "Tabla de dtypes con un ejemplo cada uno: int64 · float64 · bool · str (Nota: «en pandas 2 verás object»). Celda con None → NaN y el cambio a float64, luego dtype='Int64' con <NA>. `Cuidado` (morado): Series de textos '10', '20', '30' → .sum() da '102030'; con .astype(int) da 60 (verde). Al final, AvisoNotebook.",
+      "codigo": [
+        "print(pd.Series([1, 2, 3]).dtype)        # int64",
+        "print(pd.Series([1.5, 2.0]).dtype)       # float64",
+        "print(pd.Series([True, False]).dtype)    # bool",
+        "print(pd.Series(['a', 'b']).dtype)       # str   (pandas 2: object)",
+        "---",
+        "pd.Series([1, 2, None])",
+        "# 0    1.0",
+        "# 1    2.0",
+        "# 2    NaN",
+        "# dtype: float64",
+        "pd.Series([1, 2, None], dtype='Int64')",
+        "# 0       1",
+        "# 1       2",
+        "# 2    <NA>",
+        "# dtype: Int64",
+        "---",
+        "textos = pd.Series(['10', '20', '30'])",
+        "print(textos.sum())                # 102030",
+        "print(textos.astype(int).sum())    # 60"
+      ],
+      "voz": {
+        "d1": "Cada Series tiene un solo tipo de dato, su d type: enteros, decimales, verdadero o falso, y texto.",
+        "d2": "En pandas tres el texto sale como str. Si usas una versión anterior, verás object: es lo mismo.",
+        "d3": "Si a una Series de enteros le falta un dato, el None se vuelve NaN… y los enteros se vuelven decimales.",
+        "d4": "Si quieres conservar los enteros, usa el tipo Int sesenta y cuatro, con I mayúscula: el dato faltante se marca como NA.",
+        "d5": "Y la trampa más común: números guardados como texto. Si los sumas, pandas los pega: uno, cero, dos, cero, tres, cero.",
+        "d6": "Conviértelos con as type int y ahora sí: sesenta. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "sub": {
+        "d1": "Cada Series tiene un solo tipo de dato, su dtype: enteros, decimales, verdadero o falso, y texto.",
+        "d2": "En pandas 3 el texto sale como str. Si usas una versión anterior, verás object: es lo mismo.",
+        "d4": "Si quieres conservar los enteros, usa el tipo 'Int64', con I mayúscula: el dato faltante se marca como <NA>.",
+        "d5": "Y la trampa más común: números guardados como texto. Si los sumas, pandas los pega: '102030'.",
+        "d6": "Conviértelos con .astype(int) y ahora sí: 60. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas, cada una con su línea de código y su salida real. Industria (inventario por clave de producto): stock.add(llegada, fill_value=0) → A-101 40.0 · B-220 45.0 · C-310 25.0 · D-400 10.0. Ciencia (temperatura por estación, Ejemplo simplificado): temp * 9/5 + 32 → Ensenada 65.3 · Mexicali 88.2 · Tijuana 69.8. Día a día (pasos de la semana, Ejemplo simplificado): pasos.idxmax() → 'jue' (9,800) y pasos.mean() → 7180.0.",
+      "codigo": [
+        "# Industria",
+        "stock   = pd.Series({'A-101': 40, 'B-220': 15, 'C-310': 0})",
+        "llegada = pd.Series({'B-220': 30, 'C-310': 25, 'D-400': 10})",
+        "stock.add(llegada, fill_value=0)   # A-101 40.0 · B-220 45.0 · C-310 25.0 · D-400 10.0",
+        "# Ciencia",
+        "temp = pd.Series({'Ensenada': 18.5, 'Mexicali': 31.2, 'Tijuana': 21.0})",
+        "(temp * 9/5 + 32).round(1)        # Ensenada 65.3 · Mexicali 88.2 · Tijuana 69.8",
+        "# Día a día",
+        "pasos = pd.Series({'lun': 6200, 'mar': 8100, 'mié': 4500, 'jue': 9800, 'vie': 7300})",
+        "print(pasos.idxmax(), pasos.mean())   # jue 7180.0"
+      ],
+      "voz": {
+        "e1": "En la industria: un almacén suma el inventario con lo que llegó, producto por producto. El que no tenía existencias y el que es nuevo se suman sin errores gracias al índice.",
+        "e2": "En ciencia: temperaturas por estación. Conviertes a Fahrenheit en una línea, y cada valor sigue pegado al nombre de su ciudad.",
+        "e3": "Y en tu día a día: tus pasos de la semana. idx max te dice qué día caminaste más, el jueves, y mean tu promedio: siete mil ciento ochenta."
+      },
+      "sub": {
+        "e3": "Y en tu día a día: tus pasos de la semana. .idxmax() te dice qué día caminaste más (jueves), y .mean() tu promedio: 7,180."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "Three.js (escena 2 de 2, mismas celdas de la intro): una tabla 3D de 3 columnas (producto · precio · stock); la columna precio se levanta y gira hacia la cámara con el chip «Series». A la derecha, la celda: type(df['precio']) → <class 'pandas.Series'> y df.dtypes (producto str · precio int64 · stock int64). PlusDatos.",
+      "codigo": [
+        "df = pd.DataFrame({'producto': ['café', 'té', 'pan'],",
+        "                   'precio': [35, 28, 18],",
+        "                   'stock': [12, 0, 40]})",
+        "print(type(df['precio']))   # <class 'pandas.Series'>",
+        "df.dtypes",
+        "# producto      str",
+        "# precio      int64",
+        "# stock       int64",
+        "# dtype: object"
+      ],
+      "voz": {
+        "p1": "¿Y por qué empezar con Series? Porque una tabla de pandas, un DataFrame, es un grupo de Series lado a lado que comparten el mismo índice.",
+        "p2": "Cada columna que saques es una Series, con su propio tipo de dato. Todo lo de hoy lo vas a usar en cada análisis."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "Reto: las dos Series a y b, y la pregunta «¿Qué imprime a + b? ¿Y cómo dejas el resultado en enteros sin perder datos?»; sticker «Resuélvelo en el notebook de Colab · link en la descripción». Luego 3 tarjetas de resumen: Series = valores + índice · .loc etiqueta / .iloc posición · pandas suma por etiqueta (fill_value=0).",
+      "codigo": [
+        "a = pd.Series([1, 2, 3])",
+        "b = pd.Series([10, 20], index=[1, 2])",
+        "# ¿Qué imprime a + b?",
+        "# ¿Cómo lo dejas en enteros sin perder datos?"
+      ],
+      "voz": {
+        "r1": "Tu reto: a tiene tres valores y b solo dos, con índice uno y dos. ¿Qué te da a más b? ¿Y cómo lo dejas en números enteros sin perder ningún dato?",
+        "r2": "Resuélvelo en el notebook y escribe tu respuesta en los comentarios.",
+        "r3": "En resumen: una Series son valores con un índice; loc busca por etiqueta e i loc por posición; y pandas suma por etiqueta, así que usa fill value cuando falten datos."
+      },
+      "sub": {
+        "r1": "Tu reto: a tiene 3 valores y b solo 2, con índice 1 y 2. ¿Qué te da a + b? ¿Y cómo lo dejas en números enteros sin perder ningún dato?",
+        "r3": "En resumen: una Series son valores con un índice; .loc busca por etiqueta e .iloc por posición; y pandas suma por etiqueta, así que usa fill_value cuando falten datos."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "CierreCurso: próximo video de pandas básico; «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo». Mitad derecha libre para la pantalla final.",
+      "voz": {
+        "z1": "En el próximo video seguimos con pandas básico. ¿Te sirvió? Ve más videos en Universo Ciencia de Datos. Suscríbete y sigue aprendiendo."
+      },
+      "sub": {
+        "z1": "En el próximo video seguimos con pandas básico. ¿Te sirvió? Ve más videos en @UniversoCienciaDatos. Suscríbete y sigue aprendiendo."
+      },
+      "pausa": 2.5
+    }
+  ]
+}
