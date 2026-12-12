@@ -1,4 +1,4 @@
-# Serie: pandas básico
+# Serie: Pandas básico
 
 **Estado:** video 1 en guion (esperando aprobación). Los demás videos los define el dueño poco a poco (como en Numpy 1D).
 
@@ -14,7 +14,7 @@ y ejemplos marcados como "Ejemplo simplificado". Cada video sigue el contenido y
 - **Intro 3D de pandas** (`Intro-Pandas`, 7 s) justo después del gancho: en el video 1 y en videos clave, no en todos.
 - **Marca pandas:** siempre «pandas» en minúsculas; logo sin alterar; a todo color solo sobre fondo claro
   (en escenas oscuras, la versión blanca). Fuente: `doc/source/about/citing.md` de pandas-dev/pandas.
-- **Títulos:** «Tema | pandas básico», sin número, ≤ 60 caracteres. Acento de la serie: magenta `#e70488`.
+- **Títulos:** «Tema | Pandas básico» (el dueño eligió «Pandas» con mayúscula en el nombre de la serie; en narración y subtítulos se escribe «pandas»), sin número, ≤ 60 caracteres. Acento de la serie: magenta `#e70488`.
 - **Notebooks:** `Notebook/Pandas-Basico/NN-tema.ipynb` (carpeta sin acentos ni espacios), sin ejecutar,
   3 ejercicios (el último = reto). Primera celda: `pd.__version__` (en pandas 2 cambian algunas salidas).
 - **Versión:** salidas verificadas con pandas 3.0.5. Diferencias con pandas 2 que se dicen en pantalla:
@@ -25,7 +25,7 @@ y ejemplos marcados como "Ejemplo simplificado". Cada video sigue el contenido y
 ## Videos
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
-| 1 | De listas a Series \| pandas básico | pandas series | `01-listas-a-series.ipynb` | guion por aprobar |
+| 1 | De listas a Series \| Pandas básico (elegido) | pandas series | `01-listas-a-series.ipynb` | guion por aprobar |
 
 ## Video 1 · De listas a Series
 Guion: `src/guiones/p01-listas-series.json` → `out/guiones/p01-listas-series.md` (~6:16 estimado).

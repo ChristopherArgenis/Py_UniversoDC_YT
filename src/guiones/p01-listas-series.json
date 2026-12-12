@@ -1,8 +1,8 @@
 {
   "_nota": "pandas básico · Video 1. Primera serie con la LEY de apertura: sin saludo, sin sello y sin repaso; el gancho es una trampa (suma con NaN) y su solución sale en pantalla antes del segundo 15. Intro 3D de pandas justo después del gancho (primer video de la serie). Plantilla A con los 4 subtemas del dueño en su orden. Salidas verificadas con pandas 3.0.5 / NumPy 2.5.3 (los valores sueltos se muestran con print(), como en Numpy 1D). En pandas 2 el texto sale como object y ventas[0] da aviso en vez de error: se dice en pantalla.",
   "id": "p01-listas-series",
-  "titulo": "De listas a Series | pandas básico",
-  "serie": "pandas básico",
+  "titulo": "De listas a Series | Pandas básico",
+  "serie": "Pandas básico",
   "plantilla": "A",
   "notebook": "Notebook/Pandas-Basico/01-listas-a-series.ipynb",
   "aprobado": false,
