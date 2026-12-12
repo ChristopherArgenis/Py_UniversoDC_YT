@@ -6,21 +6,23 @@ import { AbsoluteFill, Easing, Sequence, continueRender, delayRender, interpolat
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import datos from "../datos/intro-pandas.json";
-import { C, FONT, HANDLE } from "../kit/theme";
+import { FONT, HANDLE } from "../kit/theme";
 import { semilla } from "../kit/tres";
 
 // Intro 3D de pandas: una tabla de datos (6 × 4 celdas, como un DataFrame) se desarma y sus celdas vuelan,
 // girando, a su lugar en la marca de pandas. Al llegar, el modelo hecho con Sculta (public/intro/pandas-logo.glb,
 // scripts/logo_pandas.py) se «infla» alrededor de las celdas y las une en barras sólidas; luego se encienden
-// el amarillo y el magenta. Marca oficial en su versión blanca (la que pide su guía para fondos oscuros),
-// sin cambiar proporciones ni poner nada encima. Todo sale de useCurrentFrame().
+// el amarillo y el magenta. Marca oficial a todo color; su guía la pide sobre fondo blanco, por eso esta intro
+// es clara (a diferencia del resto del canal). Sin cambiar proporciones ni poner nada encima. Todo sale de useCurrentFrame().
 
 export const INTRO_PD_FRAMES = 210;
 
 const PROF = datos.prof;
 const COL = datos.colores as Record<string, string>;
-const AMARILLO = COL.amarillo;
 const MAGENTA = COL.magenta;
+const AZUL = COL.azul;
+const FONDO = "#ffffff";
+const FONDO2 = "#eef0f8";
 
 const SALIDA = 14; // primera celda que despega
 const RITMO = 1.6; // frames entre celdas
@@ -107,7 +109,7 @@ const LogoSculta: React.FC<{ acento: number }> = ({ acento }) => {
         g.scene.traverse((o) => {
           if (!(o instanceof THREE.Mesh)) return;
           const b = datos.barras.find((x) => x.id === o.name);
-          o.material = new THREE.MeshStandardMaterial({ color: COL[b?.color ?? "blanco"], roughness: 0.35, metalness: 0.1 });
+          o.material = new THREE.MeshStandardMaterial({ color: COL[b?.color ?? "azul"], roughness: 0.35, metalness: 0.1 });
         });
         setEscena(g.scene);
       },
@@ -133,7 +135,7 @@ const LogoSculta: React.FC<{ acento: number }> = ({ acento }) => {
     escena?.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       const b = datos.barras.find((x) => x.id === o.name);
-      if (!b || b.color === "blanco") return;
+      if (!b || b.color === "azul") return;
       const m = o.material as THREE.MeshStandardMaterial;
       m.emissive.set(COL[b.color]);
       m.emissiveIntensity = 0.6 * acento;
@@ -176,18 +178,18 @@ export const IntroPandas: React.FC = () => {
   const barrido = interpolate(frame, [CAMBIO, CAMBIO + 40], [-6, 6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 42%, ${C.bg2} 0%, ${C.bg} 62%)` }}>
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 42%, ${FONDO} 0%, ${FONDO2} 70%)` }}>
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at 50% 40%, rgba(231,4,136,${0.16 * halo}) 0%, rgba(255,202,0,${0.1 * halo}) 24%, transparent 46%)`,
+          background: `radial-gradient(circle at 50% 40%, rgba(255,202,0,${0.14 * halo}) 0%, rgba(231,4,136,${0.06 * halo}) 24%, transparent 46%)`,
         }}
       />
       <AbsoluteFill style={{ top: -150 }}>
         <ThreeCanvas width={1920} height={1230} style={{ position: "absolute", top: 0, left: 0 }} gl={{ antialias: true, alpha: true }} dpr={1} camera={{ fov: 38, near: 0.1, far: 100 }}>
           <Camara />
-          <ambientLight intensity={0.45} />
+          <ambientLight intensity={0.7} />
           <directionalLight position={[3, 4, 7]} intensity={2.0} />
-          <directionalLight position={[-5, -2, 4]} intensity={0.6} color="#c9b8ff" />
+          <directionalLight position={[-5, -2, 4]} intensity={0.6} color="#ffffff" />
           <pointLight position={[barrido, 1.2, 2.2]} intensity={frame >= CAMBIO ? 5 : 0} distance={6} color="#ffffff" />
           {frame < CAMBIO ? celdas.map((c, i) => <CeldaVoladora key={i} c={c} geo={geo} plano={plano} />) : null}
           {/* el modelo de Sculta se monta desde el inicio (oculto) para que ya esté cargado al cambiar */}
@@ -202,20 +204,20 @@ export const IntroPandas: React.FC = () => {
             fontFamily: FONT,
             fontWeight: 900,
             fontSize: 96,
-            color: C.ink,
+            color: AZUL,
             letterSpacing: -1,
             opacity: texto,
             transform: `translateY(${(1 - texto) * 30}px)`,
           }}
         >
-          Curso de <span style={{ color: AMARILLO }}>pandas</span> <span style={{ color: MAGENTA }}>básico</span>
+          Curso de <span style={{ color: AZUL }}>pandas</span> <span style={{ color: MAGENTA }}>básico</span>
         </div>
         <div
           style={{
             fontFamily: FONT,
             fontWeight: 600,
             fontSize: 40,
-            color: C.dim,
+            color: "#5b5f7a",
             marginTop: 6,
             opacity: interpolate(frame, [TEXTO + 10, TEXTO + 25], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}

@@ -1,5 +1,5 @@
 {
- "fuente": "Marca oficial de pandas (versi\u00f3n blanca), pandas-dev/pandas. Generado por scripts/logo_pandas.py.",
+ "fuente": "Marca oficial de pandas a todo color, pandas-dev/pandas. Generado por scripts/logo_pandas.py.",
  "prof": 0.2,
  "barras": [
   {
@@ -8,7 +8,7 @@
    "cy": -0.2334,
    "w": 0.2077,
    "h": 1.4332,
-   "color": "blanco",
+   "color": "azul",
    "celdas": 7
   },
   {
@@ -17,7 +17,7 @@
    "cy": 0.6221,
    "w": 0.2077,
    "h": 0.4312,
-   "color": "blanco",
+   "color": "azul",
    "celdas": 2
   },
   {
@@ -35,7 +35,7 @@
    "cy": -0.2636,
    "w": 0.2077,
    "h": 0.4312,
-   "color": "blanco",
+   "color": "azul",
    "celdas": 2
   },
   {
@@ -44,7 +44,7 @@
    "cy": 0.2671,
    "w": 0.2077,
    "h": 0.4312,
-   "color": "blanco",
+   "color": "azul",
    "celdas": 2
   },
   {
@@ -62,7 +62,7 @@
    "cy": -0.6193,
    "w": 0.2077,
    "h": 0.4312,
-   "color": "blanco",
+   "color": "azul",
    "celdas": 2
   },
   {
@@ -71,12 +71,12 @@
    "cy": 0.2334,
    "w": 0.2077,
    "h": 1.4332,
-   "color": "blanco",
+   "color": "azul",
    "celdas": 7
   }
  ],
  "colores": {
-  "blanco": "#FFFFFF",
+  "azul": "#150458",
   "amarillo": "#FFCA00",
   "magenta": "#E70488"
  }

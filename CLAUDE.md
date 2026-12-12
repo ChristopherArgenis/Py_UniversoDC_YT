@@ -95,6 +95,10 @@ Numpy 1D termina con su formato actual. **En TODAS las series siguientes es obli
 - Dónde va lo que se quita: el nombre de la serie vive en el título, la miniatura y la barra de capítulos; la respuesta
   del reto anterior va en el **comentario fijado** o, si hace falta, en una tarjeta breve **al final** (antes del cierre).
 - Las plantillas A, B y C de abajo se aplican **sin** las escenas `sello` y `recuerda` al inicio.
+- **Intro 3D del logo** (`Intro-Python`, `Intro-Pandas` en `src/videos/`, modelos con Sculta vía
+  `scripts/logo_python.py` y `scripts/logo_pandas.py`): va **justo después del gancho** (≈0:15–0:20), nunca al
+  inicio. Solo en el primer video de cada serie y en videos clave, no en todos.
+  Logos oficiales sin alterar: pandas siempre en minúsculas y, a todo color, sobre fondo blanco (por eso su intro es clara).
 
 ## Las 3 plantillas (todas abren con Gancho)
 Cada guion declara `"plantilla": "A" | "B" | "C"`. Los ids de escena de la tabla se usan tal cual en el JSON.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Logo 3D de pandas (la «marca» de barras) para la intro, modelado con Sculta.
 
-Forma y colores: la marca oficial de pandas en su versión blanca (la que pide su guía para fondos oscuros:
-barras blancas + amarillo #FFCA00 + magenta #E70488), sin cambiar sus proporciones.
-Fuente: pandas-dev/pandas, doc/source/_static/img/pandas_mark_white.svg y doc/source/about/citing.md.
+Forma y colores: la marca oficial de pandas a todo color (azul #150458 + amarillo #FFCA00 + magenta #E70488),
+sin cambiar sus proporciones. Su guía pide la versión a color solo sobre fondo blanco: la intro usa fondo claro.
+Fuente: pandas-dev/pandas, doc/source/_static/img/pandas_mark.svg y doc/source/about/citing.md.
 
 Qué hace:
   1. Pasa los 8 rectángulos de la marca (coordenadas SVG) a unidades del modelo.
@@ -27,17 +27,17 @@ SCULTA = os.environ.get("SCULTA", "/home/user/wrong-nebula/sculta/target/release
 
 # (x, y, ancho, alto, color) del SVG oficial (viewBox 210.21 × 280.43, y hacia abajo)
 RECTS = [
-    (35.81, 84.15, 24.09, 166.27, "blanco"),
-    (74.51, 43.03, 24.09, 50.02, "blanco"),
+    (35.81, 84.15, 24.09, 166.27, "azul"),
+    (74.51, 43.03, 24.09, 50.02, "azul"),
     (74.51, 107.65, 24.09, 23.6, "amarillo"),
-    (74.51, 145.78, 24.09, 50.02, "blanco"),
-    (112.41, 84.21, 24.09, 50.02, "blanco"),
+    (74.51, 145.78, 24.09, 50.02, "azul"),
+    (112.41, 84.21, 24.09, 50.02, "azul"),
     (112.41, 148.84, 24.09, 23.6, "magenta"),
-    (112.41, 187.05, 24.09, 50.02, "blanco"),
-    (150.3, 30.0, 24.09, 166.27, "blanco"),
+    (112.41, 187.05, 24.09, 50.02, "azul"),
+    (150.3, 30.0, 24.09, 166.27, "azul"),
 ]
-COLORES = {"blanco": "#FFFFFF", "amarillo": "#FFCA00", "magenta": "#E70488"}
-RGB = {"blanco": (1.0, 1.0, 1.0), "amarillo": (1.0, 0.792, 0.0), "magenta": (0.906, 0.016, 0.533)}
+COLORES = {"azul": "#150458", "amarillo": "#FFCA00", "magenta": "#E70488"}
+RGB = {"azul": (0.082, 0.016, 0.345), "amarillo": (1.0, 0.792, 0.0), "magenta": (0.906, 0.016, 0.533)}
 
 X0, X1 = min(r[0] for r in RECTS), max(r[0] + r[2] for r in RECTS)
 Y0, Y1 = min(r[1] for r in RECTS), max(r[1] + r[3] for r in RECTS)
@@ -57,7 +57,7 @@ def main():
                        "celdas": max(1, round(h / w))})   # celdas casi cuadradas
 
     datos = {
-        "fuente": "Marca oficial de pandas (versión blanca), pandas-dev/pandas. Generado por scripts/logo_pandas.py.",
+        "fuente": "Marca oficial de pandas a todo color, pandas-dev/pandas. Generado por scripts/logo_pandas.py.",
         "prof": PROF,
         "barras": barras,
         "colores": COLORES,
