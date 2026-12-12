@@ -195,6 +195,18 @@ casos reales). C si la serie es una secuencia estricta (cada tema necesita el an
     - Comentario fijado sugerido (invitar a compartir su resultado del reto del notebook).
 11. Registrar todo en `PUBLICAR.md`.
 
+## Miniaturas: reglas del Asistente de IA del canal (desde Pandas básico, mandan sobre las de abajo)
+1. **Composición simple:** máximo 3 elementos visuales: 1 texto corto, 1 logo principal (pandas o Python) y
+   1 elemento visual de apoyo. Nada más (sin chip de serie, sin logos de fondo, sin flechas extra).
+2. **Texto grande y legible:** 2 a 4 palabras, sans-serif muy gruesa (Poppins 900), blanco o amarillo brillante,
+   con borde oscuro o sombra (`CONTORNO`) para que se lea en el celular.
+3. **Alto contraste:** fondo oscuro limpio (azul marino profundo, gris carbón o negro degradado). Nunca fondo blanco
+   ni sobrecargado (por eso el logo de pandas va en su versión blanca, la oficial para fondos oscuros).
+4. **Elemento visual claro:** el logo grande y nítido, más un gráfico simple, una tabla limpia o una flecha de
+   «antes y después», sin texto minúsculo. Nada de capturas con bloques largos de código.
+5. **Zonas seguras:** margen libre en las esquinas, sobre todo abajo a la derecha (la duración del video).
+La identidad de serie queda en el fondo, la paleta, la tipografía y el encuadre (`FondoPandas` en `Miniaturas.tsx`).
+
 ## Miniaturas (criterios del dueño)
 1. **Claridad en menos de 1 s:** un solo punto focal (el dato o el objeto); quitar todo lo que distraiga.
 2. **Brecha de curiosidad:** mostrar el inicio de la historia o el resultado sorprendente, sin la respuesta.

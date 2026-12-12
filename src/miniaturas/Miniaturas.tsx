@@ -525,13 +525,14 @@ export const MiniN05V3: React.FC = () => {
 };
 
 // ---------- Pandas básico ----------
-// Identidad de la serie: fondo azul noche, la marca de pandas en su versión blanca (la de fondos oscuros) desenfocada
-// a la derecha, resplandor magenta, chip "PANDAS BÁSICO" arriba a la izquierda, Poppins 900 con contorno.
+// Reglas del Asistente de IA del canal (ver CLAUDE.md): máximo 3 elementos (texto de 2–4 palabras, logo grande,
+// un apoyo visual), fondo oscuro limpio, esquinas libres. Identidad de serie: este fondo, la paleta y el encuadre
+// (texto arriba a la izquierda, apoyo abajo a la izquierda, logo de pandas blanco a la derecha).
 
 const MAGENTA_PD = "#e70488";
 
-const BarrasPandas: React.FC = () => {
-  // las 8 barras de la marca oficial (viewBox 210.21 × 280.43), en blanco
+/** Marca oficial de pandas (viewBox 210.21 × 280.43) en su versión blanca, la de fondos oscuros. */
+const LogoPandas: React.FC<{ alto: number }> = ({ alto }) => {
   const R: [number, number, number, number][] = [
     [35.81, 84.15, 24.09, 166.27],
     [74.51, 43.03, 24.09, 50.02],
@@ -543,7 +544,7 @@ const BarrasPandas: React.FC = () => {
     [150.3, 30.0, 24.09, 166.27],
   ];
   return (
-    <svg width={420} height={560} viewBox="0 0 210.21 280.43">
+    <svg height={alto} width={(alto * 210.21) / 280.43} viewBox="0 0 210.21 280.43" style={{ filter: "drop-shadow(0 12px 30px #000a)" }}>
       {R.map(([x, y, w, h], i) => (
         <rect key={i} x={x} y={y} width={w} height={h} fill="#ffffff" />
       ))}
@@ -551,53 +552,41 @@ const BarrasPandas: React.FC = () => {
   );
 };
 
-/** Fondo común de la serie Pandas básico. */
+/** Fondo de la serie: azul marino degradado, limpio, con un brillo magenta suave detrás del logo. */
 const FondoPandas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ backgroundColor: C.bg, overflow: "hidden" }}>
-    <div style={{ position: "absolute", right: -40, top: 90, filter: "blur(7px)", opacity: 0.22 }}>
-      <BarrasPandas />
-    </div>
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 760px 420px at 50% 60%, ${MAGENTA_PD}44, transparent 72%)` }} />
+  <AbsoluteFill style={{ background: `linear-gradient(135deg, #0f1638 0%, ${C.bg} 60%, #070a16 100%)`, overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: `radial-gradient(circle 330px at 1010px 330px, ${MAGENTA_PD}40, transparent 75%)` }} />
     {children}
-    <div style={{ position: "absolute", top: 44, left: 56 }}>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: C.ink, background: MAGENTA_PD, borderRadius: 14, padding: "6px 24px", letterSpacing: 1 }}>
-        PANDAS BÁSICO
-      </div>
-    </div>
   </AbsoluteFill>
 );
 
-const FilaMini: React.FC<{ k: string; v: string; color: string }> = ({ k, v, color }) => (
+const FilaMini: React.FC<{ k: string; v: string }> = ({ k, v }) => (
   <div style={{ display: "flex", gap: 14 }}>
-    <div style={{ width: 170, height: 108, borderRadius: 20, border: `6px solid ${C.bg}`, background: color, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 64, color: C.bg, boxShadow: "0 10px 0 #0008" }}>
+    <div style={{ width: 190, height: 96, borderRadius: 20, background: C.yellow, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 62, color: C.bg, boxShadow: "0 10px 0 #0008" }}>
       {k}
     </div>
-    <div style={{ width: 190, height: 108, borderRadius: 20, border: `6px solid ${C.bg}`, background: C.bg2, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 70, color: C.ink, boxShadow: "0 10px 0 #0008" }}>
+    <div style={{ width: 210, height: 96, borderRadius: 20, background: C.bg2, border: `4px solid ${C.blue}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 66, color: C.ink, boxShadow: "0 10px 0 #0008" }}>
       {v}
     </div>
   </div>
 );
 
-// Foco: el cambio que promete el título: la lista llega a sus datos por posición (0, 1, 2); la Series, por nombre.
+// 3 elementos: texto «BUSCA POR NOMBRE» · logo de pandas · una Series limpia (etiqueta → valor), el cambio que
+// promete el título: de llegar por posición (lista) a llegar por nombre (Series).
 export const MiniP01: React.FC = () => (
   <FondoPandas>
-    <div style={{ position: "absolute", top: 50, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: C.yellow, letterSpacing: 2, ...CONTORNO, WebkitTextStroke: `7px ${C.bg}`, marginLeft: 330 }}>¿POR NOMBRE?</div>
+    <div style={{ position: "absolute", left: 80, top: 64, fontFamily: FONT, fontWeight: 900, fontSize: 92, lineHeight: 1.02, color: C.ink, ...CONTORNO }}>
+      BUSCA POR
+      <br />
+      <span style={{ color: C.yellow }}>NOMBRE</span>
     </div>
-    <AbsoluteFill style={{ padding: "130px 40px 40px", display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 28 }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <FilaMini k="0" v="120" color={C.coral} />
-        <FilaMini k="1" v="95" color={C.coral} />
-        <FilaMini k="2" v="140" color={C.coral} />
-      </div>
-      <svg width={120} height={100} viewBox="0 0 170 140" style={{ filter: "drop-shadow(0 8px 0 #0008)" }}>
-        <path d="M10 50 H100 V15 L160 70 L100 125 V90 H10 Z" fill={C.ink} stroke={C.bg} strokeWidth={8} strokeLinejoin="round" />
-      </svg>
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <FilaMini k="lun" v="120" color={C.yellow} />
-        <FilaMini k="mar" v="95" color={C.yellow} />
-        <FilaMini k="mié" v="140" color={C.yellow} />
-      </div>
-    </AbsoluteFill>
+    <div style={{ position: "absolute", left: 80, top: 318, display: "flex", flexDirection: "column", gap: 16 }}>
+      <FilaMini k="lun" v="120" />
+      <FilaMini k="mar" v="95" />
+      <FilaMini k="mié" v="140" />
+    </div>
+    <div style={{ position: "absolute", left: 830, top: 80 }}>
+      <LogoPandas alto={500} />
+    </div>
   </FondoPandas>
 );
