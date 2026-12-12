@@ -34,7 +34,7 @@
       ],
       "voz": {
         "g1": "Sumas las ventas de dos tiendas con pandas… y te devuelve NaN y decimales.",
-        "g2": "Pandas suma por etiqueta, no por posición: el lunes solo existe en una tienda.",
+        "g2": "pandas suma por etiqueta, no por posición: el lunes solo existe en una tienda.",
         "g3": "Si quieres que lo que falta cuente como cero, usa add con fill value igual a cero. Hoy entiendes por qué."
       },
       "sub": {
