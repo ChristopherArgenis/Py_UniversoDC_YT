@@ -1,0 +1,83 @@
+{
+ "fuente": "Marca oficial de pandas a todo color, pandas-dev/pandas. Generado por scripts/logo_pandas.py.",
+ "prof": 0.2,
+ "barras": [
+  {
+   "id": "barra_0",
+   "cx": -0.4934,
+   "cy": -0.2334,
+   "w": 0.2077,
+   "h": 1.4332,
+   "color": "azul",
+   "celdas": 7
+  },
+  {
+   "id": "barra_1",
+   "cx": -0.1599,
+   "cy": 0.6221,
+   "w": 0.2077,
+   "h": 0.4312,
+   "color": "azul",
+   "celdas": 2
+  },
+  {
+   "id": "barra_2",
+   "cx": -0.1599,
+   "cy": 0.1789,
+   "w": 0.2077,
+   "h": 0.2034,
+   "color": "amarillo",
+   "celdas": 1
+  },
+  {
+   "id": "barra_3",
+   "cx": -0.1599,
+   "cy": -0.2636,
+   "w": 0.2077,
+   "h": 0.4312,
+   "color": "azul",
+   "celdas": 2
+  },
+  {
+   "id": "barra_4",
+   "cx": 0.1668,
+   "cy": 0.2671,
+   "w": 0.2077,
+   "h": 0.4312,
+   "color": "azul",
+   "celdas": 2
+  },
+  {
+   "id": "barra_5",
+   "cx": 0.1668,
+   "cy": -0.1761,
+   "w": 0.2077,
+   "h": 0.2034,
+   "color": "magenta",
+   "celdas": 1
+  },
+  {
+   "id": "barra_6",
+   "cx": 0.1668,
+   "cy": -0.6193,
+   "w": 0.2077,
+   "h": 0.4312,
+   "color": "azul",
+   "celdas": 2
+  },
+  {
+   "id": "barra_7",
+   "cx": 0.4934,
+   "cy": 0.2334,
+   "w": 0.2077,
+   "h": 1.4332,
+   "color": "azul",
+   "celdas": 7
+  }
+ ],
+ "colores": {
+  "azul": "#150458",
+  "amarillo": "#FFCA00",
+  "magenta": "#E70488"
+ }
+}
