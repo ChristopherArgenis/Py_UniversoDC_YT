@@ -1,6 +1,6 @@
 # Serie: Pandas básico
 
-**Estado:** videos 1 y 2 renderizados (PR #3, falta merge a main y subirlos). Los demás videos los define el dueño poco a poco (como en Numpy 1D).
+**Estado:** videos 1 y 2 listos y en main (falta subirlos a YouTube). Los demás videos los define el dueño poco a poco (como en Numpy 1D).
 
 ## Idea
 Aprender **pandas desde cero**: de las listas y los arreglos de NumPy a las Series y los DataFrame, con datos reales

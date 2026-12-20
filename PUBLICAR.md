@@ -89,7 +89,7 @@ Plantilla por video:
 **Plantilla:** A (3 bloques + respuesta del reto del video 1)
 **Video:** `out/N02-IndicesCortes.mp4` (4:02, 1920×1080)
 **Miniatura:** `Mini-N02-IndicesCortes` → casillas 10 [0 30 40] 50 con el corte [1:4] marcado + "¡CAMBIÓ EL ORIGINAL!" (la trampa del gancho)
-**Notebook:** Notebook/Numpy-1D/02-indices-y-cortes.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Numpy-1D/02-indices-y-cortes.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/n02-indices-cortes/descripcion.txt`
 
 **Descripción:**
@@ -135,7 +135,7 @@ Plantilla por video:
 **Plantilla:** A (5 bloques + respuesta del reto del video 2)
 **Video:** `out/N03-Vectorizadas.mp4` (4:46, 1920×1080)
 **Miniatura:** `Mini-N03-Vectorizadas` → ×1,000,000 · CICLO FOR 74 ms (rojo) → NUMPY 1.5 ms (verde) (el dato del gancho)
-**Notebook:** Notebook/Numpy-1D/03-operaciones-vectorizadas.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Numpy-1D/03-operaciones-vectorizadas.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/n03-vectorizadas/descripcion.txt`
 
 **Descripción:**
@@ -183,7 +183,7 @@ Plantilla por video:
 **Plantilla:** A (4 bloques + respuesta del reto del video 3)
 **Video:** `out/N04-Mascaras.mp4` (4:13, 1920×1080)
 **Miniatura (A, elegida por el dueño):** `Mini-N04-Mascaras` → DATOS [21 33 19 35 28 31 24] → MÁSCARA > 30 (plantilla con huecos) → SOLO PASAN [33 35 31]
-**Notebook:** Notebook/Numpy-1D/04-mascaras-booleanas.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Numpy-1D/04-mascaras-booleanas.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/n04-mascaras/descripcion.txt`
 
 **Descripción:**
@@ -230,7 +230,7 @@ Plantilla por video:
 **Plantilla:** A (5 bloques + práctica guiada + respuesta del reto del video 4)
 **Video:** `out/N05-Resumir.mp4` (4:56, 1920×1080)
 **Miniatura (original, elegida por el dueño):** `Mini-N05-Resumir` → 30 DÍAS (barras) → TOTAL $43,176 · MEJOR DÍA 11 · DÍAS > META 4
-**Notebook:** Notebook/Numpy-1D/05-resumir-datos.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Numpy-1D/05-resumir-datos.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/n05-resumir/descripcion.txt`
 
 **Descripción:**
@@ -278,7 +278,7 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura (gancho con la trampa del NaN → intro 3D del logo de pandas → contenido)
 **Video:** `out/P01-ListasSeries.mp4` (5:06, 1920×1080)
 **Miniatura:** `Mini-P01-ListasSeries` → BUSCA POR NOMBRE · Series lun 120 · mar 95 · mié 140 · logo de pandas a todo color en tarjeta blanca (reglas del Asistente de IA)
-**Notebook:** Notebook/Pandas-Basico/01-listas-a-series.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Pandas-Basico/01-listas-a-series.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/p01-listas-series/descripcion.txt`
 
 **Descripción:**
@@ -325,7 +325,7 @@ Plantilla por video:
 **Escenas 3D:** teoría (3 Series que se juntan en un DataFrame) y chequeo de salud (mapa de 344×7 con los 19 vacíos en morado)
 **Video:** `out/P02-DataFrame.mp4` (4:36, 1920×1080)
 **Miniatura:** `Mini-P02-DataFrame` → TU PRIMER DATAFRAME · tabla limpia (especie · isla · masa_g, índice 0–2) · logo de pandas a todo color en tarjeta blanca
-**Notebook:** Notebook/Pandas-Basico/02-conoce-el-dataframe.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Pandas-Basico/02-conoce-el-dataframe.ipynb (en main ✓, link de Colab funcionando)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/p02-dataframe/descripcion.txt`
 
