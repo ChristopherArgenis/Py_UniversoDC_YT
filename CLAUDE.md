@@ -95,6 +95,14 @@ Numpy 1D termina con su formato actual. **En TODAS las series siguientes es obli
 - Dónde va lo que se quita: el nombre de la serie vive en el título, la miniatura y la barra de capítulos; la respuesta
   del reto anterior va en el **comentario fijado** o, si hace falta, en una tarjeta breve **al final** (antes del cierre).
 - Las plantillas A, B y C de abajo se aplican **sin** las escenas `sello` y `recuerda` al inicio.
+- **Intro 3D del logo** (`Intro-Python`, `Intro-Pandas` en `src/videos/`, modelos con Sculta vía
+  `scripts/logo_python.py` y `scripts/logo_pandas.py`): va **justo después del gancho** (≈0:15–0:20), nunca al
+  inicio. Solo en el primer video de cada serie y en videos clave, no en todos.
+  Logos oficiales sin alterar: pandas siempre en minúsculas y, a todo color, sobre fondo blanco (por eso su intro es clara).
+- **Logos SIEMPRE con sus colores originales (regla del dueño)**, en video, escenas 3D y miniaturas: nunca la versión
+  blanca ni de un solo color. pandas = barras azules `#150458` + cuadro amarillo `#FFCA00` + cuadro magenta `#E70488`;
+  Python = serpiente azul `#3776AB` + amarilla `#FFD43B`. Si la escena es oscura, el logo de pandas va sobre un panel
+  o tarjeta blanca (su guía pide color solo sobre blanco), no en blanco. (En «De listas a Series» quedó en blanco: no repetir.)
 
 ## Las 3 plantillas (todas abren con Gancho)
 Cada guion declara `"plantilla": "A" | "B" | "C"`. Los ids de escena de la tabla se usan tal cual en el JSON.
@@ -190,6 +198,19 @@ casos reales). C si la serie es una secuencia estricta (cada tema necesita el an
     - **#**: 3 a 5 hashtags (los 3 primeros salen sobre el título), p. ej. #python #numpy #cienciadedatos.
     - Comentario fijado sugerido (invitar a compartir su resultado del reto del notebook).
 11. Registrar todo en `PUBLICAR.md`.
+
+## Miniaturas: reglas del Asistente de IA del canal (desde Pandas básico, mandan sobre las de abajo)
+1. **Composición simple:** máximo 3 elementos visuales: 1 texto corto, 1 logo principal (pandas o Python) y
+   1 elemento visual de apoyo. Nada más (sin chip de serie, sin logos de fondo, sin flechas extra).
+2. **Texto grande y legible:** 2 a 4 palabras, sans-serif muy gruesa (Poppins 900), blanco o amarillo brillante,
+   con borde oscuro o sombra (`CONTORNO`) para que se lea en el celular.
+3. **Alto contraste:** fondo oscuro limpio (azul marino profundo, gris carbón o negro degradado). Nunca fondo blanco
+   ni sobrecargado. El logo va con sus colores originales; el de pandas, como su marca pide color solo sobre blanco,
+   va dentro de una tarjeta blanca redondeada (el fondo sigue oscuro).
+4. **Elemento visual claro:** el logo grande y nítido, más un gráfico simple, una tabla limpia o una flecha de
+   «antes y después», sin texto minúsculo. Nada de capturas con bloques largos de código.
+5. **Zonas seguras:** margen libre en las esquinas, sobre todo abajo a la derecha (la duración del video).
+La identidad de serie queda en el fondo, la paleta, la tipografía y el encuadre (`FondoPandas` en `Miniaturas.tsx`).
 
 ## Miniaturas (criterios del dueño)
 1. **Claridad en menos de 1 s:** un solo punto focal (el dato o el objeto); quitar todo lo que distraiga.

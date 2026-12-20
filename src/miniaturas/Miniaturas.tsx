@@ -523,3 +523,135 @@ export const MiniN05V3: React.FC = () => {
     </FondoNumpy1D>
   );
 };
+
+// ---------- Pandas básico ----------
+// Reglas del Asistente de IA del canal (ver CLAUDE.md): máximo 3 elementos (texto de 2–4 palabras, logo grande,
+// un apoyo visual), fondo oscuro limpio, esquinas libres. Identidad de serie: este fondo, la paleta y el encuadre
+// (texto arriba a la izquierda, apoyo abajo a la izquierda, logo de pandas a todo color en tarjeta blanca a la derecha).
+
+const MAGENTA_PD = "#e70488";
+
+/**
+ * Marca oficial de pandas a todo color (viewBox 210.21 × 280.43): barras azules, cuadro amarillo y cuadro magenta.
+ * La guía de marca pide la versión a color solo sobre blanco, así que va en su propia tarjeta blanca.
+ */
+const LogoPandas: React.FC<{ alto: number }> = ({ alto }) => {
+  const AZUL = "#150458";
+  const R: [number, number, number, number, string][] = [
+    [35.81, 84.15, 24.09, 166.27, AZUL],
+    [74.51, 43.03, 24.09, 50.02, AZUL],
+    [74.51, 107.65, 24.09, 23.6, "#FFCA00"],
+    [74.51, 145.78, 24.09, 50.02, AZUL],
+    [112.41, 84.21, 24.09, 50.02, AZUL],
+    [112.41, 148.84, 24.09, 23.6, "#E70488"],
+    [112.41, 187.05, 24.09, 50.02, AZUL],
+    [150.3, 30.0, 24.09, 166.27, AZUL],
+  ];
+  return (
+    <div style={{ background: "#ffffff", borderRadius: 40, padding: "28px 34px", boxShadow: "0 18px 50px #000b" }}>
+      <svg height={alto} width={(alto * 210.21) / 280.43} viewBox="0 0 210.21 280.43" style={{ display: "block" }}>
+        {R.map(([x, y, w, h, c], i) => (
+          <rect key={i} x={x} y={y} width={w} height={h} fill={c} />
+        ))}
+      </svg>
+    </div>
+  );
+};
+
+/** Fondo de la serie: azul marino degradado, limpio, con un brillo magenta suave detrás del logo. */
+const FondoPandas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <AbsoluteFill style={{ background: `linear-gradient(135deg, #0f1638 0%, ${C.bg} 60%, #070a16 100%)`, overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: `radial-gradient(circle 330px at 1010px 330px, ${MAGENTA_PD}40, transparent 75%)` }} />
+    {children}
+  </AbsoluteFill>
+);
+
+const FilaMini: React.FC<{ k: string; v: string }> = ({ k, v }) => (
+  <div style={{ display: "flex", gap: 14 }}>
+    <div style={{ width: 190, height: 96, borderRadius: 20, background: C.yellow, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 62, color: C.bg, boxShadow: "0 10px 0 #0008" }}>
+      {k}
+    </div>
+    <div style={{ width: 210, height: 96, borderRadius: 20, background: C.bg2, border: `4px solid ${C.blue}`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 66, color: C.ink, boxShadow: "0 10px 0 #0008" }}>
+      {v}
+    </div>
+  </div>
+);
+
+// 3 elementos: texto «BUSCA POR NOMBRE» · logo de pandas · una Series limpia (etiqueta → valor), el cambio que
+// promete el título: de llegar por posición (lista) a llegar por nombre (Series).
+export const MiniP01: React.FC = () => (
+  <FondoPandas>
+    <div style={{ position: "absolute", left: 80, top: 64, fontFamily: FONT, fontWeight: 900, fontSize: 92, lineHeight: 1.02, color: C.ink, ...CONTORNO }}>
+      BUSCA POR
+      <br />
+      <span style={{ color: C.yellow }}>NOMBRE</span>
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 318, display: "flex", flexDirection: "column", gap: 16 }}>
+      <FilaMini k="lun" v="120" />
+      <FilaMini k="mar" v="95" />
+      <FilaMini k="mié" v="140" />
+    </div>
+    <div style={{ position: "absolute", left: 800, top: 70 }}>
+      <LogoPandas alto={440} />
+    </div>
+  </FondoPandas>
+);
+
+// Pandas básico · 02 · Conoce el DataFrame: texto + una tabla limpia (columnas, índice) + logo.
+const TablaMini: React.FC = () => {
+  const cols = ["especie", "isla", "masa_g"];
+  const filas = [
+    ["Adelie", "Torgersen", "3750"],
+    ["Gentoo", "Biscoe", "5000"],
+    ["Chinstrap", "Dream", "3500"],
+  ];
+  const ws = [210, 220, 150];
+  const celda = (w: number, extra: React.CSSProperties = {}): React.CSSProperties => ({
+    width: w,
+    height: 68,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    paddingRight: 16,
+    boxSizing: "border-box",
+    ...extra,
+  });
+  return (
+    <div style={{ fontFamily: MONO_MINI, fontWeight: 700, fontSize: 34, background: "#0f1530", border: `4px solid ${C.blue}`, borderRadius: 24, padding: "10px 18px", boxShadow: `0 0 60px ${C.blue}44` }}>
+      <div style={{ display: "flex", borderBottom: `3px solid ${C.dim}88` }}>
+        <div style={celda(56)} />
+        {cols.map((k, c) => (
+          <div key={k} style={celda(ws[c], { color: C.coral })}>
+            {k}
+          </div>
+        ))}
+      </div>
+      {filas.map((f, r) => (
+        <div key={r} style={{ display: "flex", background: r % 2 ? "#ffffff0d" : "transparent" }}>
+          <div style={celda(56, { color: C.yellow })}>{r}</div>
+          {f.map((v, c) => (
+            <div key={c} style={celda(ws[c], { color: C.ink })}>
+              {v}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export const MiniP02: React.FC = () => (
+  <FondoPandas>
+    <div style={{ position: "absolute", left: 80, top: 64, fontFamily: FONT, fontWeight: 900, fontSize: 88, lineHeight: 1.04, color: C.ink, ...CONTORNO }}>
+      TU PRIMER
+      <br />
+      <span style={{ color: C.yellow }}>DATAFRAME</span>
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 330 }}>
+      <TablaMini />
+    </div>
+    <div style={{ position: "absolute", left: 880, top: 90 }}>
+      <LogoPandas alto={380} />
+    </div>
+  </FondoPandas>
+);

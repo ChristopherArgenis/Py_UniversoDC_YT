@@ -1,0 +1,30 @@
+Aprende qué es un DataFrame de pandas y cómo revisar cualquier tabla: crearlo, ver su estructura (shape, dtypes, info), cargar un CSV y hacer el chequeo de salud de tus datos.
+¿Por qué el archivo dice 181 y pandas muestra 181.0? Lo descubres en una línea con isna().sum().
+
+📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Basico/02-conoce-el-dataframe.ipynb
+
+Video 2 de Pandas básico, el curso de pandas desde cero para llegar a Ciencia de Datos. Creas tu primer DataFrame con pd.DataFrame, sacas columnas (una da una Series, dos corchetes dan otra tabla), lees su estructura con shape, columns, index y dtypes, cargas un CSV real con read_csv, lo inspeccionas con head, tail e info, y haces el chequeo de salud: datos faltantes, filas repetidas y valores con sentido (isna, duplicated, describe y value_counts). Todo con pandas 3; si usas pandas 2, verás object en lugar de str.
+
+Capítulos:
+00:00 ¿181 o 181.0?
+00:21 De Series a DataFrame
+00:42 Tu primer DataFrame
+01:16 Su estructura
+01:40 Cargar un CSV
+02:20 Chequeo de salud
+03:10 Dónde se usa
+03:42 Plus: Ciencia de Datos
+03:59 Reto y resumen
+04:24 Cierre
+
+El código está en pantalla desde el minuto 00:42, y completo en el notebook.
+Reto: con los 344 pingüinos, ¿qué columna tiene más datos faltantes y qué porcentaje de las filas representan (1 decimal)? Comparte tu porcentaje en los comentarios.
+
+Video anterior: De listas a Series | Pandas básico.
+
+Fuentes: datos Palmer Penguins (Gorman, Williams y Fraser, 2014, PLoS ONE 9(3): e90081; Palmer Station LTER), licencia CC0, copia pública de seaborn-data. Documentación oficial de pandas (pandas.pydata.org) y de scikit-learn (scikit-learn.org). Pedidos y gastos: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+
+Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+
+#python #pandas #cienciadedatos #analisisdedatos

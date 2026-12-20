@@ -3,12 +3,16 @@ import { FPS, H, W } from "./kit/theme";
 import { planificar } from "./kit/largo";
 import { MINI_H, MINI_W } from "./kit/miniatura";
 import { Plantilla, PLANTILLA } from "./videos/Plantilla";
+import { INTRO_PY_FRAMES, IntroPython } from "./videos/IntroPython";
+import { INTRO_PD_FRAMES, IntroPandas } from "./videos/IntroPandas";
 import { N01, N01ListasArreglos } from "./videos/N01ListasArreglos";
 import { N02, N02IndicesCortes } from "./videos/N02IndicesCortes";
 import { N03, N03Vectorizadas } from "./videos/N03Vectorizadas";
 import { N04, N04Mascaras } from "./videos/N04Mascaras";
 import { N05, N05Resumir } from "./videos/N05Resumir";
-import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, MiniN05V2, MiniN05V3, MiniPlantilla } from "./miniaturas/Miniaturas";
+import { P01, P01ListasSeries } from "./videos/P01ListasSeries";
+import { P02, P02DataFrame } from "./videos/P02DataFrame";
+import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, MiniN05V2, MiniN05V3, MiniP01, MiniP02, MiniPlantilla } from "./miniaturas/Miniaturas";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
 // Cada miniatura: <Still id="Mini-NN-Nombre"> de 1280×720.
@@ -17,6 +21,8 @@ import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, Mini
 export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Videos">
+      <Composition id="Intro-Python" component={IntroPython} durationInFrames={INTRO_PY_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="Intro-Pandas" component={IntroPandas} durationInFrames={INTRO_PD_FRAMES} fps={FPS} width={W} height={H} />
       <Composition
         id="00-Plantilla"
         component={Plantilla}
@@ -76,6 +82,19 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Mini-N05-Resumir-V1" component={MiniN05V1} width={MINI_W} height={MINI_H} />
       <Still id="Mini-N05-Resumir-V2" component={MiniN05V2} width={MINI_W} height={MINI_H} />
       <Still id="Mini-N05-Resumir-V3" component={MiniN05V3} width={MINI_W} height={MINI_H} />
+    </Folder>
+    <Folder name="Pandas-Basico">
+      <Composition
+        id="P01-ListasSeries"
+        component={P01ListasSeries}
+        durationInFrames={planificar(P01).total}
+        fps={FPS}
+        width={W}
+        height={H}
+      />
+      <Still id="Mini-P01-ListasSeries" component={MiniP01} width={MINI_W} height={MINI_H} />
+      <Composition id="P02-DataFrame" component={P02DataFrame} durationInFrames={planificar(P02).total} fps={FPS} width={W} height={H} />
+      <Still id="Mini-P02-DataFrame" component={MiniP02} width={MINI_W} height={MINI_H} />
     </Folder>
     <Folder name="Miniaturas">
       <Still id="Mini-00-Plantilla" component={MiniPlantilla} width={MINI_W} height={MINI_H} />

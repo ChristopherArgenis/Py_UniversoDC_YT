@@ -1,8 +1,9 @@
-import React, { useLayoutEffect, useMemo } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { C } from "./theme";
 
 // Piezas 3D con Three.js dentro de Remotion (@remotion/three, MIT, gratis).
@@ -110,4 +111,61 @@ export const Arreglo3D: React.FC<{
         n++;
       }
   return <group>{bloques}</group>;
+};
+
+/**
+ * Modelo .glb de public/ (los logos hechos con Sculta). `color(nombre)` pinta cada pieza por su nombre.
+ * Sculta exporta Y-arriba: se gira 90° en X. @remotion/three solo dibuja al cambiar de frame, así que
+ * tras la carga asíncrona se dibuja a mano y se suelta el render cuando el modelo ya está en pantalla.
+ */
+export const ModeloGLB: React.FC<{ src: string; color: (nombre: string) => string; rugosidad?: number }> = ({ src, color, rugosidad = 0.35 }) => {
+  const [escena, setEscena] = useState<THREE.Group | null>(null);
+  const [handle] = useState(() => delayRender(`Cargando ${src}`));
+  useEffect(() => {
+    new GLTFLoader().load(
+      staticFile(src),
+      (g) => {
+        g.scene.traverse((o) => {
+          if (o instanceof THREE.Mesh) o.material = new THREE.MeshStandardMaterial({ color: color(o.name), roughness: rugosidad, metalness: 0.1 });
+        });
+        setEscena(g.scene);
+      },
+      undefined,
+      (e) => {
+        console.error(e);
+        continueRender(handle);
+      },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [handle, src]);
+  const advance = useThree((st) => st.advance);
+  useEffect(() => {
+    if (!escena) return;
+    advance(performance.now());
+    const id = requestAnimationFrame(() => {
+      advance(performance.now());
+      continueRender(handle);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [escena, handle, advance]);
+  if (!escena) return null;
+  return <primitive object={escena} rotation={[Math.PI / 2, 0, 0]} />;
+};
+
+/** Textura con un texto centrado (para escribir sobre la cara de un bloque 3D). Usa la fuente del canal ya cargada. */
+export const texturaTexto = (texto: string, color: string, fondo: string, ancho = 320, alto = 120, size = 54) => {
+  const cv = document.createElement("canvas");
+  cv.width = ancho;
+  cv.height = alto;
+  const g = cv.getContext("2d")!;
+  g.fillStyle = fondo;
+  g.fillRect(0, 0, ancho, alto);
+  g.fillStyle = color;
+  g.font = `700 ${size}px "JetBrains Mono", monospace`;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(texto, ancho / 2, alto / 2 + 4);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 };
