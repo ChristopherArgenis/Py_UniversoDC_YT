@@ -596,3 +596,22 @@ export const MiniP01: React.FC = () => (
     </div>
   </FondoPandas>
 );
+
+// Pandas básico · 02 · Conoce el DataFrame: el misterio del gancho (181 del CSV → 181.0 en pandas), se resuelve en 0:08.
+export const MiniP02: React.FC = () => (
+  <FondoPandas>
+    <div style={{ position: "absolute", left: 80, top: 64, fontFamily: FONT, fontWeight: 900, fontSize: 84, lineHeight: 1.04, color: C.ink, ...CONTORNO }}>
+      ¿QUIÉN CAMBIÓ
+      <br />
+      <span style={{ color: C.yellow }}>EL DATO?</span>
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 360, display: "flex", alignItems: "center", gap: 26, fontFamily: MONO_MINI, fontWeight: 700 }}>
+      <div style={{ width: 230, height: 140, borderRadius: 22, border: `5px solid ${C.blue}`, background: `${C.blue}26`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 84, color: C.ink }}>181</div>
+      <div style={{ fontSize: 96, color: C.yellow, ...CONTORNO }}>→</div>
+      <div style={{ width: 300, height: 140, borderRadius: 22, border: `5px solid ${C.purple}`, background: `${C.purple}33`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 84, color: C.purple }}>181.0</div>
+    </div>
+    <div style={{ position: "absolute", left: 880, top: 90 }}>
+      <LogoPandas alto={380} />
+    </div>
+  </FondoPandas>
+);

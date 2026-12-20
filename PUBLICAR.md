@@ -316,3 +316,51 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #analisisdedatos
 **Comentario fijado:** 🧩 ¿Qué te dio a + b en el reto? Pista: pandas alinea por etiqueta, así que la etiqueta 0 se queda sin pareja. Escribe tu resultado (y cómo lo dejaste en enteros) aquí abajo 👇 La solución completa está en el notebook.
 **Solución (para responder comentarios):** a + b → 0 NaN · 1 12.0 · 2 23.0; a.add(b, fill_value=0).astype(int) → 1 · 12 · 23
+
+
+## Pandas básico · 02 · Conoce el DataFrame
+**Título (elegido por el dueño):** Conoce el DataFrame | Pandas básico
+**Alternativas:** DataFrame de pandas desde cero | Pandas básico · Revisa tu tabla con pandas | Pandas básico
+**Plantilla:** A con la LEY de apertura (gancho 181 → 181.0 con la respuesta en 0:08 → contenido; sin intro del logo: no es el primer video)
+**Escenas 3D:** teoría (3 Series que se juntan en un DataFrame) y chequeo de salud (mapa de 344×7 con los 19 vacíos en morado)
+**Video:** `out/P02-DataFrame.mp4` (4:36, 1920×1080)
+**Miniatura:** `Mini-P02-DataFrame` → ¿QUIÉN CAMBIÓ EL DATO? · 181 → 181.0 · logo de pandas a todo color en tarjeta blanca
+**Notebook:** Notebook/Pandas-Basico/02-conoce-el-dataframe.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
+**Descripción:** `videos/p02-dataframe/descripcion.txt`
+
+**Descripción:**
+> Aprende qué es un DataFrame de pandas y cómo revisar cualquier tabla: crearlo, ver su estructura (shape, dtypes, info), cargar un CSV y hacer el chequeo de salud de tus datos.
+> ¿Por qué el archivo dice 181 y pandas muestra 181.0? Lo descubres en una línea con isna().sum().
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Basico/02-conoce-el-dataframe.ipynb
+>
+> Video 2 de Pandas básico, el curso de pandas desde cero para llegar a Ciencia de Datos. Creas tu primer DataFrame con pd.DataFrame, sacas columnas (una da una Series, dos corchetes dan otra tabla), lees su estructura con shape, columns, index y dtypes, cargas un CSV real con read_csv, lo inspeccionas con head, tail e info, y haces el chequeo de salud: datos faltantes, filas repetidas y valores con sentido (isna, duplicated, describe y value_counts). Todo con pandas 3; si usas pandas 2, verás object en lugar de str.
+>
+> Capítulos:
+> 00:00 ¿181 o 181.0?
+> 00:21 De Series a DataFrame
+> 00:42 Tu primer DataFrame
+> 01:16 Su estructura
+> 01:40 Cargar un CSV
+> 02:20 Chequeo de salud
+> 03:10 Dónde se usa
+> 03:42 Plus: Ciencia de Datos
+> 03:59 Reto y resumen
+> 04:24 Cierre
+>
+> El código está en pantalla desde el minuto 00:42, y completo en el notebook.
+> Reto: con los 344 pingüinos, ¿qué columna tiene más datos faltantes y qué porcentaje de las filas representan (1 decimal)? Comparte tu porcentaje en los comentarios.
+>
+> Video anterior: De listas a Series | Pandas básico.
+>
+> Fuentes: datos Palmer Penguins (Gorman, Williams y Fraser, 2014, PLoS ONE 9(3): e90081; Palmer Station LTER), licencia CC0, copia pública de seaborn-data. Documentación oficial de pandas (pandas.pydata.org) y de scikit-learn (scikit-learn.org). Pedidos y gastos: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #analisisdedatos
+
+**#:** #python #pandas #cienciadedatos #analisisdedatos
+**Comentario fijado:** 🐧 Reto: ¿qué columna tiene más datos faltantes y qué porcentaje de los 344 pingüinos son? Escribe tu porcentaje aquí abajo 👇 La solución está oculta en el notebook. (Y la respuesta del reto del video 1: a + b da 0 NaN · 1 12.0 · 2 23.0, y con a.add(b, fill_value=0).astype(int) queda 1 · 12 · 23.)
+**Solución (para responder comentarios):** sex, 11 vacíos → 11 / 344 = 3.2 %

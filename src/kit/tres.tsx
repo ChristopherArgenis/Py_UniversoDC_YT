@@ -151,3 +151,21 @@ export const ModeloGLB: React.FC<{ src: string; color: (nombre: string) => strin
   if (!escena) return null;
   return <primitive object={escena} rotation={[Math.PI / 2, 0, 0]} />;
 };
+
+/** Textura con un texto centrado (para escribir sobre la cara de un bloque 3D). Usa la fuente del canal ya cargada. */
+export const texturaTexto = (texto: string, color: string, fondo: string, ancho = 320, alto = 120, size = 54) => {
+  const cv = document.createElement("canvas");
+  cv.width = ancho;
+  cv.height = alto;
+  const g = cv.getContext("2d")!;
+  g.fillStyle = fondo;
+  g.fillRect(0, 0, ancho, alto);
+  g.fillStyle = color;
+  g.font = `700 ${size}px "JetBrains Mono", monospace`;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(texto, ancho / 2, alto / 2 + 4);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
