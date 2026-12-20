@@ -1,0 +1,299 @@
+{
+  "_nota": "pandas básico · Video 2. LEY de apertura: sin saludo, sin sello, sin repaso; el gancho es una trampa (181 → 181.0) y la solución (.isna().sum() → 2) sale en pantalla antes del segundo 15. Sin intro del logo (solo en el video 1 y en videos clave). Plantilla A con los 4 subtemas del dueño en su orden. Datos reales: Palmer Penguins (Gorman, Williams y Fraser, 2014; Palmer Station LTER), licencia CC0. Salidas verificadas con pandas 3.0.5 y scikit-learn 1.10.0. En pandas 2 el texto sale como object: se dice en pantalla.",
+  "id": "p02-dataframe",
+  "titulo": "Conoce el DataFrame | Pandas básico",
+  "serie": "Pandas básico",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Basico/02-conoce-el-dataframe.ipynb",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿181 o 181.0?",
+      "pantalla": "Cuadro 0 lleno. Arriba, la línea cruda del CSV «Adelie,Torgersen,39.1,18.7,181,3750,MALE» con el 181 en azul. Abajo, df.head(3) como tabla de Colab con flipper_length_mm = 181.0 marcado en morado. g2 (≈0:07, antes de 0:15): celda print(df['flipper_length_mm'].isna().sum()) → 2 en verde y chip «NaN → float64». Fuente abajo: Palmer Penguins (CC0).",
+      "codigo": [
+        "# archivo penguins.csv, fila 1:",
+        "# Adelie,Torgersen,39.1,18.7,181,3750,MALE",
+        "df = pd.read_csv(url)",
+        "df.head(3)        # flipper_length_mm: 181.0, 186.0, 195.0",
+        "---",
+        "print(df['flipper_length_mm'].isna().sum())   # 2"
+      ],
+      "voz": {
+        "g1": "El archivo dice ciento ochenta y uno. pandas te muestra ciento ochenta y uno punto cero. ¿Quién cambió el dato?",
+        "g2": "Nadie: en esa columna faltan dos datos, y como NaN es decimal, toda la columna se vuelve float.",
+        "g3": "Lo descubres en una línea. Hoy aprendes a revisar cualquier tabla así, antes de confiar en ella."
+      },
+      "sub": {
+        "g1": "El archivo dice 181. pandas te muestra 181.0. ¿Quién cambió el dato?",
+        "g2": "Nadie: en esa columna faltan 2 datos, y como NaN es decimal, toda la columna se vuelve float."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "teoria",
+      "capitulo": "De Series a DataFrame",
+      "pantalla": "Three.js (escena 1 de 2): tres columnas 3D (especie · isla · masa_g) llegan una por una como Series (cada una con su índice 0 1 2); en t2 se juntan en una sola tabla y su índice amarillo se vuelve uno solo, compartido. t3: chips de tipo bajo cada columna (str · str · int64) y la etiqueta de cada fila. Chip: «DataFrame = Series que comparten índice».",
+      "codigo": [],
+      "voz": {
+        "t1": "En el video anterior conociste la Series: una columna de valores con su índice.",
+        "t2": "Un DataFrame es una tabla: varias Series, una al lado de la otra, que comparten el mismo índice.",
+        "t3": "Cada columna tiene su nombre y su propio tipo de dato, y cada fila, su etiqueta. Como una hoja de cálculo que revisas con código."
+      }
+    },
+    {
+      "id": "crear",
+      "capitulo": "Tu primer DataFrame",
+      "pantalla": "Celda 1 que se escribe línea por línea; resaltada la línea pd.DataFrame({. Salida como tabla de Colab (índice amarillo, encabezados en negritas). Celda 2: una columna → Series (chip «Series»). Celda 3: dos corchetes → DataFrame; luego `Cuidado` con un solo corchete → KeyError. Nota: «Masas reales de Palmer Penguins (filas 0, 291 y 152)».",
+      "codigo": [
+        "pinguinos = pd.DataFrame({",
+        "    'especie': ['Adelie', 'Gentoo', 'Chinstrap'],",
+        "    'isla': ['Torgersen', 'Biscoe', 'Dream'],",
+        "    'masa_g': [3750, 5000, 3500],",
+        "})",
+        "pinguinos",
+        "#      especie       isla  masa_g",
+        "# 0     Adelie  Torgersen    3750",
+        "# 1     Gentoo     Biscoe    5000",
+        "# 2  Chinstrap      Dream    3500",
+        "---",
+        "pinguinos['masa_g']",
+        "# 0    3750",
+        "# 1    5000",
+        "# 2    3500",
+        "# Name: masa_g, dtype: int64",
+        "---",
+        "pinguinos[['especie', 'masa_g']]",
+        "#      especie  masa_g",
+        "# 0     Adelie    3750",
+        "# 1     Gentoo    5000",
+        "# 2  Chinstrap    3500",
+        "pinguinos['especie', 'masa_g']     # KeyError: ('especie', 'masa_g')"
+      ],
+      "voz": {
+        "c1": "Para crear uno, le das a pe de punto DataFrame un diccionario: cada clave es el nombre de una columna, y cada lista, sus valores.",
+        "c2": "Son tres pingüinos reales. En el notebook se ve como tabla, con el índice de cero a dos a la izquierda.",
+        "c3": "Con un nombre entre corchetes sacas una columna, y lo que obtienes es una Series, la del video anterior.",
+        "c4": "Para sacar varias columnas, pasas una lista, por eso van dos corchetes.",
+        "c5": "Con un solo corchete, pandas busca una columna que se llame así, con todo y coma, y te da KeyError."
+      },
+      "sub": {
+        "c1": "Para crear uno, le das a pd.DataFrame() un diccionario: cada clave es el nombre de una columna, y cada lista, sus valores.",
+        "c2": "Son 3 pingüinos reales. En el notebook se ve como tabla, con el índice de 0 a 2 a la izquierda."
+      },
+      "pausa": 0.8
+    },
+    {
+      "id": "estructura",
+      "capitulo": "Su estructura",
+      "pantalla": "Split: celda con 4 líneas y su salida; a la derecha la tabla pinguinos con lo que señala cada línea: shape marca 3 filas y 3 columnas (llaves), columns ilumina los encabezados (coral), index ilumina el índice (amarillo), dtypes pone el tipo bajo cada columna (verde). Chip: «shape sin paréntesis: es un atributo».",
+      "codigo": [
+        "print(pinguinos.shape)     # (3, 3)",
+        "print(pinguinos.columns)   # Index(['especie', 'isla', 'masa_g'], dtype='str')",
+        "print(pinguinos.index)     # RangeIndex(start=0, stop=3, step=1)",
+        "pinguinos.dtypes",
+        "# especie      str",
+        "# isla         str",
+        "# masa_g     int64",
+        "# dtype: object"
+      ],
+      "voz": {
+        "e1": "Antes de usar una tabla, revisa su estructura. shape te da filas y columnas: tres por tres.",
+        "e2": "Va sin paréntesis, porque es un atributo, no un método. Si le pones paréntesis, da error.",
+        "e3": "columns te da los nombres de las columnas, e index, las etiquetas de las filas.",
+        "e4": "Y dtypes, el tipo de cada columna: texto en especie e isla, y enteros en la masa."
+      },
+      "sub": {
+        "e1": "Antes de usar una tabla, revisa su estructura. .shape te da (filas, columnas): (3, 3).",
+        "e3": ".columns te da los nombres de las columnas, e .index, las etiquetas de las filas.",
+        "e4": "Y .dtypes, el tipo de cada columna: texto (str) en especie e isla, y enteros (int64) en la masa."
+      }
+    },
+    {
+      "id": "cargar",
+      "capitulo": "Cargar un CSV",
+      "pantalla": "Celda con url y read_csv; salida df.head() como tabla de Colab (fila 3 con NaN en morado). Fuente en pantalla: Palmer Penguins · Gorman, Williams y Fraser (2014) · Palmer Station LTER · CC0. Luego shape (344, 7) en grande y df.tail(3). Después df.info() completo, con la columna Non-Null Count resaltada: 342 y 333 en morado. Nota: «En pandas 2 verás object en lugar de str».",
+      "codigo": [
+        "url = 'https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv'",
+        "df = pd.read_csv(url)",
+        "df.head()",
+        "#   species     island  bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g     sex",
+        "# 0  Adelie  Torgersen            39.1           18.7              181.0       3750.0    MALE",
+        "# 1  Adelie  Torgersen            39.5           17.4              186.0       3800.0  FEMALE",
+        "# 2  Adelie  Torgersen            40.3           18.0              195.0       3250.0  FEMALE",
+        "# 3  Adelie  Torgersen             NaN            NaN                NaN          NaN     NaN",
+        "# 4  Adelie  Torgersen            36.7           19.3              193.0       3450.0  FEMALE",
+        "---",
+        "print(df.shape)   # (344, 7)",
+        "df.tail(3)",
+        "#     species  island  ...  sex",
+        "# 341  Gentoo  Biscoe  ...    MALE",
+        "# 342  Gentoo  Biscoe  ...  FEMALE",
+        "# 343  Gentoo  Biscoe  ...    MALE",
+        "---",
+        "df.info()",
+        "# <class 'pandas.DataFrame'>",
+        "# RangeIndex: 344 entries, 0 to 343",
+        "# Data columns (total 7 columns):",
+        "#  #   Column             Non-Null Count  Dtype",
+        "#  0   species            344 non-null    str",
+        "#  1   island             344 non-null    str",
+        "#  2   bill_length_mm     342 non-null    float64",
+        "#  3   bill_depth_mm      342 non-null    float64",
+        "#  4   flipper_length_mm  342 non-null    float64",
+        "#  5   body_mass_g        342 non-null    float64",
+        "#  6   sex                333 non-null    str",
+        "# dtypes: float64(4), str(3)",
+        "# memory usage: 18.9 KB"
+      ],
+      "voz": {
+        "l1": "En la vida real, los datos llegan en archivos. read csv lee un CSV de tu computadora o de un link, y lo convierte en DataFrame.",
+        "l2": "Estos son los trescientos cuarenta y cuatro pingüinos de la estación Palmer, en la Antártida: datos reales y de uso libre.",
+        "l3": "head te muestra las primeras cinco filas, y tail, las últimas. Así ves cómo vienen los datos sin imprimir toda la tabla.",
+        "l4": "Y info es el resumen más útil: cuántas filas hay, y cada columna con su tipo y cuántos datos no vacíos tiene.",
+        "l5": "Mira: trescientos cuarenta y dos de trescientos cuarenta y cuatro. Ya se asoma que faltan datos."
+      },
+      "sub": {
+        "l1": "En la vida real, los datos llegan en archivos. pd.read_csv() lee un CSV de tu computadora o de un link, y lo convierte en DataFrame.",
+        "l2": "Estos son los 344 pingüinos de la estación Palmer, en la Antártida: datos reales y de uso libre.",
+        "l3": ".head() te muestra las primeras 5 filas, y .tail(), las últimas. Así ves cómo vienen los datos sin imprimir toda la tabla.",
+        "l4": "Y .info() es el resumen más útil: cuántas filas hay, y cada columna con su tipo y cuántos datos no vacíos tiene.",
+        "l5": "Mira: 342 de 344. Ya se asoma que faltan datos."
+      }
+    },
+    {
+      "id": "salud",
+      "capitulo": "Chequeo de salud",
+      "pantalla": "Lista de 3 preguntas a la izquierda que se van palomeando (¿faltan datos? · ¿filas repetidas? · ¿valores con sentido?). h1–h2: Three.js (escena 2 de 2): mapa 3D de la tabla, 344 filas × 7 columnas en bloques delgados; los 19 vacíos se levantan en morado. A la derecha, la celda df.isna().sum() con su salida. h3: duplicated → 0 (verde). h4–h5: df.describe() como tabla de Colab, con min y max de body_mass_g resaltados. h6: value_counts(dropna=False) con NaN 11 en morado; al final AvisoNotebook.",
+      "codigo": [
+        "df.isna().sum()",
+        "# species               0",
+        "# island                0",
+        "# bill_length_mm        2",
+        "# bill_depth_mm         2",
+        "# flipper_length_mm     2",
+        "# body_mass_g           2",
+        "# sex                  11",
+        "# dtype: int64",
+        "print(df.isna().sum().sum())   # 19",
+        "---",
+        "print(df.duplicated().sum())   # 0",
+        "---",
+        "df.describe()",
+        "#        bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g",
+        "# count      342.000000     342.000000         342.000000   342.000000",
+        "# mean        43.921930      17.151170         200.915205  4201.754386",
+        "# std          5.459584       1.974793          14.061714   801.954536",
+        "# min         32.100000      13.100000         172.000000  2700.000000",
+        "# 25%         39.225000      15.600000         190.000000  3550.000000",
+        "# 50%         44.450000      17.300000         197.000000  4050.000000",
+        "# 75%         48.500000      18.700000         213.000000  4750.000000",
+        "# max         59.600000      21.500000         231.000000  6300.000000",
+        "---",
+        "df['sex'].value_counts(dropna=False)",
+        "# sex",
+        "# MALE      168",
+        "# FEMALE    165",
+        "# NaN        11",
+        "# Name: count, dtype: int64"
+      ],
+      "voz": {
+        "h1": "Ahora, el chequeo de salud. Primera pregunta: ¿faltan datos? is na punto sum cuenta los vacíos de cada columna.",
+        "h2": "Faltan dos medidas en cuatro columnas, y en once pingüinos no se anotó el sexo. En total, diecinueve vacíos.",
+        "h3": "Segunda: ¿hay filas repetidas? duplicated punto sum dice cero. Bien.",
+        "h4": "Tercera: ¿los valores tienen sentido? describe te da el conteo, el promedio, el mínimo y el máximo de cada columna numérica.",
+        "h5": "Pesos de dos mil setecientos a seis mil trescientos gramos: pingüinos razonables. Un valor negativo o gigante sería una alarma.",
+        "h6": "Y value counts con dropna igual a False cuenta cada categoría, incluidos los vacíos. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "sub": {
+        "h1": "Ahora, el chequeo de salud. Primera pregunta: ¿faltan datos? .isna().sum() cuenta los vacíos de cada columna.",
+        "h2": "Faltan 2 medidas en 4 columnas, y en 11 pingüinos no se anotó el sexo. En total, 19 vacíos.",
+        "h3": "Segunda: ¿hay filas repetidas? .duplicated().sum() dice 0. Bien.",
+        "h4": "Tercera: ¿los valores tienen sentido? .describe() te da el conteo, el promedio, el mínimo y el máximo de cada columna numérica.",
+        "h5": "Pesos de 2,700 a 6,300 gramos: pingüinos razonables. Un valor negativo o gigante sería una alarma.",
+        "h6": "Y .value_counts(dropna=False) cuenta cada categoría, incluidos los vacíos. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas, cada una con su código y su salida real. Industria (pedidos, Ejemplo simplificado): pedidos.dtypes → precio str; pedidos['precio'].sum() → '$1,200$850$430' (morado). Ciencia (Palmer Penguins, datos reales): df['species'].value_counts() → Adelie 152 · Gentoo 124 · Chinstrap 68. Día a día (gastos de la semana, Ejemplo simplificado): gastos.isna().sum() → monto 1; gastos['monto'].sum() → 565.0.",
+      "codigo": [
+        "# Industria",
+        "pedidos = pd.DataFrame({'producto': ['A-101', 'B-220', 'C-310'],",
+        "                        'precio': ['$1,200', '$850', '$430']})",
+        "print(pedidos.dtypes)            # producto str · precio str",
+        "print(pedidos['precio'].sum())   # $1,200$850$430",
+        "# Ciencia",
+        "df['species'].value_counts()     # Adelie 152 · Gentoo 124 · Chinstrap 68",
+        "# Día a día",
+        "gastos = pd.DataFrame({'dia': ['lun', 'mar', 'mié', 'jue', 'vie'],",
+        "                       'monto': [120, None, 85, 300, 60]})",
+        "print(gastos.isna().sum())       # dia 0 · monto 1",
+        "print(gastos['monto'].sum())     # 565.0"
+      ],
+      "voz": {
+        "x1": "En la industria: un sistema exporta los pedidos y el precio llega como texto, con signo de pesos. dtypes lo delata antes de que sumes y pandas pegue los textos.",
+        "x2": "En ciencia: los biólogos de Palmer cuentan cuántos pingüinos midieron de cada especie: ciento cincuenta y dos Adelie, ciento veinticuatro Gentoo y sesenta y ocho Chinstrap.",
+        "x3": "Y en tu día a día: tus gastos de la semana. is na punto sum te avisa que el martes quedó vacío, porque sum se lo salta sin decirte nada."
+      },
+      "sub": {
+        "x1": "En la industria: un sistema exporta los pedidos y el precio llega como texto, con signo de pesos. .dtypes lo delata antes de que sumes y pandas pegue los textos.",
+        "x2": "En ciencia: los biólogos de Palmer cuentan cuántos pingüinos midieron de cada especie: 152 Adelie, 124 Gentoo y 68 Chinstrap.",
+        "x3": "Y en tu día a día: tus gastos de la semana. .isna().sum() te avisa que el martes quedó vacío, porque .sum() se lo salta sin decirte nada."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos. Diagrama de un análisis en 4 pasos (cargar → revisar → limpiar → analizar/modelar) con «revisar» iluminado. A la derecha la celda con scikit-learn: LinearRegression().fit(...) → ValueError: Input X contains NaN. (morado).",
+      "codigo": [
+        "from sklearn.linear_model import LinearRegression",
+        "modelo = LinearRegression()",
+        "modelo.fit(df[['flipper_length_mm']], df['body_mass_g'])",
+        "# ValueError: Input X contains NaN."
+      ],
+      "voz": {
+        "p1": "En Ciencia de Datos, este chequeo es el primer paso de todo análisis: antes de cualquier gráfica o modelo.",
+        "p2": "Porque si le das NaN a un modelo de scikit-learn, se detiene con un error. Primero se revisa, luego se limpia, y después se analiza."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "Reto con los pingüinos: «¿Qué columna tiene más datos faltantes? ¿Qué porcentaje de las 344 filas representan?» (redondeado a 1 decimal); sticker «Resuélvelo en el notebook de Colab». Luego 3 tarjetas de resumen.",
+      "codigo": [
+        "df = pd.read_csv(url)",
+        "# 1) ¿Qué columna tiene más datos faltantes?",
+        "# 2) ¿Qué porcentaje de las 344 filas son? (1 decimal)"
+      ],
+      "voz": {
+        "r1": "Tu reto con los pingüinos: ¿qué columna tiene más datos faltantes? ¿Y qué porcentaje de las trescientas cuarenta y cuatro filas representan?",
+        "r2": "Resuélvelo en el notebook y comparte tu porcentaje en los comentarios.",
+        "r3": "En resumen: un DataFrame son Series que comparten índice; shape, dtypes e info te dicen su estructura; y antes de analizar, revisa vacíos, repetidos y rangos."
+      },
+      "sub": {
+        "r1": "Tu reto con los pingüinos: ¿qué columna tiene más datos faltantes? ¿Y qué porcentaje de las 344 filas representan?",
+        "r3": "En resumen: un DataFrame son Series que comparten índice; .shape, .dtypes e .info() te dicen su estructura; y antes de analizar, revisa vacíos, repetidos y rangos."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "Próximo video de pandas básico + AvisoNotebook; luego «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo». Mitad derecha libre.",
+      "codigo": [],
+      "voz": {
+        "z1": "En el próximo video seguimos con pandas básico. ¿Te sirvió? Ve más videos en Universo Ciencia de Datos. Suscríbete y sigue aprendiendo."
+      },
+      "sub": {
+        "z1": "En el próximo video seguimos con pandas básico. ¿Te sirvió? Ve más videos en @UniversoCienciaDatos. Suscríbete y sigue aprendiendo."
+      },
+      "pausa": 2.5
+    }
+  ]
+}
