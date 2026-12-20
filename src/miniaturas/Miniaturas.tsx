@@ -597,18 +597,58 @@ export const MiniP01: React.FC = () => (
   </FondoPandas>
 );
 
-// Pandas básico · 02 · Conoce el DataFrame: el misterio del gancho (181 del CSV → 181.0 en pandas), se resuelve en 0:08.
+// Pandas básico · 02 · Conoce el DataFrame: texto + una tabla limpia (columnas, índice) + logo.
+const TablaMini: React.FC = () => {
+  const cols = ["especie", "isla", "masa_g"];
+  const filas = [
+    ["Adelie", "Torgersen", "3750"],
+    ["Gentoo", "Biscoe", "5000"],
+    ["Chinstrap", "Dream", "3500"],
+  ];
+  const ws = [210, 220, 150];
+  const celda = (w: number, extra: React.CSSProperties = {}): React.CSSProperties => ({
+    width: w,
+    height: 68,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    paddingRight: 16,
+    boxSizing: "border-box",
+    ...extra,
+  });
+  return (
+    <div style={{ fontFamily: MONO_MINI, fontWeight: 700, fontSize: 34, background: "#0f1530", border: `4px solid ${C.blue}`, borderRadius: 24, padding: "10px 18px", boxShadow: `0 0 60px ${C.blue}44` }}>
+      <div style={{ display: "flex", borderBottom: `3px solid ${C.dim}88` }}>
+        <div style={celda(56)} />
+        {cols.map((k, c) => (
+          <div key={k} style={celda(ws[c], { color: C.coral })}>
+            {k}
+          </div>
+        ))}
+      </div>
+      {filas.map((f, r) => (
+        <div key={r} style={{ display: "flex", background: r % 2 ? "#ffffff0d" : "transparent" }}>
+          <div style={celda(56, { color: C.yellow })}>{r}</div>
+          {f.map((v, c) => (
+            <div key={c} style={celda(ws[c], { color: C.ink })}>
+              {v}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 export const MiniP02: React.FC = () => (
   <FondoPandas>
-    <div style={{ position: "absolute", left: 80, top: 64, fontFamily: FONT, fontWeight: 900, fontSize: 84, lineHeight: 1.04, color: C.ink, ...CONTORNO }}>
-      ¿QUIÉN CAMBIÓ
+    <div style={{ position: "absolute", left: 80, top: 64, fontFamily: FONT, fontWeight: 900, fontSize: 88, lineHeight: 1.04, color: C.ink, ...CONTORNO }}>
+      TU PRIMER
       <br />
-      <span style={{ color: C.yellow }}>EL DATO?</span>
+      <span style={{ color: C.yellow }}>DATAFRAME</span>
     </div>
-    <div style={{ position: "absolute", left: 80, top: 360, display: "flex", alignItems: "center", gap: 26, fontFamily: MONO_MINI, fontWeight: 700 }}>
-      <div style={{ width: 230, height: 140, borderRadius: 22, border: `5px solid ${C.blue}`, background: `${C.blue}26`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 84, color: C.ink }}>181</div>
-      <div style={{ fontSize: 96, color: C.yellow, ...CONTORNO }}>→</div>
-      <div style={{ width: 300, height: 140, borderRadius: 22, border: `5px solid ${C.purple}`, background: `${C.purple}33`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 84, color: C.purple }}>181.0</div>
+    <div style={{ position: "absolute", left: 80, top: 330 }}>
+      <TablaMini />
     </div>
     <div style={{ position: "absolute", left: 880, top: 90 }}>
       <LogoPandas alto={380} />

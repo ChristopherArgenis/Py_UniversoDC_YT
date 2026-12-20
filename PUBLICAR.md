@@ -324,7 +324,7 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura (gancho 181 → 181.0 con la respuesta en 0:08 → contenido; sin intro del logo: no es el primer video)
 **Escenas 3D:** teoría (3 Series que se juntan en un DataFrame) y chequeo de salud (mapa de 344×7 con los 19 vacíos en morado)
 **Video:** `out/P02-DataFrame.mp4` (4:36, 1920×1080)
-**Miniatura:** `Mini-P02-DataFrame` → ¿QUIÉN CAMBIÓ EL DATO? · 181 → 181.0 · logo de pandas a todo color en tarjeta blanca
+**Miniatura:** `Mini-P02-DataFrame` → TU PRIMER DATAFRAME · tabla limpia (especie · isla · masa_g, índice 0–2) · logo de pandas a todo color en tarjeta blanca
 **Notebook:** Notebook/Pandas-Basico/02-conoce-el-dataframe.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/p02-dataframe/descripcion.txt`
