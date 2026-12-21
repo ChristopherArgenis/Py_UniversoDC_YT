@@ -1,0 +1,246 @@
+{
+  "_nota": "pandas básico · Video 4. LEY de apertura: sin saludo, sin sello, sin repaso; el gancho es un error (df.mean() → TypeError con columnas de texto) y la solución (numeric_only=True) sale en pantalla antes del segundo 15. Sin intro del logo. Plantilla A con los 4 subtemas del dueño en su orden. Datos reales: Palmer Penguins (CC0). Salidas verificadas con pandas 3.0.5. Empates: nlargest(2) y nsmallest(3) no dependen del orden (6300/6050 únicos; 2850 entran los dos); el reto tiene respuesta única (Biscoe; aleta 231 mm solo en la etiqueta 283).",
+  "id": "p04-resumir",
+  "titulo": "Resumir columnas en pandas | Pandas básico",
+  "serie": "Pandas básico",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Basico/04-resumir-columnas.ipynb",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Promedio de qué?",
+      "pantalla": "Cuadro 0 lleno: celda df.mean() con su error en morado: «TypeError: Cannot perform reduction 'mean' with string dtype», y la tabla de pingüinos arriba con species/island/sex marcadas en morado. g2 (≈0:09, antes de 0:15): celda df.mean(numeric_only=True) → 4 promedios en verde; chip «solo columnas de números». Nota: en pandas 2 el mensaje del error cambia. Fuente: Palmer Penguins (CC0).",
+      "codigo": [
+        "df.mean()",
+        "# TypeError: Cannot perform reduction 'mean' with string dtype",
+        "---",
+        "df.mean(numeric_only=True)",
+        "# bill_length_mm         43.921930",
+        "# bill_depth_mm          17.151170",
+        "# flipper_length_mm     200.915205",
+        "# body_mass_g          4201.754386",
+        "# dtype: float64"
+      ],
+      "voz": {
+        "g1": "Quieres el promedio de toda la tabla de pingüinos, escribes d f punto mean, y pandas te responde con un error. ¿Qué pasó?",
+        "g2": "No se puede promediar el nombre de una especie. Con numeric only igual a True, pandas promedia solo las columnas de números.",
+        "g3": "Hoy aprendes a resumir cualquier columna: números, categorías y las filas extremas."
+      },
+      "sub": {
+        "g1": "Quieres el promedio de toda la tabla de pingüinos, escribes df.mean(), y pandas te responde con un error. ¿Qué pasó?",
+        "g2": "No se puede promediar el nombre de una especie. Con numeric_only=True, pandas promedia solo las columnas de números.",
+        "g3": "Hoy aprendes a resumir cualquier columna: números, categorías y las filas extremas."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "numericas",
+      "capitulo": "Columnas numéricas",
+      "pantalla": "Celda con masa = df['body_mass_g'] y una línea por método, cada salida a su lado: mean 4201.8 · median 4050.0 · min/max 2700.0 6300.0 · count 342. Derecha: una regla horizontal de 2700 a 6300 g con mean y median marcados. n3: celda masa.agg([...]) → 4 líneas.",
+      "codigo": [
+        "masa = df['body_mass_g']",
+        "print(round(masa.mean(), 1))     # 4201.8",
+        "print(masa.median())             # 4050.0",
+        "print(masa.min(), masa.max())    # 2700.0 6300.0",
+        "print(masa.count())              # 342",
+        "---",
+        "masa.agg(['mean', 'median', 'min', 'max'])",
+        "# mean      4201.754386",
+        "# median    4050.000000",
+        "# min       2700.000000",
+        "# max       6300.000000",
+        "# Name: body_mass_g, dtype: float64"
+      ],
+      "voz": {
+        "n1": "Para resumir una columna de números tienes los métodos clásicos: punto mean da el promedio, cuatro mil doscientos uno punto ocho gramos, y punto median, la mediana: cuatro mil cincuenta.",
+        "n2": "punto min y punto max dan los extremos: de dos mil setecientos a seis mil trescientos. Y punto count cuenta los datos no vacíos: trescientos cuarenta y dos.",
+        "n3": "Con punto agg pides varios resúmenes de una vez, en una sola línea."
+      },
+      "sub": {
+        "n1": "Para resumir una columna de números tienes los métodos clásicos: .mean() da el promedio, 4201.8 gramos, y .median(), la mediana: 4050.0.",
+        "n2": ".min() y .max() dan los extremos: de 2700.0 a 6300.0. Y .count() cuenta los datos no vacíos: 342.",
+        "n3": "Con .agg() pides varios resúmenes de una vez, en una sola línea."
+      }
+    },
+    {
+      "id": "describe",
+      "capitulo": "Entender describe()",
+      "pantalla": "d1: celda masa.describe() con sus 8 filas; cada nombre se ilumina al decirlo (count, mean, std). d2: Three.js (única escena 3D): los 342 pesos como esferas ordenadas de menor a mayor; tres planos cortan la fila en 4 partes iguales en 3550, 4050 y 4750 g (25 %, 50 %, 75 %), con min y max en los extremos. d3: celda df.describe(include='str') → tabla count/unique/top/freq de species, island, sex. Nota: en pandas 2, include='object'.",
+      "codigo": [
+        "masa.describe()",
+        "# count     342.000000",
+        "# mean     4201.754386",
+        "# std       801.954536",
+        "# min      2700.000000",
+        "# 25%      3550.000000",
+        "# 50%      4050.000000",
+        "# 75%      4750.000000",
+        "# max      6300.000000",
+        "# Name: body_mass_g, dtype: float64",
+        "---",
+        "df.describe(include='str')",
+        "#        species  island   sex",
+        "# count      344     344   333",
+        "# unique       3       3     2",
+        "# top     Adelie  Biscoe  MALE",
+        "# freq       152     168   168"
+      ],
+      "voz": {
+        "d1": "punto describe junta todo eso en una tabla. count es cuántos datos hay, sin contar los vacíos; mean, el promedio; y std, cuánto se alejan los datos del promedio.",
+        "d2": "Los porcentajes son cuartiles: si ordenas los trescientos cuarenta y dos pesos, la cuarta parte pesa tres mil quinientos cincuenta o menos, y la mitad, cuatro mil cincuenta o menos.",
+        "d3": "Para las columnas de texto, describe con include igual a str te dice cuántos hay, cuántos valores distintos, el más común y cuántas veces aparece."
+      },
+      "sub": {
+        "d1": ".describe() junta todo eso en una tabla. count es cuántos datos hay, sin contar los vacíos; mean, el promedio; y std, cuánto se alejan los datos del promedio.",
+        "d2": "Los porcentajes son cuartiles: si ordenas los 342 pesos, la cuarta parte pesa 3,550 o menos, y la mitad, 4,050 o menos.",
+        "d3": "Para las columnas de texto, describe(include='str') te dice cuántos hay, cuántos valores distintos, el más común y cuántas veces aparece."
+      }
+    },
+    {
+      "id": "conteos",
+      "capitulo": "Contar con value_counts",
+      "pantalla": "Celda df['species'].value_counts() → Adelie 152 · Gentoo 124 · Chinstrap 68, con barras horizontales al lado. v2: la misma con normalize=True y .round(3) → 0.442 · 0.360 · 0.198; las barras cambian su etiqueta a porcentaje. v3: print(df['island'].nunique()) → 3.",
+      "codigo": [
+        "df['species'].value_counts()",
+        "# species",
+        "# Adelie       152",
+        "# Gentoo       124",
+        "# Chinstrap     68",
+        "# Name: count, dtype: int64",
+        "---",
+        "df['species'].value_counts(normalize=True).round(3)",
+        "# Adelie       0.442",
+        "# Gentoo       0.360",
+        "# Chinstrap    0.198",
+        "# Name: proportion, dtype: float64",
+        "---",
+        "print(df['island'].nunique())   # 3"
+      ],
+      "voz": {
+        "v1": "Para columnas de categorías, punto value counts cuenta cuántas veces aparece cada valor: ciento cincuenta y dos Adelie, ciento veinticuatro Gentoo y sesenta y ocho Chinstrap.",
+        "v2": "Con normalize igual a True te da proporciones: el cuarenta y cuatro por ciento son Adelie.",
+        "v3": "Y punto nunique te dice cuántos valores distintos hay: tres islas."
+      },
+      "sub": {
+        "v1": "Para columnas de categorías, .value_counts() cuenta cuántas veces aparece cada valor: 152 Adelie, 124 Gentoo y 68 Chinstrap.",
+        "v2": "Con normalize=True te da proporciones: el 44 % son Adelie.",
+        "v3": "Y .nunique() te dice cuántos valores distintos hay: 3 islas."
+      }
+    },
+    {
+      "id": "extremos",
+      "capitulo": "Filas extremas",
+      "pantalla": "y1: celda print(masa.max()) → 6300.0 y print(masa.idxmax()) → 237 (etiqueta en amarillo). y2: df.loc[237] → la fila completa (Gentoo · Biscoe · 6300.0 · MALE). y3: df.nlargest(2, 'body_mass_g') y df.nsmallest(3, 'body_mass_g') como tablas, una al lado de la otra.",
+      "codigo": [
+        "print(masa.max())      # 6300.0",
+        "print(masa.idxmax())   # 237",
+        "df.loc[237]",
+        "# species              Gentoo",
+        "# island               Biscoe",
+        "# bill_length_mm         49.2",
+        "# bill_depth_mm          15.2",
+        "# flipper_length_mm     221.0",
+        "# body_mass_g          6300.0",
+        "# sex                    MALE",
+        "# Name: 237, dtype: object",
+        "---",
+        "df.nlargest(2, 'body_mass_g')    # 237 Gentoo 6300.0 · 253 Gentoo 6050.0",
+        "df.nsmallest(3, 'body_mass_g')   # 190 Chinstrap 2700.0 · 58 Adelie 2850.0 · 64 Adelie 2850.0"
+      ],
+      "voz": {
+        "y1": "max te dice el peso más alto, pero no cuál pingüino es. punto idxmax te da su etiqueta: doscientos treinta y siete.",
+        "y2": "Con loc ves la fila completa: un Gentoo macho de la isla Biscoe.",
+        "y3": "Y si quieres varios, punto nlargest te da las filas más grandes, y punto nsmallest, las más chicas, ya ordenadas."
+      },
+      "sub": {
+        "y1": ".max() te dice el peso más alto, pero no cuál pingüino es. .idxmax() te da su etiqueta: 237.",
+        "y2": "Con .loc ves la fila completa: un Gentoo macho de la isla Biscoe.",
+        "y3": "Y si quieres varios, .nlargest() te da las filas más grandes, y .nsmallest(), las más chicas, ya ordenadas."
+      },
+      "pausa": 1.0
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas. Industria (tickets de soporte, Ejemplo simplificado): tickets['prioridad'].value_counts(normalize=True) → baja 0.50 · alta 0.25 · media 0.25. Ciencia (Palmer Penguins, real): df[['species', 'island']].value_counts() → Gentoo Biscoe 124 · Chinstrap Dream 68 · Adelie Dream 56 · Torgersen 52 · Biscoe 44. Día a día (gastos, Ejemplo simplificado): gastos.nlargest(2) → mié 140 · lun 120. Al final AvisoNotebook.",
+      "codigo": [
+        "# Industria",
+        "tickets = pd.DataFrame({'prioridad': ['baja', 'alta', 'media', 'baja',",
+        "                                      'baja', 'alta', 'media', 'baja']})",
+        "tickets['prioridad'].value_counts(normalize=True)   # baja 0.50 · alta 0.25 · media 0.25",
+        "# Ciencia",
+        "df[['species', 'island']].value_counts()",
+        "# Gentoo Biscoe 124 · Chinstrap Dream 68 · Adelie Dream 56 · Adelie Torgersen 52 · Adelie Biscoe 44",
+        "# Día a día",
+        "gastos = pd.Series([120, 95, 140, 80, 60], index=['lun', 'mar', 'mié', 'jue', 'vie'])",
+        "gastos.nlargest(2)   # mié 140 · lun 120"
+      ],
+      "voz": {
+        "x1": "En la industria: tickets de soporte. value counts con normalize te dice que la mitad son de prioridad baja.",
+        "x2": "En ciencia: contando especie e isla juntas, ves que los ciento veinticuatro Gentoo viven todos en Biscoe.",
+        "x3": "Y en tu día a día: nlargest de dos te dice tus dos días de más gasto: el miércoles y el lunes. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "sub": {
+        "x1": "En la industria: tickets de soporte. value_counts(normalize=True) te dice que la mitad son de prioridad baja.",
+        "x2": "En ciencia: contando especie e isla juntas, ves que los 124 Gentoo viven todos en Biscoe.",
+        "x3": "Y en tu día a día: nlargest(2) te dice tus dos días de más gasto: el miércoles y el lunes. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "pausa": 1.0
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos. Barras de species en proporción (44 % · 36 % · 20 %) con una línea punteada en 44 %: «un modelo que siempre dice Adelie». Celda: base = df['species'].value_counts(normalize=True).max(); print(round(base, 3)) → 0.442.",
+      "codigo": [
+        "base = df['species'].value_counts(normalize=True).max()",
+        "print(round(base, 3))   # 0.442"
+      ],
+      "voz": {
+        "p1": "En Ciencia de Datos, value counts con normalize es tu primera revisión antes de clasificar: ¿las clases están equilibradas?",
+        "p2": "Si un modelo dijera siempre Adelie, acertaría el cuarenta y cuatro por ciento. Cualquier modelo tuyo tiene que superar ese número."
+      },
+      "sub": {
+        "p1": "En Ciencia de Datos, value_counts(normalize=True) es tu primera revisión antes de clasificar: ¿las clases están equilibradas?",
+        "p2": "Si un modelo dijera siempre Adelie, acertaría el 44 %. Cualquier modelo tuyo tiene que superar ese número."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "Reto con los pingüinos: «¿Qué isla tiene más pingüinos y qué porcentaje del total son? (1 decimal)» y «¿Cuál es la etiqueta del pingüino con la aleta más larga?»; sticker «Resuélvelo en el notebook de Colab». Luego 3 tarjetas de resumen.",
+      "codigo": [
+        "df = pd.read_csv(url)",
+        "# 1) ¿Qué isla tiene más pingüinos? ¿Qué porcentaje son? (1 decimal)",
+        "# 2) ¿Cuál es la etiqueta del pingüino con la aleta más larga?"
+      ],
+      "voz": {
+        "r1": "Tu reto: ¿qué isla tiene más pingüinos, y qué porcentaje del total son? ¿Y cuál es la etiqueta del pingüino con la aleta más larga?",
+        "r2": "Resuélvelo en el notebook y escribe tus respuestas en los comentarios.",
+        "r3": "En resumen: mean, median, min y max resumen números; describe junta todo, con sus cuartiles; value counts cuenta categorías; e idxmax y nlargest encuentran las filas extremas."
+      },
+      "sub": {
+        "r1": "Tu reto: ¿qué isla tiene más pingüinos, y qué porcentaje del total son? ¿Y cuál es la etiqueta del pingüino con la aleta más larga?",
+        "r2": "Resuélvelo en el notebook y escribe tus respuestas en los comentarios.",
+        "r3": "En resumen: mean, median, min y max resumen números; describe junta todo, con sus cuartiles; value_counts cuenta categorías; e idxmax y nlargest encuentran las filas extremas."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "Próximo video de pandas básico + AvisoNotebook; luego «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo». Mitad derecha libre.",
+      "codigo": [],
+      "voz": {
+        "z1": "En el próximo video seguimos con pandas básico. ¿Te sirvió? Ve más videos en Universo Ciencia de Datos. Suscríbete y sigue aprendiendo."
+      },
+      "sub": {
+        "z1": "En el próximo video seguimos con pandas básico. ¿Te sirvió? Ve más videos en @UniversoCienciaDatos. Suscríbete y sigue aprendiendo."
+      },
+      "pausa": 2.5
+    }
+  ]
+}
