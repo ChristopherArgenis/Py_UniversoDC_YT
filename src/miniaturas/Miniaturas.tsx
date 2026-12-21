@@ -655,3 +655,26 @@ export const MiniP02: React.FC = () => (
     </div>
   </FondoPandas>
 );
+
+// Pandas básico · 03 · loc e iloc: la misma «fila 0» da dos pingüinos distintos (se resuelve en 0:13).
+const CajaMini: React.FC<{ k: string; v: string; color: string }> = ({ k, v, color }) => (
+  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+    <div style={{ fontFamily: MONO_MINI, fontWeight: 700, fontSize: 46, color, ...CONTORNO }}>{k}</div>
+    <div style={{ width: 300, height: 140, borderRadius: 22, border: `5px solid ${color}`, background: `${color}26`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: MONO_MINI, fontWeight: 700, fontSize: 70, color: C.ink }}>{v}</div>
+  </div>
+);
+
+export const MiniP03: React.FC = () => (
+  <FondoPandas>
+    <div style={{ position: "absolute", left: 80, top: 64, fontFamily: FONT, fontWeight: 900, fontSize: 120, lineHeight: 1.0, color: C.ink, ...CONTORNO }}>
+      loc <span style={{ color: C.yellow }}>≠</span> iloc
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 300, display: "flex", alignItems: "flex-end", gap: 50 }}>
+      <CajaMini k=".loc[0]" v="3750 g" color={C.yellow} />
+      <CajaMini k=".iloc[0]" v="2700 g" color={C.coral} />
+    </div>
+    <div style={{ position: "absolute", left: 880, top: 90 }}>
+      <LogoPandas alto={380} />
+    </div>
+  </FondoPandas>
+);

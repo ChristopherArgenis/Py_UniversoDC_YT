@@ -89,7 +89,7 @@ Plantilla por video:
 **Plantilla:** A (3 bloques + respuesta del reto del video 1)
 **Video:** `out/N02-IndicesCortes.mp4` (4:02, 1920×1080)
 **Miniatura:** `Mini-N02-IndicesCortes` → casillas 10 [0 30 40] 50 con el corte [1:4] marcado + "¡CAMBIÓ EL ORIGINAL!" (la trampa del gancho)
-**Notebook:** Notebook/Numpy-1D/02-indices-y-cortes.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Numpy-1D/02-indices-y-cortes.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/n02-indices-cortes/descripcion.txt`
 
 **Descripción:**
@@ -135,7 +135,7 @@ Plantilla por video:
 **Plantilla:** A (5 bloques + respuesta del reto del video 2)
 **Video:** `out/N03-Vectorizadas.mp4` (4:46, 1920×1080)
 **Miniatura:** `Mini-N03-Vectorizadas` → ×1,000,000 · CICLO FOR 74 ms (rojo) → NUMPY 1.5 ms (verde) (el dato del gancho)
-**Notebook:** Notebook/Numpy-1D/03-operaciones-vectorizadas.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Numpy-1D/03-operaciones-vectorizadas.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/n03-vectorizadas/descripcion.txt`
 
 **Descripción:**
@@ -183,7 +183,7 @@ Plantilla por video:
 **Plantilla:** A (4 bloques + respuesta del reto del video 3)
 **Video:** `out/N04-Mascaras.mp4` (4:13, 1920×1080)
 **Miniatura (A, elegida por el dueño):** `Mini-N04-Mascaras` → DATOS [21 33 19 35 28 31 24] → MÁSCARA > 30 (plantilla con huecos) → SOLO PASAN [33 35 31]
-**Notebook:** Notebook/Numpy-1D/04-mascaras-booleanas.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Numpy-1D/04-mascaras-booleanas.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/n04-mascaras/descripcion.txt`
 
 **Descripción:**
@@ -230,7 +230,7 @@ Plantilla por video:
 **Plantilla:** A (5 bloques + práctica guiada + respuesta del reto del video 4)
 **Video:** `out/N05-Resumir.mp4` (4:56, 1920×1080)
 **Miniatura (original, elegida por el dueño):** `Mini-N05-Resumir` → 30 DÍAS (barras) → TOTAL $43,176 · MEJOR DÍA 11 · DÍAS > META 4
-**Notebook:** Notebook/Numpy-1D/05-resumir-datos.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Numpy-1D/05-resumir-datos.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/n05-resumir/descripcion.txt`
 
 **Descripción:**
@@ -278,7 +278,7 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura (gancho con la trampa del NaN → intro 3D del logo de pandas → contenido)
 **Video:** `out/P01-ListasSeries.mp4` (5:06, 1920×1080)
 **Miniatura:** `Mini-P01-ListasSeries` → BUSCA POR NOMBRE · Series lun 120 · mar 95 · mié 140 · logo de pandas a todo color en tarjeta blanca (reglas del Asistente de IA)
-**Notebook:** Notebook/Pandas-Basico/01-listas-a-series.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Pandas-Basico/01-listas-a-series.ipynb (en main ✓, link de Colab funcionando)
 **Descripción:** `videos/p01-listas-series/descripcion.txt`
 
 **Descripción:**
@@ -325,7 +325,7 @@ Plantilla por video:
 **Escenas 3D:** teoría (3 Series que se juntan en un DataFrame) y chequeo de salud (mapa de 344×7 con los 19 vacíos en morado)
 **Video:** `out/P02-DataFrame.mp4` (4:36, 1920×1080)
 **Miniatura:** `Mini-P02-DataFrame` → TU PRIMER DATAFRAME · tabla limpia (especie · isla · masa_g, índice 0–2) · logo de pandas a todo color en tarjeta blanca
-**Notebook:** Notebook/Pandas-Basico/02-conoce-el-dataframe.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Pandas-Basico/02-conoce-el-dataframe.ipynb (en main ✓, link de Colab funcionando)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/p02-dataframe/descripcion.txt`
 
@@ -364,3 +364,52 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #analisisdedatos
 **Comentario fijado:** 🐧 Reto: ¿qué columna tiene más datos faltantes y qué porcentaje de los 344 pingüinos son? Escribe tu porcentaje aquí abajo 👇 La solución está oculta en el notebook. (Y la respuesta del reto del video 1: a + b da 0 NaN · 1 12.0 · 2 23.0, y con a.add(b, fill_value=0).astype(int) queda 1 · 12 · 23.)
 **Solución (para responder comentarios):** sex, 11 vacíos → 11 / 344 = 3.2 %
+
+
+## Pandas básico · 03 · loc e iloc: selecciona datos
+**Título (elegido por el dueño):** loc e iloc: selecciona datos | Pandas básico
+**Alternativas:** Seleccionar datos en pandas | Pandas básico · Filas y columnas con loc e iloc | Pandas básico
+**Plantilla:** A con la LEY de apertura (gancho por_masa.loc[0] ≠ el más ligero → solución .iloc[0] en ≈0:13 → contenido; sin intro del logo)
+**Escena 3D:** teoría (6 pingüinos: al ordenar, las filas viajan con su etiqueta y las posiciones se quedan)
+**Video:** `out/P03-Seleccionar.mp4` (4:39, 1920×1080)
+**Miniatura:** `Mini-P03-Seleccionar` → loc ≠ iloc · .loc[0] 3750 g vs .iloc[0] 2700 g · logo de pandas a todo color en tarjeta blanca
+**Notebook:** Notebook/Pandas-Basico/03-seleccionar-datos.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
+**Descripción:** `videos/p03-seleccionar/descripcion.txt`
+
+**Descripción:**
+> Aprende a seleccionar datos en pandas con loc e iloc: columnas, filas por posición, filas por etiqueta, filas y columnas a la vez, y la diferencia entre etiquetas y posiciones en una Series.
+> ¿Por qué al ordenar una tabla, df.loc[0] ya no es la primera fila? Lo entiendes en 15 segundos.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Basico/03-seleccionar-datos.ipynb
+>
+> Video 3 de Pandas básico, el curso de pandas desde cero para llegar a Ciencia de Datos. Eliges columnas con corchetes (una da una Series, una lista da un DataFrame), filas por posición con iloc, filas por etiqueta con loc, filas y columnas a la vez con [filas, columnas] y un solo valor. Ves por qué loc incluye el final del corte e iloc no, y la trampa de los corchetes solos en una Series con índice de números. Todo con pandas 3; si usas pandas 2, verás object en lugar de str.
+>
+> Capítulos:
+> 00:00 ¿El 0 es el primero?
+> 00:27 Etiqueta o posición
+> 00:54 Seleccionar columnas
+> 01:15 Filas por posición
+> 01:37 Filas por etiqueta
+> 02:03 Filas y columnas
+> 02:36 Series: etiquetas y posiciones
+> 03:12 Dónde se usa
+> 03:43 Plus: Ciencia de Datos
+> 04:03 Reto y resumen
+> 04:27 Cierre
+>
+> El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+> Reto: ¿cuánto pesa el pingüino con etiqueta 100? ¿Y el que queda en la posición 100 de la tabla ordenada por peso? Escribe los dos pesos en los comentarios.
+>
+> Video anterior: Conoce el DataFrame | Pandas básico.
+>
+> Fuentes: datos Palmer Penguins (Gorman, Williams y Fraser, 2014, PLoS ONE 9(3): e90081; Palmer Station LTER), licencia CC0, copia pública de seaborn-data. Documentación oficial de pandas (pandas.pydata.org). Inventario y gastos: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #analisisdedatos
+
+**#:** #python #pandas #cienciadedatos #analisisdedatos
+**Comentario fijado:** 🐧 Reto: ¿cuánto pesa el pingüino con etiqueta 100 y cuánto el de la posición 100 en la tabla ordenada por peso? Escribe los dos pesos aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video 2: la columna sex tiene 11 vacíos → 3.2 % de las 344 filas.)
+**Solución (para responder comentarios):** df.loc[100, 'body_mass_g'] → 3725.0 · por_masa.iloc[100]['body_mass_g'] → 3650.0

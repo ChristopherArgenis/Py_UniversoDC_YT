@@ -12,7 +12,8 @@ import { N04, N04Mascaras } from "./videos/N04Mascaras";
 import { N05, N05Resumir } from "./videos/N05Resumir";
 import { P01, P01ListasSeries } from "./videos/P01ListasSeries";
 import { P02, P02DataFrame } from "./videos/P02DataFrame";
-import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, MiniN05V2, MiniN05V3, MiniP01, MiniP02, MiniPlantilla } from "./miniaturas/Miniaturas";
+import { P03, P03Seleccionar } from "./videos/P03Seleccionar";
+import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, MiniN05V2, MiniN05V3, MiniP01, MiniP02, MiniP03, MiniPlantilla } from "./miniaturas/Miniaturas";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
 // Cada miniatura: <Still id="Mini-NN-Nombre"> de 1280×720.
@@ -95,6 +96,8 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Mini-P01-ListasSeries" component={MiniP01} width={MINI_W} height={MINI_H} />
       <Composition id="P02-DataFrame" component={P02DataFrame} durationInFrames={planificar(P02).total} fps={FPS} width={W} height={H} />
       <Still id="Mini-P02-DataFrame" component={MiniP02} width={MINI_W} height={MINI_H} />
+      <Composition id="P03-Seleccionar" component={P03Seleccionar} durationInFrames={planificar(P03).total} fps={FPS} width={W} height={H} />
+      <Still id="Mini-P03-Seleccionar" component={MiniP03} width={MINI_W} height={MINI_H} />
     </Folder>
     <Folder name="Miniaturas">
       <Still id="Mini-00-Plantilla" component={MiniPlantilla} width={MINI_W} height={MINI_H} />
