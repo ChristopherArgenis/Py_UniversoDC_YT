@@ -420,7 +420,7 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura (gancho df.mean() → TypeError → solución numeric_only=True en ≈0:09 → contenido; sin intro del logo)
 **Escena 3D:** describe() (los 342 pesos ordenados como esferas; planos en los cuartiles 25 % 3550 · 50 % 4050 · 75 % 4750)
 **Video:** `out/P04-Resumir.mp4` (3:31, 1920×1080)
-**Miniatura:** `Mini-P04-Resumir` → TODO EN 1 LÍNEA · barras Adelie 152 / Gentoo 124 / Chinstrap 68 · logo de pandas a todo color en tarjeta blanca
+**Miniatura (elegida por el dueño, opción A):** `Mini-P04-A` → 344 FILAS → 8 NÚMEROS · filas borrosas → tabla de describe() (valores reales) · logo de pandas a todo color en tarjeta blanca
 **Notebook:** Notebook/Pandas-Basico/04-resumir-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/p04-resumir/descripcion.txt`
