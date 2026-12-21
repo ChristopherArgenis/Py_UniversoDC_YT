@@ -373,7 +373,7 @@ Plantilla por video:
 **Escena 3D:** teoría (6 pingüinos: al ordenar, las filas viajan con su etiqueta y las posiciones se quedan)
 **Video:** `out/P03-Seleccionar.mp4` (4:39, 1920×1080)
 **Miniatura:** `Mini-P03-Seleccionar` → loc ≠ iloc · .loc[0] 3750 g vs .iloc[0] 2700 g · logo de pandas a todo color en tarjeta blanca
-**Notebook:** Notebook/Pandas-Basico/03-seleccionar-datos.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Pandas-Basico/03-seleccionar-datos.ipynb (en main ✓, link de Colab funcionando)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/p03-seleccionar/descripcion.txt`
 
