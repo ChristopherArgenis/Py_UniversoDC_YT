@@ -1,0 +1,280 @@
+{
+  "_nota": "pandas básico · Video 3. LEY de apertura: sin saludo, sin sello, sin repaso; el gancho es una trampa (por_masa.loc[0] no es el más ligero) y la solución (.iloc[0] → 2700.0) sale en pantalla antes del segundo 15. Sin intro del logo. Plantilla A con los 5 subtemas del dueño en su orden. Datos reales: Palmer Penguins (CC0). Salidas verificadas con pandas 3.0.5; los pesos 2700 y 6300 son únicos y la respuesta del reto no depende del orden de los empates.",
+  "id": "p03-seleccionar",
+  "titulo": "loc e iloc: selecciona datos | Pandas básico",
+  "serie": "Pandas básico",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Basico/03-seleccionar-datos.ipynb",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿El 0 es el primero?",
+      "pantalla": "Cuadro 0 lleno: celda con por_masa = df.sort_values('body_mass_g') y por_masa.loc[0] → species Adelie · body_mass_g 3750.0; a un lado, lo que esperabas: el más ligero, 2700 g (tachado con signo de pregunta). g2 (≈0:11, antes de 0:15): segunda celda por_masa.iloc[0] → Chinstrap · 2700.0 en verde, y chips «.loc → etiqueta» (amarillo) · «.iloc → posición» (coral). Fuente: Palmer Penguins (CC0).",
+      "codigo": [
+        "por_masa = df.sort_values('body_mass_g')",
+        "por_masa.loc[0]    # species Adelie · body_mass_g 3750.0 · Name: 0",
+        "---",
+        "por_masa.iloc[0]   # species Chinstrap · body_mass_g 2700.0 · Name: 190"
+      ],
+      "voz": {
+        "g1": "Ordenas los pingüinos por peso y pides la fila cero. Esperas el más ligero, de dos mil setecientos gramos, y pandas te da uno de tres mil setecientos cincuenta. ¿Por qué?",
+        "g2": "Porque punto loc busca la etiqueta cero, y esa fila se movió con su etiqueta. Para la posición cero, la primera de la tabla, se usa punto i loc.",
+        "g3": "Hoy aprendes a elegir columnas, filas y celdas, sin confundir etiquetas con posiciones."
+      },
+      "sub": {
+        "g1": "Ordenas los pingüinos por peso y pides la fila 0. Esperas el más ligero, de 2,700 gramos, y pandas te da uno de 3,750. ¿Por qué?",
+        "g2": "Porque .loc busca la etiqueta 0, y esa fila se movió con su etiqueta. Para la posición 0, la primera de la tabla, se usa .iloc.",
+        "g3": "Hoy aprendes a elegir columnas, filas y celdas, sin confundir etiquetas con posiciones."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "teoria",
+      "capitulo": "Etiqueta o posición",
+      "pantalla": "Three.js (única escena 3D): 6 filas de pingüinos como bloques; a la izquierda un riel fijo con las posiciones 0–5 (coral) y en cada bloque su etiqueta amarilla. t2: la tabla se ordena por peso: los bloques se reacomodan llevando su etiqueta; el riel de posiciones no se mueve. t3: chips «.loc[ ] → etiqueta» y «.iloc[ ] → posición».",
+      "codigo": [],
+      "voz": {
+        "t1": "Cada fila de un DataFrame tiene dos direcciones: su posición, que es el lugar donde está ahora, y su etiqueta, que es su nombre en el índice.",
+        "t2": "Al principio coinciden: la fila cero está en la posición cero. Pero si ordenas la tabla, cada fila se mueve con su etiqueta, y las posiciones se quedan en su lugar.",
+        "t3": "Por eso pandas tiene dos herramientas: punto loc, para etiquetas, y punto i loc, para posiciones."
+      },
+      "sub": {
+        "t1": "Cada fila de un DataFrame tiene dos direcciones: su posición, que es el lugar donde está ahora, y su etiqueta, que es su nombre en el índice.",
+        "t2": "Al principio coinciden: la fila 0 está en la posición 0. Pero si ordenas la tabla, cada fila se mueve con su etiqueta, y las posiciones se quedan en su lugar.",
+        "t3": "Por eso pandas tiene dos herramientas: .loc, para etiquetas, y .iloc, para posiciones."
+      }
+    },
+    {
+      "id": "columnas",
+      "capitulo": "Seleccionar columnas",
+      "pantalla": "Celda 1: df['species'].head(3) → Series (chip «una columna → Series»). Celda 2: df[['body_mass_g', 'species']].head(3) → tabla con las columnas en ese orden (chip «tú eliges el orden»). k3: chip «[ ] solos → columnas · filas → .loc / .iloc». Nota: «En pandas 2 verás object en lugar de str».",
+      "codigo": [
+        "url = 'https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv'",
+        "df = pd.read_csv(url)",
+        "df['species'].head(3)",
+        "# 0    Adelie",
+        "# 1    Adelie",
+        "# 2    Adelie",
+        "# Name: species, dtype: str",
+        "---",
+        "df[['body_mass_g', 'species']].head(3)",
+        "#    body_mass_g species",
+        "# 0       3750.0  Adelie",
+        "# 1       3800.0  Adelie",
+        "# 2       3250.0  Adelie"
+      ],
+      "voz": {
+        "k1": "Empecemos por las columnas. Con un nombre entre corchetes obtienes una Series: d f de species.",
+        "k2": "Con una lista de nombres, dos corchetes, obtienes un DataFrame, y las columnas salen en el orden que tú pidas.",
+        "k3": "Los corchetes solos eligen columnas. Para elegir filas, usa punto loc o punto i loc."
+      },
+      "sub": {
+        "k1": "Empecemos por las columnas. Con un nombre entre corchetes obtienes una Series: df['species'].",
+        "k2": "Con una lista de nombres, dos corchetes, obtienes un DataFrame, y las columnas salen en el orden que tú pidas.",
+        "k3": "Los corchetes solos eligen columnas. Para elegir filas, usa .loc o .iloc."
+      }
+    },
+    {
+      "id": "posicion",
+      "capitulo": "Filas por posición",
+      "pantalla": "Celda: df.iloc[0] → la fila como Series (Name: 0); df.iloc[-1] → Name: 343, Gentoo. Luego df.iloc[0:3] como tabla de 3 filas con la línea 3 tachada («el final no se incluye»). Luego df.iloc[[0, 100, 200]] → filas 0, 100, 200. Posiciones en coral.",
+      "codigo": [
+        "df.iloc[0]",
+        "# species                 Adelie",
+        "# island               Torgersen",
+        "# bill_length_mm            39.1",
+        "# bill_depth_mm             18.7",
+        "# flipper_length_mm        181.0",
+        "# body_mass_g             3750.0",
+        "# sex                       MALE",
+        "# Name: 0, dtype: object",
+        "df.iloc[-1]        # Gentoo · Biscoe · 5400.0 · Name: 343",
+        "---",
+        "df.iloc[0:3]       # filas 0, 1 y 2 (3 filas)",
+        "---",
+        "df.iloc[[0, 100, 200]]",
+        "#        species  body_mass_g ...",
+        "# 0       Adelie       3750.0",
+        "# 100     Adelie       3725.0",
+        "# 200  Chinstrap       3250.0"
+      ],
+      "voz": {
+        "i1": "Punto i loc cuenta posiciones, como en una lista de Python. i loc de cero es la primera fila, e i loc de menos uno, la última.",
+        "i2": "Con un corte, i loc de cero a tres, obtienes tres filas: la cero, la uno y la dos. El final no se incluye.",
+        "i3": "Y con una lista de posiciones tomas filas salteadas: la cero, la cien y la doscientos."
+      },
+      "sub": {
+        "i1": ".iloc cuenta posiciones, como en una lista de Python. iloc[0] es la primera fila, e iloc[-1], la última.",
+        "i2": "Con un corte, iloc[0:3], obtienes 3 filas: la 0, la 1 y la 2. El final no se incluye.",
+        "i3": "Y con una lista de posiciones tomas filas salteadas: la 0, la 100 y la 200."
+      }
+    },
+    {
+      "id": "etiquetas",
+      "capitulo": "Filas por etiqueta",
+      "pantalla": "Celda: df.loc[0:3] → tabla de 4 filas (la 3 resaltada en amarillo: «el final sí se incluye»), junto a iloc[0:3] con 3 filas para comparar. Luego por_masa.loc[190] → Chinstrap · Dream · 2700.0 · Name: 190; arriba, la tabla ordenada con la etiqueta 190 en la posición 0. Etiquetas en amarillo.",
+      "codigo": [
+        "df.loc[0:3]        # filas con etiqueta 0, 1, 2 y 3 (4 filas)",
+        "---",
+        "por_masa = df.sort_values('body_mass_g')",
+        "por_masa.loc[190]",
+        "# species              Chinstrap",
+        "# island                   Dream",
+        "# bill_length_mm            46.9",
+        "# bill_depth_mm             16.6",
+        "# flipper_length_mm        192.0",
+        "# body_mass_g             2700.0",
+        "# sex                     FEMALE",
+        "# Name: 190, dtype: object"
+      ],
+      "voz": {
+        "e1": "Punto loc busca por etiqueta. En la tabla original, loc de cero e i loc de cero dan la misma fila, porque etiqueta y posición coinciden.",
+        "e2": "Pero en un corte, loc de cero a tres te da cuatro filas: con etiquetas, el final sí se incluye.",
+        "e3": "Y en la tabla ordenada, por masa punto loc de ciento noventa te da el pingüino más ligero: su etiqueta es ciento noventa, aunque esté en la posición cero."
+      },
+      "sub": {
+        "e1": ".loc busca por etiqueta. En la tabla original, loc[0] e iloc[0] dan la misma fila, porque etiqueta y posición coinciden.",
+        "e2": "Pero en un corte, loc[0:3] te da 4 filas: con etiquetas, el final sí se incluye.",
+        "e3": "Y en la tabla ordenada, por_masa.loc[190] te da el pingüino más ligero: su etiqueta es 190, aunque esté en la posición 0."
+      }
+    },
+    {
+      "id": "filascols",
+      "capitulo": "Filas y columnas",
+      "pantalla": "Celda 1: df.loc[0:4, ['species', 'body_mass_g']] → tabla 5×2 (filas en amarillo, columnas por nombre en coral). Celda 2: df.iloc[0:5, [0, 5]] → la misma tabla. Rótulo «[ filas , columnas ]». Celda 3: print(df.loc[0, 'species']) → Adelie; print(df.iloc[0, 4]) → 181.0, con la celda iluminada en la tabla.",
+      "codigo": [
+        "df.loc[0:4, ['species', 'body_mass_g']]",
+        "#   species  body_mass_g",
+        "# 0  Adelie       3750.0",
+        "# 1  Adelie       3800.0",
+        "# 2  Adelie       3250.0",
+        "# 3  Adelie          NaN",
+        "# 4  Adelie       3450.0",
+        "---",
+        "df.iloc[0:5, [0, 5]]        # la misma tabla",
+        "---",
+        "print(df.loc[0, 'species'])   # Adelie",
+        "print(df.iloc[0, 4])          # 181.0"
+      ],
+      "voz": {
+        "f1": "Para elegir filas y columnas a la vez, escribes las dos cosas separadas por coma: primero las filas, luego las columnas.",
+        "f2": "d f punto loc de cero a cuatro, coma, species y body mass g, te da cinco filas y dos columnas, por nombre.",
+        "f3": "Lo mismo con posiciones: i loc de cero a cinco, coma, cero y cinco. Mismo resultado, pero contando.",
+        "f4": "Y si pides una fila y una columna, obtienes un solo valor: loc de cero, species, es Adelie; e i loc de cero, cuatro, es ciento ochenta y uno."
+      },
+      "sub": {
+        "f1": "Para elegir filas y columnas a la vez, escribes las dos cosas separadas por coma: primero las filas, luego las columnas.",
+        "f2": "df.loc[0:4, ['species', 'body_mass_g']] te da 5 filas y 2 columnas, por nombre.",
+        "f3": "Lo mismo con posiciones: iloc[0:5, [0, 5]]. Mismo resultado, pero contando.",
+        "f4": "Y si pides una fila y una columna, obtienes un solo valor: loc[0, 'species'] es Adelie; e iloc[0, 4] es 181.0."
+      }
+    },
+    {
+      "id": "series",
+      "capitulo": "Series: etiquetas y posiciones",
+      "pantalla": "Columna masa (Series) de la tabla ordenada con etiquetas amarillas y posiciones coral. Celda: masa.loc[0] → 3750.0 (amarillo) · masa.iloc[0] → 2700.0 (coral). s3: `Cuidado`: masa[0] → 3750.0 «con índice de números, [ ] busca la etiqueta». s4: chip «di lo que quieres: .loc o .iloc». Al final AvisoNotebook.",
+      "codigo": [
+        "masa = por_masa['body_mass_g']",
+        "print(masa.loc[0])    # 3750.0",
+        "print(masa.iloc[0])   # 2700.0",
+        "---",
+        "print(masa[0])        # 3750.0  ← etiqueta, no posición"
+      ],
+      "voz": {
+        "s1": "Con una Series pasa lo mismo. masa es la columna de pesos de la tabla ordenada.",
+        "s2": "masa punto loc de cero es tres mil setecientos cincuenta, el pingüino de etiqueta cero. masa punto i loc de cero es dos mil setecientos, el primero de la lista.",
+        "s3": "¿Y masa de cero, con corchetes solos? Si el índice son números, los corchetes buscan la etiqueta: también da tres mil setecientos cincuenta.",
+        "s4": "Para no adivinar, usa punto loc o punto i loc y di lo que quieres. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "sub": {
+        "s1": "Con una Series pasa lo mismo. masa es la columna de pesos de la tabla ordenada.",
+        "s2": "masa.loc[0] es 3750.0, el pingüino de etiqueta 0. masa.iloc[0] es 2700.0, el primero de la lista.",
+        "s3": "¿Y masa[0], con corchetes solos? Si el índice son números, los corchetes buscan la etiqueta: también da 3750.0.",
+        "s4": "Para no adivinar, usa .loc o .iloc y di lo que quieres. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "pausa": 1.2
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas. Industria (inventario, Ejemplo simplificado): inventario.loc['B-220', 'stock'] → 0. Ciencia (Palmer Penguins, real): df.loc[237, ['species', 'island', 'body_mass_g']] → Gentoo · Biscoe · 6300.0. Día a día (gastos, Ejemplo simplificado): gastos.loc['lun':'mié'].sum() → 355.",
+      "codigo": [
+        "# Industria",
+        "inventario = pd.DataFrame({'stock': [40, 0, 25], 'precio': [120, 85, 300]},",
+        "                          index=['A-101', 'B-220', 'C-310'])",
+        "print(inventario.loc['B-220', 'stock'])        # 0",
+        "# Ciencia",
+        "df.loc[237, ['species', 'island', 'body_mass_g']]  # Gentoo · Biscoe · 6300.0",
+        "# Día a día",
+        "gastos = pd.Series([120, 95, 140, 80, 60], index=['lun', 'mar', 'mié', 'jue', 'vie'])",
+        "print(gastos.loc['lun':'mié'].sum())           # 355"
+      ],
+      "voz": {
+        "x1": "En la industria: un inventario con el código del producto como índice. inventario punto loc de B doscientos veinte, stock, te dice que no queda ninguno.",
+        "x2": "En ciencia: el pingüino más pesado tiene la etiqueta doscientos treinta y siete. Con loc ves que es un Gentoo de la isla Biscoe, de seis mil trescientos gramos.",
+        "x3": "Y en tu día a día: tus gastos por día. gastos punto loc de lunes a miércoles incluye el miércoles: trescientos cincuenta y cinco pesos."
+      },
+      "sub": {
+        "x1": "En la industria: un inventario con el código del producto como índice. inventario.loc['B-220', 'stock'] te dice que no queda ninguno.",
+        "x2": "En ciencia: el pingüino más pesado tiene la etiqueta 237. Con loc ves que es un Gentoo de la isla Biscoe, de 6,300 gramos.",
+        "x3": "Y en tu día a día: tus gastos por día. gastos.loc['lun':'mié'] incluye el miércoles: 355 pesos."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos. Tabla de pingüinos con dos columnas iluminadas en azul (X) y body_mass_g en verde (y). Celda: X = df.loc[:, ['bill_length_mm', 'flipper_length_mm']]; y = df['body_mass_g']; print(X.shape, y.shape) → (344, 2) (344,).",
+      "codigo": [
+        "X = df.loc[:, ['bill_length_mm', 'flipper_length_mm']]",
+        "y = df['body_mass_g']",
+        "print(X.shape, y.shape)   # (344, 2) (344,)"
+      ],
+      "voz": {
+        "p1": "En Ciencia de Datos, seleccionar es el paso antes de entrenar un modelo: separas las columnas que explican, la X, de la que quieres predecir, la y.",
+        "p2": "X es d f punto loc, dos puntos, coma, y dos columnas: todas las filas, trescientas cuarenta y cuatro, y dos columnas. Y la y es la columna de la masa."
+      },
+      "sub": {
+        "p1": "En Ciencia de Datos, seleccionar es el paso antes de entrenar un modelo: separas las columnas que explican, la X, de la que quieres predecir, la y.",
+        "p2": "X es df.loc[:, [...]] con 2 columnas: todas las filas, 344, y 2 columnas. Y la y es la columna de la masa."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "Reto con los pingüinos: «¿Cuánto pesa el pingüino con etiqueta 100? ¿Y el que queda en la posición 100 de la tabla ordenada por peso?»; sticker «Resuélvelo en el notebook de Colab». Luego 3 tarjetas de resumen.",
+      "codigo": [
+        "por_masa = df.sort_values('body_mass_g')",
+        "# 1) ¿Cuánto pesa el pingüino con etiqueta 100?",
+        "# 2) ¿Y el que está en la posición 100 de por_masa?"
+      ],
+      "voz": {
+        "r1": "Tu reto: ¿cuánto pesa el pingüino con la etiqueta cien? ¿Y el que queda en la posición cien de la tabla ordenada por peso?",
+        "r2": "Resuélvelo en el notebook y escribe los dos pesos en los comentarios.",
+        "r3": "En resumen: punto loc usa etiquetas e incluye el final; punto i loc usa posiciones y no lo incluye; y con los dos eliges filas y columnas a la vez, separadas por coma."
+      },
+      "sub": {
+        "r1": "Tu reto: ¿cuánto pesa el pingüino con la etiqueta 100? ¿Y el que queda en la posición 100 de la tabla ordenada por peso?",
+        "r2": "Resuélvelo en el notebook y escribe los dos pesos en los comentarios.",
+        "r3": "En resumen: .loc usa etiquetas e incluye el final; .iloc usa posiciones y no lo incluye; y con los dos eliges filas y columnas a la vez, separadas por coma."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "Próximo video de pandas básico + AvisoNotebook; luego «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo». Mitad derecha libre.",
+      "codigo": [],
+      "voz": {
+        "z1": "En el próximo video seguimos con pandas básico. ¿Te sirvió? Ve más videos en Universo Ciencia de Datos. Suscríbete y sigue aprendiendo."
+      },
+      "sub": {
+        "z1": "En el próximo video seguimos con pandas básico. ¿Te sirvió? Ve más videos en @UniversoCienciaDatos. Suscríbete y sigue aprendiendo."
+      },
+      "pausa": 2.5
+    }
+  ]
+}
