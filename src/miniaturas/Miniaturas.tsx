@@ -678,3 +678,32 @@ export const MiniP03: React.FC = () => (
     </div>
   </FondoPandas>
 );
+
+/** Pandas básico · 4: un resumen de una línea (value_counts) como barras limpias. */
+const BARRAS_P04 = [
+  { k: "Adelie", n: 152, c: "#e70488" },
+  { k: "Gentoo", n: 124, c: C.blue },
+  { k: "Chinstrap", n: 68, c: C.blue },
+];
+
+export const MiniP04: React.FC = () => (
+  <FondoPandas>
+    <div style={{ position: "absolute", left: 80, top: 64, fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1.0, color: C.ink, ...CONTORNO }}>
+      TODO EN
+      <br />
+      <span style={{ color: C.yellow }}>1 LÍNEA</span>
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 340, display: "flex", flexDirection: "column", gap: 18 }}>
+      {BARRAS_P04.map((b) => (
+        <div key={b.k} style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ width: 240, textAlign: "right", fontFamily: FONT, fontWeight: 800, fontSize: 44, color: C.ink, ...CONTORNO }}>{b.k}</div>
+          <div style={{ width: (360 * b.n) / 152, height: 66, borderRadius: 12, background: b.c }} />
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 50, color: C.ink, ...CONTORNO }}>{b.n}</div>
+        </div>
+      ))}
+    </div>
+    <div style={{ position: "absolute", left: 880, top: 90 }}>
+      <LogoPandas alto={380} />
+    </div>
+  </FondoPandas>
+);

@@ -1,6 +1,6 @@
 # Serie: Pandas básico
 
-**Estado:** videos 1, 2 y 3 listos y en main (falta subirlos a YouTube). Los demás videos los define el dueño poco a poco (como en Numpy 1D).
+**Estado:** videos 1, 2 y 3 listos y en main; video 4 renderizado, falta merge a main (falta subirlos a YouTube). Los demás videos los define el dueño poco a poco (como en Numpy 1D).
 
 ## Idea
 Aprender **pandas desde cero**: de las listas y los arreglos de NumPy a las Series y los DataFrame, con datos reales
@@ -28,6 +28,7 @@ y ejemplos marcados como "Ejemplo simplificado". Cada video sigue el contenido y
 | 1 | De listas a Series \| Pandas básico (elegido) | pandas series | `01-listas-a-series.ipynb` | renderizado |
 | 2 | Conoce el DataFrame \| Pandas básico (elegido) | pandas dataframe | `02-conoce-el-dataframe.ipynb` | renderizado |
 | 3 | loc e iloc: selecciona datos \| Pandas básico (elegido) | loc iloc pandas | `03-seleccionar-datos.ipynb` | renderizado |
+| 4 | Resume tus datos con pandas \| Pandas básico (elegido) | resumir datos pandas | `04-resumir-columnas.ipynb` | renderizado |
 
 ## Video 1 · De listas a Series
 Guion: `src/guiones/p01-listas-series.json` → `out/guiones/p01-listas-series.md` (~6:16 estimado).

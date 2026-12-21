@@ -1,11 +1,11 @@
 {
   "_nota": "pandas básico · Video 4. LEY de apertura: sin saludo, sin sello, sin repaso; el gancho es un error (df.mean() → TypeError con columnas de texto) y la solución (numeric_only=True) sale en pantalla antes del segundo 15. Sin intro del logo. Plantilla A con los 4 subtemas del dueño en su orden. Datos reales: Palmer Penguins (CC0). Salidas verificadas con pandas 3.0.5. Empates: nlargest(2) y nsmallest(3) no dependen del orden (6300/6050 únicos; 2850 entran los dos); el reto tiene respuesta única (Biscoe; aleta 231 mm solo en la etiqueta 283).",
   "id": "p04-resumir",
-  "titulo": "Resumir columnas en pandas | Pandas básico",
+  "titulo": "Resume tus datos con pandas | Pandas básico",
   "serie": "Pandas básico",
   "plantilla": "A",
   "notebook": "Notebook/Pandas-Basico/04-resumir-columnas.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#e70488",
