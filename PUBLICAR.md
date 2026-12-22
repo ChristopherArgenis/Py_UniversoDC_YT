@@ -459,3 +459,52 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #analisisdedatos
 **Comentario fijado:** 🐧 Reto: ¿qué isla tiene más pingüinos y qué % del total son? ¿Y la etiqueta del pingüino con la aleta más larga? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video 3: etiqueta 100 → 3725.0 g; posición 100 de la tabla ordenada → 3650.0 g.)
 **Solución (para responder comentarios):** df['island'].value_counts(normalize=True) → Biscoe 48.8 % · df['flipper_length_mm'].idxmax() → 283 (231 mm, Gentoo)
+
+## Pandas básico · 05 · Máscaras booleanas (final de la serie)
+**Título (elegido por el dueño):** Máscaras booleanas | Pandas básico
+**Alternativas:** Filtrar datos en pandas | Pandas básico · Filtra y cambia datos con loc | Pandas básico
+**Plantilla:** A con la LEY de apertura (gancho: asignación encadenada → siguen 11 vacíos → solución con un solo .loc en ≈0:10; sin intro del logo)
+**Cierre:** fin de la serie con sus 5 temas + «Pandas intermedio · ya disponible en el canal»
+**Video:** `out/P05-Mascaras.mp4` (3:50, 1920×1080)
+**Miniatura:** pendiente de elegir entre `Mini-P05-A` (SOLO LOS TRUE), `Mini-P05-B` (NO CAMBIÓ NADA) y `Mini-P05-C` (¿CUÁLES PASAN? 344 → 61)
+**Notebook:** Notebook/Pandas-Basico/05-filtrar-y-actualizar.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
+**Descripción:** `videos/p05-filtrar/descripcion.txt`
+
+**Descripción:**
+> Aprende a filtrar datos en pandas con máscaras booleanas: filtros con True y False, condiciones con & y |, contar y sacar porcentajes con sum y mean, resumir lo filtrado y cambiar datos con loc sin perder los cambios.
+> ¿Por qué df[mascara]['col'] = valor no cambia nada? La solución aparece en los primeros 10 segundos.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Basico/05-filtrar-y-actualizar.ipynb
+>
+> Video 5 y final de Pandas básico, el curso de pandas desde cero para llegar a Ciencia de Datos. Con los 344 pingüinos de Palmer creas una máscara (los que pesan más de 5000 g), filtras las filas, cuentas cuántos cumplen y qué porcentaje son, comparas el largo de las aletas de cada grupo y creas una columna nueva con loc. Al final entiendes por qué la asignación encadenada falla y cómo hacer cambios que sí se guardan, con un solo loc o con copy. Todo con pandas 3; en pandas 2 el aviso se llama SettingWithCopyWarning.
+>
+> La siguiente serie, Pandas intermedio, ya está disponible en el canal.
+>
+> Capítulos:
+> 00:00 ¿Por qué no cambió?
+> 00:21 Filtrar con True y False
+> 00:52 Resumir una máscara
+> 01:10 Resumir lo filtrado
+> 01:31 Cambiar datos con loc
+> 01:55 Cambios que sí se guardan
+> 02:22 Dónde se usa
+> 02:52 Plus: Ciencia de Datos
+> 03:11 Reto y resumen
+> 03:34 Cierre
+>
+> El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+> Reto: ¿cuántos pingüinos tienen la aleta de más de 210 mm y qué porcentaje son? ¿Cuál es su masa promedio? Escribe tus respuestas en los comentarios.
+>
+> Video anterior: Resume tus datos con pandas | Pandas básico.
+>
+> Fuentes: datos Palmer Penguins (Gorman, Williams y Fraser, 2014, PLoS ONE 9(3): e90081; Palmer Station LTER), licencia CC0, copia pública de seaborn-data. Documentación oficial de pandas (pandas.pydata.org). Pedidos y gastos: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #analisisdedatos
+
+**#:** #python #pandas #cienciadedatos #analisisdedatos
+**Comentario fijado:** 🐧 Reto: ¿cuántos pingüinos tienen la aleta de más de 210 mm, qué % son y cuál es su masa promedio? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video 4: Biscoe tiene más pingüinos, 48.8 %; la aleta más larga es la etiqueta 283.) Y si terminaste Pandas básico: Pandas intermedio ya está en el canal 🐼
+**Solución (para responder comentarios):** largas = df['flipper_length_mm'] > 210 → 100 pingüinos, 29.1 % · masa promedio 5194.0 g

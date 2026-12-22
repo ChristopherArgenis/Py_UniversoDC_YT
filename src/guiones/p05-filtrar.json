@@ -1,11 +1,11 @@
 {
   "_nota": "pandas básico · Video 5 (final de la serie). LEY de apertura: el gancho es una trampa (asignación encadenada df[mascara]['sex'] = ... no cambia nada: ChainedAssignmentError en pandas 3) y la solución con un solo .loc sale antes de 0:15. Sin intro del logo. Plantilla A con los 5 subtemas del dueño en su orden. Datos reales: Palmer Penguins (CC0). Salidas verificadas con pandas 3.0.5. El cierre anuncia la serie Pandas intermedio (ya disponible). Reto con respuesta única: 100 pingüinos, 29.1 %, masa 5194.0 g.",
   "id": "p05-filtrar",
-  "titulo": "",
+  "titulo": "Máscaras booleanas | Pandas básico",
   "serie": "Pandas básico",
   "plantilla": "A",
   "notebook": "Notebook/Pandas-Basico/05-filtrar-y-actualizar.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#e70488",
