@@ -678,3 +678,143 @@ export const MiniP03: React.FC = () => (
     </div>
   </FondoPandas>
 );
+
+/** Pandas básico · 4: un resumen de una línea (value_counts) como barras limpias. */
+const BARRAS_P04 = [
+  { k: "Adelie", n: 152, c: "#e70488" },
+  { k: "Gentoo", n: 124, c: C.blue },
+  { k: "Chinstrap", n: 68, c: C.blue },
+];
+
+export const MiniP04: React.FC = () => (
+  <FondoPandas>
+    <div style={{ position: "absolute", left: 80, top: 64, fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1.0, color: C.ink, ...CONTORNO }}>
+      TODO EN
+      <br />
+      <span style={{ color: C.yellow }}>1 LÍNEA</span>
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 340, display: "flex", flexDirection: "column", gap: 18 }}>
+      {BARRAS_P04.map((b) => (
+        <div key={b.k} style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ width: 240, textAlign: "right", fontFamily: FONT, fontWeight: 800, fontSize: 44, color: C.ink, ...CONTORNO }}>{b.k}</div>
+          <div style={{ width: (360 * b.n) / 152, height: 66, borderRadius: 12, background: b.c }} />
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 50, color: C.ink, ...CONTORNO }}>{b.n}</div>
+        </div>
+      ))}
+    </div>
+    <div style={{ position: "absolute", left: 880, top: 90 }}>
+      <LogoPandas alto={380} />
+    </div>
+  </FondoPandas>
+);
+
+// ---- Pandas básico · 04 · tres propuestas de miniatura (todas: texto + 1 visual + logo, sin palabras del título).
+
+const LOGO_P04 = (
+  <div style={{ position: "absolute", left: 900, top: 80 }}>
+    <LogoPandas alto={340} />
+  </div>
+);
+
+// A · Antes → después: un montón de filas se vuelve 8 números (describe de body_mass_g, valores reales).
+const DESC_P04: [string, string][] = [
+  ["count", "342"],
+  ["mean", "4201.8"],
+  ["std", "802"],
+  ["min", "2700"],
+  ["25%", "3550"],
+  ["50%", "4050"],
+  ["75%", "4750"],
+  ["max", "6300"],
+];
+export const MiniP04A: React.FC = () => (
+  <FondoPandas>
+    <div style={{ position: "absolute", left: 70, top: 54, fontFamily: FONT, fontWeight: 900, fontSize: 104, lineHeight: 1.0, color: C.ink, ...CONTORNO }}>
+      344 FILAS
+      <br />
+      <span style={{ color: C.yellow }}>8 NÚMEROS</span>
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 300, display: "flex", alignItems: "center", gap: 26 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 5, opacity: 0.55, filter: "blur(1px)" }}>
+        {Array.from({ length: 26 }, (_, i) => (
+          <div key={i} style={{ display: "flex", gap: 6 }}>
+            {[56, 48, 38, 38, 42, 45].map((w, j) => (
+              <div key={j} style={{ width: w * (0.75 + 0.25 * (((i * 7 + j * 3) % 5) / 4)), height: 9, borderRadius: 3, background: j === 0 ? C.blue : "#5a6390" }} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 110, color: C.yellow, ...CONTORNO }}>→</div>
+      <div style={{ background: "#0f1530", border: `5px solid ${C.green}`, borderRadius: 22, padding: "12px 26px", boxShadow: "0 14px 40px #000a" }}>
+        {DESC_P04.map(([k, v]) => (
+          <div key={k} style={{ display: "flex", justifyContent: "space-between", width: 270, fontFamily: MONO_MINI, fontWeight: 700, fontSize: 31, lineHeight: 1.28 }}>
+            <span style={{ color: C.yellow }}>{k}</span>
+            <span style={{ color: C.ink }}>{v}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    {LOGO_P04}
+  </FondoPandas>
+);
+
+// B · Brecha de curiosidad: el peso más alto se ve, el pingüino no (se resuelve en 1:46 con idxmax).
+const BARRAS_B: number[] = [2700, 3550, 4050, 4750, 6300];
+export const MiniP04B: React.FC = () => (
+  <FondoPandas>
+    <div style={{ position: "absolute", left: 70, top: 54, fontFamily: FONT, fontWeight: 900, fontSize: 104, lineHeight: 1.0, color: C.ink, ...CONTORNO }}>
+      ¿QUIÉN
+      <br />
+      <span style={{ color: C.yellow }}>PESA MÁS?</span>
+    </div>
+    <div style={{ position: "absolute", left: 90, top: 290, width: 720, height: 380, display: "flex", alignItems: "flex-end", gap: 26 }}>
+      {BARRAS_B.map((v, i) => {
+        const top = i === BARRAS_B.length - 1;
+        return (
+          <div key={v} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+            {top && <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: C.ink, ...CONTORNO }}>6300 g</div>}
+            <div
+              style={{
+                width: top ? 190 : 100,
+                height: ((v - 1800) / 4500) * 300,
+                borderRadius: 16,
+                background: top ? C.yellow : "#3d4a85",
+                boxShadow: top ? `0 0 50px ${C.yellow}88` : "none",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: FONT,
+                fontWeight: 900,
+                fontSize: 120,
+                color: C.bg,
+              }}
+            >
+              {top ? "?" : ""}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    {LOGO_P04}
+  </FondoPandas>
+);
+
+// C · El gancho: df.mean() falla (TypeError), la solución está en los primeros 10 s del video.
+export const MiniP04C: React.FC = () => (
+  <FondoPandas>
+    <div style={{ position: "absolute", left: 70, top: 54, fontFamily: FONT, fontWeight: 900, fontSize: 104, lineHeight: 1.0, color: C.ink, ...CONTORNO }}>
+      ¿POR QUÉ
+      <br />
+      <span style={{ color: C.yellow }}>FALLA?</span>
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 330, width: 740, borderRadius: 26, background: "#0f1530", border: `6px solid ${C.purple}`, boxShadow: `0 0 60px ${C.purple}55, 0 16px 40px #000a`, overflow: "hidden" }}>
+      <div style={{ padding: "26px 36px", fontFamily: MONO_MINI, fontWeight: 700, fontSize: 84, color: C.ink }}>
+        df.<span style={{ color: C.coral }}>mean</span>()
+      </div>
+      <div style={{ background: `${C.purple}30`, padding: "18px 36px", display: "flex", alignItems: "center", gap: 22, fontFamily: FONT, fontWeight: 900, fontSize: 64, color: C.purple }}>
+        <span style={{ fontSize: 70 }}>✗</span> TypeError
+      </div>
+    </div>
+    {LOGO_P04}
+  </FondoPandas>
+);

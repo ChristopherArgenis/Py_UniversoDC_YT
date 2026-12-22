@@ -373,7 +373,7 @@ Plantilla por video:
 **Escena 3D:** teoría (6 pingüinos: al ordenar, las filas viajan con su etiqueta y las posiciones se quedan)
 **Video:** `out/P03-Seleccionar.mp4` (4:39, 1920×1080)
 **Miniatura:** `Mini-P03-Seleccionar` → loc ≠ iloc · .loc[0] 3750 g vs .iloc[0] 2700 g · logo de pandas a todo color en tarjeta blanca
-**Notebook:** Notebook/Pandas-Basico/03-seleccionar-datos.ipynb (¿en main? **NO todavía: hacer merge antes de publicar**)
+**Notebook:** Notebook/Pandas-Basico/03-seleccionar-datos.ipynb (en main ✓, link de Colab funcionando)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/p03-seleccionar/descripcion.txt`
 
@@ -413,3 +413,49 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #analisisdedatos
 **Comentario fijado:** 🐧 Reto: ¿cuánto pesa el pingüino con etiqueta 100 y cuánto el de la posición 100 en la tabla ordenada por peso? Escribe los dos pesos aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video 2: la columna sex tiene 11 vacíos → 3.2 % de las 344 filas.)
 **Solución (para responder comentarios):** df.loc[100, 'body_mass_g'] → 3725.0 · por_masa.iloc[100]['body_mass_g'] → 3650.0
+
+## Pandas básico · 04 · Resume tus datos con pandas
+**Título (elegido por el dueño):** Resume tus datos con pandas | Pandas básico
+**Alternativas:** describe y value_counts en pandas | Pandas básico · Resumir columnas en pandas | Pandas básico
+**Plantilla:** A con la LEY de apertura (gancho df.mean() → TypeError → solución numeric_only=True en ≈0:09 → contenido; sin intro del logo)
+**Escena 3D:** describe() (los 342 pesos ordenados como esferas; planos en los cuartiles 25 % 3550 · 50 % 4050 · 75 % 4750)
+**Video:** `out/P04-Resumir.mp4` (3:31, 1920×1080)
+**Miniatura (elegida por el dueño, opción A):** `Mini-P04-A` → 344 FILAS → 8 NÚMEROS · filas borrosas → tabla de describe() (valores reales) · logo de pandas a todo color en tarjeta blanca
+**Notebook:** Notebook/Pandas-Basico/04-resumir-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
+**Descripción:** `videos/p04-resumir/descripcion.txt`
+
+**Descripción:**
+> Aprende a resumir columnas en pandas: mean, median, min, max y agg para números, describe() explicado (count, mean, std y cuartiles), value_counts para contar categorías e idxmax y nlargest para encontrar las filas extremas.
+> ¿Por qué df.mean() da error en una tabla con texto? La solución aparece en los primeros 10 segundos.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Basico/04-resumir-columnas.ipynb
+>
+> Video 4 de Pandas básico, el curso de pandas desde cero para llegar a Ciencia de Datos. Con los 344 pingüinos de Palmer resumes una columna de números con sus métodos clásicos y con agg en una sola línea, lees describe() fila por fila (con los cuartiles vistos en 3D), cuentas categorías con value_counts y sus proporciones con normalize, y encuentras al pingüino más pesado con idxmax, loc y nlargest. Todo con pandas 3; si usas pandas 2, el mensaje de error cambia y en describe se usa include='object'.
+>
+> Capítulos:
+> 00:00 ¿Promedio de qué?
+> 00:22 Columnas numéricas
+> 00:50 Entender describe()
+> 01:23 Contar con value_counts
+> 01:46 Filas extremas
+> 02:08 Dónde se usa
+> 02:36 Plus: Ciencia de Datos
+> 02:53 Reto y resumen
+> 03:19 Cierre
+>
+> El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+> Reto: ¿qué isla tiene más pingüinos y qué porcentaje del total son? ¿Cuál es la etiqueta del pingüino con la aleta más larga? Escribe tus respuestas en los comentarios.
+>
+> Video anterior: loc e iloc: selecciona datos | Pandas básico.
+>
+> Fuentes: datos Palmer Penguins (Gorman, Williams y Fraser, 2014, PLoS ONE 9(3): e90081; Palmer Station LTER), licencia CC0, copia pública de seaborn-data. Documentación oficial de pandas (pandas.pydata.org). Tickets y gastos: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #analisisdedatos
+
+**#:** #python #pandas #cienciadedatos #analisisdedatos
+**Comentario fijado:** 🐧 Reto: ¿qué isla tiene más pingüinos y qué % del total son? ¿Y la etiqueta del pingüino con la aleta más larga? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video 3: etiqueta 100 → 3725.0 g; posición 100 de la tabla ordenada → 3650.0 g.)
+**Solución (para responder comentarios):** df['island'].value_counts(normalize=True) → Biscoe 48.8 % · df['flipper_length_mm'].idxmax() → 283 (231 mm, Gentoo)
