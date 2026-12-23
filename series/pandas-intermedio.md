@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** video 1 en main, listo para subir · video 2 con guion verificado, pendiente de aprobación.
+**Estado:** video 1 en main, listo para subir · video 2 aprobado, en producción.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -13,7 +13,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 - **Intro 3D de pandas** (`Intro-Pandas`, texto «Curso de pandas intermedio») tras el gancho del video 1 y en videos clave.
 - **Marca:** «pandas» en minúsculas en narración y subtítulos; logo siempre a color (en escenas oscuras, en tarjeta blanca).
 - **3D:** con el look de cine (`src/kit/cine.tsx`), solo donde aporte.
-- **Títulos:** «Tema | Pandas intermedio», ≤ 60 caracteres. Acento de la serie: magenta `#e70488`.
+- **Títulos:** «Tema | Pandas intermedio», ≤ 60 caracteres, sin «en pandas». Acento de la serie: magenta `#e70488`.
 - **Notebooks:** `Notebook/Pandas-Intermedio/NN-tema.ipynb`, sin ejecutar, 3 ejercicios (el último = reto).
 - **Versión:** salidas verificadas con pandas 3.0.5 (scikit-learn 1.10.0 cuando aparece).
 - **Datos:** Palmer Penguins (Gorman, Williams y Fraser, 2014 · Palmer Station LTER), licencia CC0 · viajes de taxi de NYC, marzo de 2019 (NYC Taxi & Limousine Commission, copia pública de seaborn-data).
@@ -24,7 +24,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
-| 2 | Tipos, texto y fechas en pandas \| Pandas intermedio (propuesto) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | guion |
+| 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | en producción |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).

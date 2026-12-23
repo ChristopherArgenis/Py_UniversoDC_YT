@@ -72,6 +72,7 @@ Allá «el código solo en pantalla, 3–5 líneas, no son tutoriales, nunca dec
 - La **descripción** lleva el **link directo a Colab** del notebook. Sigue prohibido pegar código en la
   descripción (YouTube rechaza `<` y `>`): se pone el link y el minuto donde aparece el código.
 - **Títulos:** «Tema | Nombre de la serie», **sin #N** (ej. «Arreglos de NumPy | Numpy 1D»). ≤ 60 caracteres.
+  **Sin «en pandas», «en NumPy», etc. (regla del dueño):** la serie ya lo dice; ej. «Tipos, texto y fechas | Pandas intermedio».
 - **Duración:** media ~5–7 min; puede ser más larga **si el tema lo amerita** (no hay tope duro de 10 min).
 
 ## Formato del video

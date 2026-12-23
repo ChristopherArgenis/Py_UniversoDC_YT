@@ -1,11 +1,11 @@
 {
   "_nota": "Pandas intermedio · Video 2. ESTILO 2 (rejilla, karaoke, foco/anotación, Shift+Enter, sin contadores). LEY de apertura: gancho = trampa real (.dt sobre texto → AttributeError) y la solución con pd.to_datetime en pantalla antes de 0:15. Sin intro del logo (no es el primer video). Plantilla A con los 4 subtemas del dueño en orden. Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC Taxi & Limousine Commission, copia pública de seaborn-data, taxis.csv, 6,433 viajes). Escena 3D con el look de cine: 24 torres de viajes por hora. Salidas verificadas con pandas 3.0.5. Reto: 50 · 107.7 · Tuesday.",
   "id": "i02-tipos",
-  "titulo": "Tipos, texto y fechas en pandas | Pandas intermedio",
+  "titulo": "Tipos, texto y fechas | Pandas intermedio",
   "serie": "Pandas intermedio",
   "plantilla": "A",
   "notebook": "Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#e70488",
