@@ -110,6 +110,18 @@ Numpy 1D termina con su formato actual. **En TODAS las series siguientes es obli
   Python = serpiente azul `#3776AB` + amarilla `#FFD43B`. Si la escena es oscura, el logo de pandas va sobre un panel
   o tarjeta blanca (su guía pide color solo sobre blanco), no en blanco. (En «De listas a Series» quedó en blanco: no repetir.)
 
+## ESTILO 2 (aprobado por el dueño · obligatorio desde Pandas intermedio 2)
+Cada guion nuevo lleva `"estilo": 2`. Piezas en `src/kit/estilo2.tsx`; referencia: `src/videos/DemoEstilos.tsx` (`Demo-Estilo2`).
+- **Fondo de rejilla** en perspectiva (`FondoRejilla`, con el acento de la serie en el horizonte), en vez de los puntos.
+- **Subtítulos karaoke:** la palabra que dice Alex en amarillo, lo dicho en blanco, lo que falta atenuado; el código
+  (`df.dropna()`, `subset=`…) en verde con letra mono. Lo hace el motor solo con `"estilo": 2`.
+- **Títulos cinéticos** (`TituloCinetico`): entran palabra por palabra, la palabra clave en amarillo.
+- **Señalamiento:** `Celda` con `foco={{linea, de, a}}` (se acerca y atenúa las demás líneas) y `Anotacion` (flecha
+  que se dibuja + globo coral) para explicar una parte del código. Ejecución: `Celda vivo` (borde verde al salir la
+  salida) + `TeclaEjecutar` (Shift + Enter). Resultado final grande al lado (p. ej. «−11 filas»).
+- **Prohibido (el dueño dijo que incomoda): contadores.** Nada de cuenta regresiva, pausas con reloj ni números que
+  cuentan hacia arriba: las cifras aparecen ya con su valor.
+
 ## Las 3 plantillas (todas abren con Gancho)
 Cada guion declara `"plantilla": "A" | "B" | "C"`. Los ids de escena de la tabla se usan tal cual en el JSON.
 

@@ -11,6 +11,7 @@ import { Audio } from "@remotion/media";
 import duracionesJson from "../voz-duraciones.json";
 import tiempos from "./tiempos.json";
 import { Bg, Handle, Sfx, Words } from "./kit";
+import { FondoRejilla, SubtituloKaraoke } from "./estilo2";
 import { C, FONT, MONO } from "./theme";
 
 // Motor de videos largos.
@@ -43,6 +44,8 @@ export type Guion = {
   musica: string;
   acento?: string;
   subtitulos?: boolean;
+  /** 2 = estilo aprobado desde Pandas intermedio 2: fondo de rejilla y subtítulos karaoke. */
+  estilo?: number;
   escenas: EscenaGuion[];
 };
 
@@ -188,9 +191,10 @@ const trozos = (texto: string, max = 8) => {
   return out;
 };
 
-const Subtitulos: React.FC<{ plan: Plan }> = ({ plan }) => {
+const Subtitulos: React.FC<{ plan: Plan; karaoke?: boolean }> = ({ plan, karaoke = false }) => {
   const frame = useCurrentFrame();
   let texto = "";
+  let progreso = 0;
   for (const e of plan.escenas) {
     if (frame < e.from || frame >= e.from + e.frames) continue;
     for (const l of e.lineas) {
@@ -200,15 +204,19 @@ const Subtitulos: React.FC<{ plan: Plan }> = ({ plan }) => {
       const total = partes.reduce((s, p) => s + p.length, 0);
       let acc = 0;
       for (const p of partes) {
+        const ini = (acc / total) * l.frames;
         acc += p.length;
-        if (frame - a < (acc / total) * l.frames) {
+        const fin = (acc / total) * l.frames;
+        if (frame - a < fin) {
           texto = p;
+          progreso = (frame - a - ini) / Math.max(1, fin - ini);
           break;
         }
       }
     }
   }
   if (!texto) return null;
+  if (karaoke) return <SubtituloKaraoke texto={texto} progreso={progreso} />;
   return (
     <div
       style={{
@@ -375,7 +383,7 @@ export const VideoLargo: React.FC<{
   const acento = guion.acento ?? C.blue;
   return (
     <AbsoluteFill style={{ backgroundColor: C.bg }}>
-      <Bg accent={acento} />
+      {guion.estilo === 2 ? <FondoRejilla acento={acento} /> : <Bg accent={acento} />}
       {plan.escenas.map((e) => {
         const Comp = escenas[e.id];
         if (!Comp) throw new Error(`Falta el componente de la escena "${e.id}" en ${guion.id}`);
@@ -392,7 +400,7 @@ export const VideoLargo: React.FC<{
         <Handle />
         <BarraCapitulos plan={plan} acento={acento} />
       </FueraDeLimpias>
-      {guion.subtitulos !== false && <Subtitulos plan={plan} />}
+      {guion.subtitulos !== false && <Subtitulos plan={plan} karaoke={guion.estilo === 2} />}
       <Narracion id={guion.id} plan={plan} />
       <MusicaFondo src={guion.musica} plan={plan} />
     </AbsoluteFill>

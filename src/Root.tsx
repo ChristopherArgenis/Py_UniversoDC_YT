@@ -28,9 +28,7 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Videos">
       <Composition id="Demo-Cine" component={DemoCine} durationInFrames={DEMO_FRAMES} fps={FPS} width={W} height={H} />
-      <Composition id="Demo-Estilos-Actual" component={DemoEstilos} defaultProps={{ fondo: "actual" as const }} durationInFrames={600} fps={FPS} width={W} height={H} />
-      <Composition id="Demo-Estilos-Aurora" component={DemoEstilos} defaultProps={{ fondo: "aurora" as const }} durationInFrames={600} fps={FPS} width={W} height={H} />
-      <Composition id="Demo-Estilos-Rejilla" component={DemoEstilos} defaultProps={{ fondo: "rejilla" as const }} durationInFrames={600} fps={FPS} width={W} height={H} />
+      <Composition id="Demo-Estilo2" component={DemoEstilos} durationInFrames={480} fps={FPS} width={W} height={H} />
       <Composition id="Intro-Python" component={IntroPython} durationInFrames={INTRO_PY_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Intro-Pandas" component={IntroPandas} durationInFrames={INTRO_PD_FRAMES} fps={FPS} width={W} height={H} />
       <Composition
