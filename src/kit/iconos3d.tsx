@@ -175,3 +175,87 @@ export const PapeleraIcono: React.FC<{ pos?: [number, number, number]; esc?: num
     </group>
   );
 };
+
+/** Calendario de escritorio: hoja blanca con banda coral y aros; el texto de la fecha va encima en HTML. */
+export const CalendarioIcono: React.FC<{ pos?: [number, number, number]; esc?: number; rot?: number }> = ({ pos = [0, 0, 0], esc = 1, rot = -0.12 }) => {
+  const hoja = useMemo(() => plastico("#f4f6ff", { roughness: 0.45 }), []);
+  const banda = useMemo(() => plastico("#ff6b6b"), []);
+  const aro = useMemo(() => plastico("#c9cfe8", { metalness: 0.6, roughness: 0.25 }), []);
+  return (
+    <group position={pos} scale={esc} rotation={[0.05, rot, 0]}>
+      <mesh geometry={caja(3.4, 3.4, 0.45, 0.28)} material={hoja} />
+      <mesh geometry={caja(3.4, 0.95, 0.5, 0.26)} material={banda} position={[0, 1.24, 0.02]} />
+      {[-0.9, 0.9].map((x) => (
+        <mesh key={x} material={aro} position={[x, 1.75, 0.05]} rotation={[0, Math.PI / 2, 0]}>
+          <torusGeometry args={[0.28, 0.07, 16, 40]} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/** Reloj de pared marcando una hora (`hora` 0–23, minutos 0). */
+export const RelojIcono: React.FC<{ pos?: [number, number, number]; esc?: number; hora?: number }> = ({ pos = [0, 0, 0], esc = 1, hora = 18 }) => {
+  const aro = useMemo(() => plastico("#e70488"), []);
+  const cara = useMemo(() => plastico("#f4f6ff", { roughness: 0.5 }), []);
+  const aguja = useMemo(() => plastico("#150458"), []);
+  const marca = useMemo(() => plastico("#3e57c9"), []);
+  const aH = -((hora % 12) / 12) * Math.PI * 2;
+  return (
+    <group position={pos} scale={esc} rotation={[0.12, -0.3, 0]}>
+      <mesh material={aro} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[2, 2, 0.5, 64]} />
+      </mesh>
+      <mesh material={cara} position={[0, 0, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[1.75, 1.75, 0.2, 64]} />
+      </mesh>
+      {Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * Math.PI * 2;
+        const grande = i % 3 === 0;
+        return <mesh key={i} geometry={caja(grande ? 0.16 : 0.1, grande ? 0.36 : 0.22, 0.08, 0.03)} material={marca} position={[Math.sin(a) * 1.45, Math.cos(a) * 1.45, 0.34]} rotation={[0, 0, -a]} />;
+      })}
+      <group rotation={[0, 0, aH]} position={[0, 0, 0.38]}>
+        <mesh geometry={caja(0.34, 0.95, 0.1, 0.08)} material={aro} position={[0, 0.4, 0]} />
+      </group>
+      <group position={[0, 0, 0.44]}>
+        <mesh geometry={caja(0.13, 1.45, 0.08, 0.05)} material={aguja} position={[0, 0.65, 0]} />
+      </group>
+      <mesh material={aro} position={[0, 0, 0.5]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.14, 0.14, 0.1, 24]} />
+      </mesh>
+    </group>
+  );
+};
+
+/** Taxi amarillo de juguete (carrocería redondeada, cabina, ruedas y letrero en el techo). */
+export const TaxiIcono: React.FC<{ pos?: [number, number, number]; esc?: number }> = ({ pos = [0, 0, 0], esc = 1 }) => {
+  const amarillo = useMemo(() => plastico("#e89a00", { roughness: 0.4, clearcoatRoughness: 0.3 }), []);
+  const vidrio = useMemo(() => plastico("#1d2a5e", { roughness: 0.1 }), []);
+  const llanta = useMemo(() => plastico("#1b1b24", { roughness: 0.6, clearcoat: 0.3 }), []);
+  const rin = useMemo(() => plastico("#c9cfe8", { metalness: 0.5 }), []);
+  const letrero = useMemo(() => plastico("#ffffff"), []);
+  const faro = useMemo(() => new THREE.MeshStandardMaterial({ color: "#fff4c2", emissive: "#fff4c2", emissiveIntensity: 1.2 }), []);
+  return (
+    <group position={pos} scale={esc} rotation={[0.18, -0.6, 0]}>
+      <mesh geometry={caja(4, 1, 1.9, 0.35)} material={amarillo} position={[0, 0.2, 0]} />
+      <mesh geometry={caja(2.3, 0.95, 1.75, 0.32)} material={amarillo} position={[-0.15, 1.05, 0]} />
+      <mesh geometry={caja(2.05, 0.68, 1.8, 0.22)} material={vidrio} position={[-0.15, 1.06, 0]} />
+      <mesh geometry={caja(0.9, 0.32, 0.55, 0.1)} material={letrero} position={[-0.15, 1.7, 0]} />
+      {[-1.25, 1.25].flatMap((x) =>
+        [-0.95, 0.95].map((z) => (
+          <group key={`${x},${z}`} position={[x, -0.3, z]} rotation={[Math.PI / 2, 0, 0]}>
+            <mesh material={llanta}>
+              <cylinderGeometry args={[0.45, 0.45, 0.35, 32]} />
+            </mesh>
+            <mesh material={rin} position={[0, z > 0 ? 0.18 : -0.18, 0]}>
+              <cylinderGeometry args={[0.22, 0.22, 0.04, 24]} />
+            </mesh>
+          </group>
+        ))
+      )}
+      {[-0.6, 0.6].map((z) => (
+        <mesh key={z} geometry={caja(0.08, 0.22, 0.38, 0.06)} material={faro} position={[2.0, 0.35, z]} />
+      ))}
+    </group>
+  );
+};

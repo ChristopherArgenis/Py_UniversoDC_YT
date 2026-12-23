@@ -556,3 +556,49 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #limpiezadedatos
 **Comentario fijado:** 🐧 Reto: rellena sex con 'unknown' y quita las filas que aún tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de la aleta y cuántos 'unknown' sobreviven? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto final de Pandas básico: 100 pingüinos con aleta de más de 210 mm, 29.1 %, masa promedio 5194.0 g.)
 **Solución (para responder comentarios):** df.fillna({'sex': 'unknown'}).dropna() → 342 filas · aleta 200.9 mm · 9 'unknown' (las filas 3 y 339 se van por no tener medidas)
+
+## Pandas intermedio · 02 · Tipos, texto y fechas
+**Título (elegido por el dueño):** Tipos, texto y fechas | Pandas intermedio
+**Alternativas:** Limpiar texto y fechas | Pandas intermedio · Fechas y tipos de datos | Pandas intermedio
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: `.dt.hour` sobre texto → AttributeError → `pd.to_datetime` en ≈0:11 → 18:00, 417 viajes; sin intro del logo)
+**3D:** skyline de 24 torres (viajes por hora, alturas reales) con el look de cine
+**Video:** `out/I02-Tipos.mp4` (≈4:47, 1920×1080)
+**Miniatura:** pendiente de elegir: `Mini-I02-A` (¿MARZO O ABRIL? calendario 03/04) · `Mini-I02-B` (¿HORA PICO? reloj a las 6) · `Mini-I02-C` (¿TEXTO O FECHA? taxi)
+**Notebook:** Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
+**Descripción:** `videos/i02-tipos/descripcion.txt`
+
+**Descripción:**
+> Aprende a corregir tipos de datos, limpiar texto y convertir fechas en pandas: astype, to_numeric, el accesor str, to_datetime y cómo sacar la hora, el día y el mes con dt.
+> ¿Por qué pandas truena al pedir la hora de una fecha? La solución aparece en los primeros 15 segundos.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb
+>
+> Video 2 de Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York descubres que las fechas llegaron como texto, conviertes una columna a category para usar 53 veces menos memoria, rescatas números sucios con to_numeric y errors coerce, buscas los viajes a los aeropuertos con str.contains y limpias texto con strip y title. Después conviertes las fechas, calculas cuánto dura cada viaje, evitas la trampa del día y el mes con dayfirst y descubres a qué hora y qué día se piden más taxis. Plus: ingeniería de variables para un modelo. Todo con pandas 3.
+>
+> Capítulos:
+> 00:00 ¿A qué hora?
+> 00:30 Tipos de datos
+> 01:14 Limpiar texto
+> 01:58 Convertir fechas
+> 02:40 Partes de la fecha
+> 03:18 Dónde se usa
+> 03:46 Plus: Ciencia de Datos
+> 04:06 Reto y resumen
+> 04:34 Cierre
+>
+> El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+> Reto: calcula la duración de cada viaje en minutos. ¿Cuántos viajes duraron más de una hora, cuánto duró el más largo y qué día de la semana fue? Escribe tus respuestas en los comentarios.
+>
+> Video anterior: Datos faltantes y duplicados | Pandas intermedio.
+>
+> Fuentes: viajes de taxi de Nueva York, marzo de 2019 (NYC Taxi and Limousine Commission, datos abiertos), copia pública de seaborn-data. Documentación oficial de pandas (pandas.pydata.org). Números sucios, texto de Manhattan, tienda, laboratorio y agenda: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #limpiezadedatos
+
+**#:** #python #pandas #cienciadedatos #limpiezadedatos
+**Comentario fijado:** 🚕 Reto: calcula cuánto dura cada viaje en minutos. ¿Cuántos viajes duraron más de una hora, cuánto duró el más largo y qué día de la semana fue? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video 1: 342 filas, aleta promedio 200.9 mm y 9 'unknown'.)
+**Solución (para responder comentarios):** minutos = (dropoff - pickup).dt.total_seconds() / 60 → 50 viajes de más de 60 min · el más largo 107.7 min · martes (Tuesday)

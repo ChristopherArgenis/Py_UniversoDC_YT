@@ -5,7 +5,7 @@ import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
 import { LogoPandas } from "../kit/logos";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
-import { BalanzaIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono } from "../kit/iconos3d";
+import { BalanzaIcono, CalendarioIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono, RelojIcono, TaxiIcono } from "../kit/iconos3d";
 import anioN04 from "../datos/n04-anio.json";
 import ventasN05 from "../datos/n05-ventas.json";
 
@@ -924,6 +924,51 @@ export const MiniI01C: React.FC = () => (
       <div style={{ ...NUM_I01, fontSize: 120, lineHeight: 1 }}>344</div>
       <div style={{ ...NUM_I01, fontSize: 70, lineHeight: 1, color: C.yellow, marginLeft: 70 }}>↓</div>
       <div style={{ ...NUM_I01, fontSize: 120, lineHeight: 1, color: C.purple }}>333</div>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// ================================================================ Pandas intermedio · 2 · Tipos, texto y fechas
+// Reglas del Asistente: 2–4 palabras, logo a color en tarjeta blanca, 1 icono 3D. Cifras reales (pandas 3.0.5, taxis de NYC).
+
+// A · La trampa del día y el mes: '03/04/2019' → 4 de marzo o, con dayfirst=True, 3 de abril.
+export const MiniI02A: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿MARZO" b="O ABRIL?" />
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[0, 0.3, 11]} mira={[0, 0, 0]}>
+        <CalendarioIcono esc={1.25} />
+      </Icono3D>
+    </div>
+    <div style={{ position: "absolute", left: 20, top: 230, width: 860, height: 490, display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 70, boxSizing: "border-box" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 92, color: "#150458", letterSpacing: -2 }}>03/04</div>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// B · La hora pico: 18:00, 417 viajes (el máximo de las 24 horas).
+export const MiniI02B: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿HORA" b="PICO?" />
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[0, 0.2, 11]} mira={[0, 0, 0]}>
+        <RelojIcono esc={1.25} hora={18} />
+      </Icono3D>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// C · Los datos: un taxi de NYC; la fecha llega como texto.
+export const MiniI02C: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿TEXTO" b="O FECHA?" />
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[0, 1.4, 12]} mira={[0, 0.4, 0]}>
+        <TaxiIcono esc={1.3} />
+      </Icono3D>
     </div>
     {LOGO_P05}
   </FondoPandas>
