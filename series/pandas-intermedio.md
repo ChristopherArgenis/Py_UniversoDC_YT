@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** video 1 con guion escrito y verificado, pendiente de aprobación.
+**Estado:** video 1 renderizado; falta elegir miniatura y hacer merge a main antes de subirlo.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -22,10 +22,10 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 ## Videos
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
-| 1 | Datos faltantes y duplicados \| Pandas intermedio (propuesto) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | guion |
+| 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | renderizado |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
-Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (~5:58 estimado; con la voz real suele bajar).
+Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:01 con la voz real).
 
 | Contenido del dueño | Capítulo | Qué se ve |
 |---|---|---|

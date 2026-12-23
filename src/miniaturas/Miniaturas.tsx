@@ -870,3 +870,49 @@ export const MiniP05C: React.FC = () => (
     {LOGO_P05}
   </FondoPandas>
 );
+
+// ================================================================ Pandas intermedio · 1 · Datos faltantes y duplicados
+// Reglas del Asistente: texto 2–4 palabras, logo a color en tarjeta blanca, 1 elemento de apoyo; cifras reales (pandas 3.0.5).
+
+// A · El gancho: dos promedios de la misma columna (mean 4201.8 vs sum/len 4177.3).
+export const MiniI01A: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿DOS" b="PROMEDIOS?" />
+    <div style={{ position: "absolute", left: 80, top: 330, display: "flex", flexDirection: "column", gap: 4 }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 132, lineHeight: 1.05, color: C.ink, ...CONTORNO }}>4201.8</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 90, lineHeight: 0.9, color: C.purple, marginLeft: 150, ...CONTORNO }}>≠</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 132, lineHeight: 1.05, color: C.ink, ...CONTORNO }}>4177.3</div>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// B · El mapa de huecos: filas reales 0–13 × 7 columnas; morado = NaN (fila 3 casi vacía, sex vacío en 8–11).
+const HUECOS_I01 = new Set(["3,2", "3,3", "3,4", "3,5", "3,6", "8,6", "9,6", "10,6", "11,6"]);
+export const MiniI01B: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿LOS" b="VES?" />
+    <div style={{ position: "absolute", left: 80, top: 330, display: "grid", gridTemplateColumns: "repeat(14, 46px)", gridTemplateRows: "repeat(7, 46px)", gridAutoFlow: "column", gap: 8 }}>
+      {Array.from({ length: 14 * 7 }, (_, k) => {
+        const r = Math.floor(k / 7);
+        const c = k % 7;
+        const nan = HUECOS_I01.has(`${r},${c}`);
+        return <div key={k} style={{ borderRadius: 9, background: nan ? C.purple : "#2b3466", boxShadow: nan ? `0 0 26px ${C.purple}` : "none" }} />;
+      })}
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// C · dropna sin opciones: 344 filas → 333 (11 filas con algún hueco).
+export const MiniI01C: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿QUÉ SE" b="BORRÓ?" />
+    <div style={{ position: "absolute", left: 80, top: 360, display: "flex", alignItems: "center", gap: 26 }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: C.ink, ...CONTORNO }}>344</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, color: C.yellow, ...CONTORNO }}>→</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: C.purple, textShadow: `0 0 40px ${C.purple}66`, ...CONTORNO }}>333</div>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
