@@ -5,7 +5,7 @@
   "serie": "Pandas intermedio",
   "plantilla": "A",
   "notebook": "Notebook/Pandas-Intermedio/01-faltantes-y-duplicados.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#e70488",
@@ -248,14 +248,14 @@
       "pantalla": "RetoResumen. Reto: «Rellena sex con 'unknown' y después quita las filas que aún tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de flipper_length_mm y cuántos 'unknown' sobreviven?» Pista: «fillna con diccionario, luego dropna()». Ideas: 1 · isna().sum() antes de todo · 2 · dropna borra, fillna rellena: tú eliges · 3 · mean() salta los NaN; NaN ≠ NaN.",
       "codigo": [],
       "voz": {
-        "r1": "Tu reto: rellena el sexo con unknown y luego quita las filas que todavía tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de la aleta y cuántos unknown sobreviven? Está en el notebook.",
-        "r2": "Resumen: primero mira los huecos con isna y sum. Luego decide: dropna borra filas, fillna las rellena.",
-        "r3": "Y recuerda que mean salta los NaN, y que NaN no es igual a NaN."
+        "e1": "Tu reto: rellena el sexo con unknown y luego quita las filas que todavía tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de la aleta y cuántos unknown sobreviven? Está en el notebook.",
+        "e2": "Resumen: primero mira los huecos con isna y sum. Luego decide: dropna borra filas, fillna las rellena.",
+        "e3": "Y recuerda que mean salta los NaN, y que NaN no es igual a NaN."
       },
       "sub": {
-        "r1": "Tu reto: rellena sex con 'unknown' y luego quita las filas que todavía tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de la aleta y cuántos 'unknown' sobreviven? Está en el notebook.",
-        "r2": "Resumen: primero mira los huecos con isna() y sum(). Luego decide: dropna borra filas, fillna las rellena.",
-        "r3": "Y recuerda que mean() salta los NaN, y que NaN no es igual a NaN."
+        "e1": "Tu reto: rellena sex con 'unknown' y luego quita las filas que todavía tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de la aleta y cuántos 'unknown' sobreviven? Está en el notebook.",
+        "e2": "Resumen: primero mira los huecos con isna() y sum(). Luego decide: dropna borra filas, fillna las rellena.",
+        "e3": "Y recuerda que mean() salta los NaN, y que NaN no es igual a NaN."
       },
       "pausa": 0.5
     },

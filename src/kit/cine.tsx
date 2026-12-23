@@ -207,3 +207,47 @@ export const renderCine = (gl: THREE.WebGLRenderer, escena: THREE.Scene, cam: TH
   gl.setRenderTarget(null);
   gl.render(post.pel.s, cam);
 };
+
+// ---------------------------------------------------------------- Cielo y mar (fondo estándar de las escenas de cine)
+
+const VS_MAR = /* glsl */ `
+varying vec3 vWp;
+void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWp = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`;
+
+const FS_MAR = /* glsl */ `
+${ATMOSFERA}
+uniform float uT;
+varying vec3 vWp;
+vec2 ola(vec2 p, vec2 d, float f, float a, float s){ float ph = dot(p, d) * f + uT * s; return d * cos(ph) * a * f; }
+void main(){
+  vec2 p = vWp.xz;
+  vec2 g = ola(p, normalize(vec2(1.0, 0.3)), 0.21, 0.10, 1.3) + ola(p, normalize(vec2(-0.4, 1.0)), 0.37, 0.05, 1.9)
+         + ola(p, normalize(vec2(0.8, -0.7)), 0.83, 0.022, 2.6) + ola(p, normalize(vec2(-1.0, -0.2)), 1.71, 0.010, 3.4);
+  vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
+  vec3 v = normalize(vWp - cameraPosition);
+  vec3 r = reflect(v, n); r.y = abs(r.y);
+  float fr = 0.02 + 0.98 * pow(1.0 - max(dot(-v, n), 0.0), 5.0);
+  vec3 col = vec3(0.006, 0.022, 0.035) + cielo(r) * fr;
+  col += uSunCol * pow(max(dot(r, uSun), 0.0), 900.0) * 30.0;         // camino de brillos del sol
+  gl_FragColor = vec4(recorta(bruma(col, vWp)), 1.0);
+}`;
+
+const VS_CIELO = /* glsl */ `
+varying vec3 vD;
+void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }`;
+const FS_CIELO = /* glsl */ `
+${ATMOSFERA}
+varying vec3 vD;
+void main(){ gl_FragColor = vec4(recorta(cielo(normalize(vD))), 1.0); }`;
+
+
+/** Agrega a la escena la cúpula del cielo y el mar con oleaje; devuelve uMar (uMar.uT.value = T en cada cuadro). */
+export const cieloYMar = (escena: THREE.Scene, comun: ReturnType<typeof uniformsCine>) => {
+  const cielo = new THREE.Mesh(new THREE.SphereGeometry(3000, 32, 16), new THREE.ShaderMaterial({ vertexShader: VS_CIELO, fragmentShader: FS_CIELO, uniforms: comun, side: THREE.BackSide, depthWrite: false }));
+  cielo.frustumCulled = false;
+  escena.add(cielo);
+  const uMar = { ...comun, uT: { value: 0 } };
+  const mar = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ vertexShader: VS_MAR, fragmentShader: FS_MAR, uniforms: uMar }));
+  escena.add(mar);
+  return { cielo, mar, uMar };
+};

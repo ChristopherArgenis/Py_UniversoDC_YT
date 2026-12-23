@@ -5,7 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { semilla, texturaTexto } from "../kit/tres";
 import { C, FONT, MONO } from "../kit/theme";
-import { ATMOSFERA, crearPostCine, renderCine, uniformsCine } from "../kit/cine";
+import { ATMOSFERA, cieloYMar, crearPostCine, renderCine, uniformsCine } from "../kit/cine";
 
 // Demo de 30 s con la skill «threejs-cinematic-scenes» (michaelheina, MIT), adaptada a Remotion:
 // todo es función del tiempo T = frame / fps (regla 6 de la skill y de threejs-remotion).
@@ -43,36 +43,6 @@ void main(){
   col += uSunCol * pow(1.0 - max(dot(n, v), 0.0), 4.0) * max(dot(-v, uSun), 0.0) * 0.9 * vCol.g; // borde a contraluz
   gl_FragColor = vec4(recorta(bruma(col, vWp)), 1.0);
 }`;
-
-const VS_MAR = /* glsl */ `
-varying vec3 vWp;
-void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vWp = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`;
-
-const FS_MAR = /* glsl */ `
-${ATMOSFERA}
-uniform float uT;
-varying vec3 vWp;
-vec2 ola(vec2 p, vec2 d, float f, float a, float s){ float ph = dot(p, d) * f + uT * s; return d * cos(ph) * a * f; }
-void main(){
-  vec2 p = vWp.xz;
-  vec2 g = ola(p, normalize(vec2(1.0, 0.3)), 0.21, 0.10, 1.3) + ola(p, normalize(vec2(-0.4, 1.0)), 0.37, 0.05, 1.9)
-         + ola(p, normalize(vec2(0.8, -0.7)), 0.83, 0.022, 2.6) + ola(p, normalize(vec2(-1.0, -0.2)), 1.71, 0.010, 3.4);
-  vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
-  vec3 v = normalize(vWp - cameraPosition);
-  vec3 r = reflect(v, n); r.y = abs(r.y);
-  float fr = 0.02 + 0.98 * pow(1.0 - max(dot(-v, n), 0.0), 5.0);
-  vec3 col = vec3(0.006, 0.022, 0.035) + cielo(r) * fr;
-  col += uSunCol * pow(max(dot(r, uSun), 0.0), 900.0) * 30.0;         // camino de brillos del sol
-  gl_FragColor = vec4(recorta(bruma(col, vWp)), 1.0);
-}`;
-
-const VS_CIELO = /* glsl */ `
-varying vec3 vD;
-void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }`;
-const FS_CIELO = /* glsl */ `
-${ATMOSFERA}
-varying vec3 vD;
-void main(){ gl_FragColor = vec4(recorta(cielo(normalize(vD))), 1.0); }`;
 
 const VS_PING = /* glsl */ `
 varying vec3 vWp; varying vec3 vN; varying vec3 vL;
@@ -220,12 +190,7 @@ const Cine: React.FC<{ frame: number }> = ({ frame }) => {
 
   const mundo = useMemo(() => {
     const escena = new THREE.Scene();
-    const cielo = new THREE.Mesh(new THREE.SphereGeometry(3000, 32, 16), new THREE.ShaderMaterial({ vertexShader: VS_CIELO, fragmentShader: FS_CIELO, uniforms: comun, side: THREE.BackSide, depthWrite: false }));
-    cielo.frustumCulled = false;
-    escena.add(cielo);
-    const uMar = { ...comun, uT: { value: 0 } };
-    const mar = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ vertexShader: VS_MAR, fragmentShader: FS_MAR, uniforms: uMar }));
-    escena.add(mar);
+    const { uMar } = cieloYMar(escena, comun);
     const matTierra = new THREE.ShaderMaterial({ vertexShader: VS_MUNDO, fragmentShader: FS_TIERRA, uniforms: comun });
     ISLAS.forEach((is) => escena.add(new THREE.Mesh(geoIsla(is), matTierra)));
 

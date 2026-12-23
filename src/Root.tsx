@@ -16,6 +16,7 @@ import { P03, P03Seleccionar } from "./videos/P03Seleccionar";
 import { P04, P04Resumir } from "./videos/P04Resumir";
 import { P05, P05Mascaras } from "./videos/P05Mascaras";
 import { DEMO_FRAMES, DemoCine } from "./videos/DemoCine";
+import { I01, I01Limpiar } from "./videos/I01Limpiar";
 import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, MiniN05V2, MiniN05V3, MiniP01, MiniP02, MiniP03, MiniP04, MiniP04A, MiniP04B, MiniP04C, MiniP05A, MiniP05B, MiniP05C, MiniPlantilla } from "./miniaturas/Miniaturas";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
@@ -25,6 +26,7 @@ import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, Mini
 export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Videos">
+      <Composition id="Demo-Cine" component={DemoCine} durationInFrames={DEMO_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Intro-Python" component={IntroPython} durationInFrames={INTRO_PY_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Intro-Pandas" component={IntroPandas} durationInFrames={INTRO_PD_FRAMES} fps={FPS} width={W} height={H} />
       <Composition
@@ -111,8 +113,10 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Mini-P05-B" component={MiniP05B} width={MINI_W} height={MINI_H} />
       <Still id="Mini-P05-C" component={MiniP05C} width={MINI_W} height={MINI_H} />
     </Folder>
+    <Folder name="Pandas-Intermedio">
+      <Composition id="I01-Limpiar" component={I01Limpiar} durationInFrames={planificar(I01).total} fps={FPS} width={W} height={H} />
+    </Folder>
     <Folder name="Miniaturas">
-      <Composition id="Demo-Cine" component={DemoCine} durationInFrames={DEMO_FRAMES} fps={FPS} width={W} height={H} />
       <Still id="Mini-00-Plantilla" component={MiniPlantilla} width={MINI_W} height={MINI_H} />
     </Folder>
   </>
