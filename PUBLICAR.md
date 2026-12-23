@@ -466,7 +466,7 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura (gancho: asignación encadenada → siguen 11 vacíos → solución con un solo .loc en ≈0:10; sin intro del logo)
 **Cierre:** fin de la serie con sus 5 temas + «Pandas intermedio · ya disponible en el canal»
 **Video:** `out/P05-Mascaras.mp4` (3:50, 1920×1080)
-**Miniatura:** pendiente de elegir entre `Mini-P05-A` (SOLO LOS TRUE), `Mini-P05-B` (NO CAMBIÓ NADA) y `Mini-P05-C` (¿CUÁLES PASAN? 344 → 61)
+**Miniatura (elegida por el dueño, opción A):** `Mini-P05-A` → SOLO LOS TRUE · filas reales 220–224 con su masa y la máscara (False apagadas, True en verde) · logo de pandas a todo color en tarjeta blanca
 **Notebook:** Notebook/Pandas-Basico/05-filtrar-y-actualizar.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/p05-filtrar/descripcion.txt`
