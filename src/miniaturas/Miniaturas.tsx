@@ -5,6 +5,7 @@ import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
 import { LogoPandas } from "../kit/logos";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
+import { BalanzaIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono } from "../kit/iconos3d";
 import anioN04 from "../datos/n04-anio.json";
 import ventasN05 from "../datos/n05-ventas.json";
 
@@ -872,46 +873,57 @@ export const MiniP05C: React.FC = () => (
 );
 
 // ================================================================ Pandas intermedio · 1 · Datos faltantes y duplicados
-// Reglas del Asistente: texto 2–4 palabras, logo a color en tarjeta blanca, 1 elemento de apoyo; cifras reales (pandas 3.0.5).
+// Reglas del Asistente: texto 2–4 palabras, logo a color en tarjeta blanca, 1 elemento de apoyo (aquí, un icono 3D
+// modelado con Three.js en kit/iconos3d.tsx). Cifras reales (pandas 3.0.5).
 
-// A · El gancho: dos promedios de la misma columna (mean 4201.8 vs sum/len 4177.3).
+const ICONO_I01: React.CSSProperties = { position: "absolute", left: 20, top: 230, width: 860, height: 490 };
+const NUM_I01: React.CSSProperties = { fontFamily: FONT, fontWeight: 900, color: C.ink, ...CONTORNO };
+
+// A · El gancho: misma columna, dos promedios (mean 4201.8 vs sum/len 4177.3) → balanza desequilibrada.
 export const MiniI01A: React.FC = () => (
   <FondoPandas>
     <TITULO_P05 a="¿DOS" b="PROMEDIOS?" />
-    <div style={{ position: "absolute", left: 80, top: 330, display: "flex", flexDirection: "column", gap: 4 }}>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 132, lineHeight: 1.05, color: C.ink, ...CONTORNO }}>4201.8</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 90, lineHeight: 0.9, color: C.purple, marginLeft: 150, ...CONTORNO }}>≠</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 132, lineHeight: 1.05, color: C.ink, ...CONTORNO }}>4177.3</div>
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[0, 0.9, 11]} mira={[0, 0.3, 0]}>
+        <BalanzaIcono esc={1.05} pos={[0, -0.3, 0]} incl={-0.16} />
+      </Icono3D>
     </div>
+    <div style={{ ...NUM_I01, position: "absolute", left: 60, top: 470, fontSize: 64 }}>4201.8</div>
+    <div style={{ ...NUM_I01, position: "absolute", left: 600, top: 262, fontSize: 64 }}>4177.3</div>
     {LOGO_P05}
   </FondoPandas>
 );
 
-// B · El mapa de huecos: filas reales 0–13 × 7 columnas; morado = NaN (fila 3 casi vacía, sex vacío en 8–11).
-const HUECOS_I01 = new Set(["3,2", "3,3", "3,4", "3,5", "3,6", "8,6", "9,6", "10,6", "11,6"]);
+// B · Los huecos: filas reales 0–11 de la tabla (7 columnas) con sus NaN en morado (fila 3 casi vacía, sex en 8–11) + lupa.
+const HUECOS_I01 = new Set(["2,3", "3,3", "4,3", "5,3", "6,3", "6,8", "6,9", "6,10", "6,11"]);
 export const MiniI01B: React.FC = () => (
   <FondoPandas>
     <TITULO_P05 a="¿LOS" b="VES?" />
-    <div style={{ position: "absolute", left: 80, top: 330, display: "grid", gridTemplateColumns: "repeat(14, 46px)", gridTemplateRows: "repeat(7, 46px)", gridAutoFlow: "column", gap: 8 }}>
-      {Array.from({ length: 14 * 7 }, (_, k) => {
-        const r = Math.floor(k / 7);
-        const c = k % 7;
-        const nan = HUECOS_I01.has(`${r},${c}`);
-        return <div key={k} style={{ borderRadius: 9, background: nan ? C.purple : "#2b3466", boxShadow: nan ? `0 0 26px ${C.purple}` : "none" }} />;
-      })}
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[1.2, 0.4, 11]} mira={[0.6, -0.2, 0]}>
+        <group rotation={[0.08, -0.38, 0]}>
+          <MuroIcono filas={7} cols={12} huecos={HUECOS_I01} lado={0.62} />
+        </group>
+        <LupaIcono pos={[2.3, -0.2, 1.8]} esc={0.8} rot={0.5} />
+      </Icono3D>
     </div>
     {LOGO_P05}
   </FondoPandas>
 );
 
-// C · dropna sin opciones: 344 filas → 333 (11 filas con algún hueco).
+// C · dropna sin opciones: 344 filas → 333 → bote de basura con bloques que caen.
 export const MiniI01C: React.FC = () => (
   <FondoPandas>
     <TITULO_P05 a="¿QUÉ SE" b="BORRÓ?" />
-    <div style={{ position: "absolute", left: 80, top: 360, display: "flex", alignItems: "center", gap: 26 }}>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: C.ink, ...CONTORNO }}>344</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 120, color: C.yellow, ...CONTORNO }}>→</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: C.purple, textShadow: `0 0 40px ${C.purple}66`, ...CONTORNO }}>333</div>
+    <div style={{ ...ICONO_I01, left: 330 }}>
+      <Icono3D ancho={560} alto={490} pos={[0, 1.2, 12]} mira={[0, 0.6, 0]}>
+        <PapeleraIcono esc={1.05} pos={[0, -0.5, 0]} />
+      </Icono3D>
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 330, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 0 }}>
+      <div style={{ ...NUM_I01, fontSize: 120, lineHeight: 1 }}>344</div>
+      <div style={{ ...NUM_I01, fontSize: 70, lineHeight: 1, color: C.yellow, marginLeft: 70 }}>↓</div>
+      <div style={{ ...NUM_I01, fontSize: 120, lineHeight: 1, color: C.purple }}>333</div>
     </div>
     {LOGO_P05}
   </FondoPandas>

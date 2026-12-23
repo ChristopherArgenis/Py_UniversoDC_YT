@@ -515,7 +515,7 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura (gancho: mean 4201.8 vs sum/len 4177.3 → count 342 vs len 344 en ≈0:10) + Intro 3D de pandas «Curso de pandas intermedio»
 **3D:** muro de 344 × 7 bloques con los 19 huecos reales, con el look de cine (`src/kit/cine.tsx`)
 **Video:** `out/I01-Limpiar.mp4` (≈5:01, 1920×1080)
-**Miniatura:** pendiente de elegir entre `Mini-I01-A` (¿DOS PROMEDIOS? 4201.8 ≠ 4177.3) · `Mini-I01-B` (¿LOS VES? filas reales 0–13 con sus huecos) · `Mini-I01-C` (¿QUÉ SE BORRÓ? 344 → 333)
+**Miniatura:** pendiente de elegir, con iconos 3D (`src/kit/iconos3d.tsx`): `Mini-I01-A` (¿DOS PROMEDIOS? balanza 4201.8 vs 4177.3) · `Mini-I01-B` (¿LOS VES? muro de bloques con los huecos + lupa) · `Mini-I01-C` (¿QUÉ SE BORRÓ? 344 → 333 + bote de basura)
 **Notebook:** Notebook/Pandas-Intermedio/01-faltantes-y-duplicados.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/i01-limpiar/descripcion.txt`
