@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** video 1 renderizado; miniatura B elegida; en main (PR #6), listo para subir.
+**Estado:** video 1 en main, listo para subir · video 2 con guion verificado, pendiente de aprobación.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -16,13 +16,15 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 - **Títulos:** «Tema | Pandas intermedio», ≤ 60 caracteres. Acento de la serie: magenta `#e70488`.
 - **Notebooks:** `Notebook/Pandas-Intermedio/NN-tema.ipynb`, sin ejecutar, 3 ejercicios (el último = reto).
 - **Versión:** salidas verificadas con pandas 3.0.5 (scikit-learn 1.10.0 cuando aparece).
-- **Datos:** Palmer Penguins (Gorman, Williams y Fraser, 2014 · Palmer Station LTER), licencia CC0.
+- **Datos:** Palmer Penguins (Gorman, Williams y Fraser, 2014 · Palmer Station LTER), licencia CC0 · viajes de taxi de NYC, marzo de 2019 (NYC Taxi & Limousine Commission, copia pública de seaborn-data).
+- **Estilo 2 desde el video 2:** rejilla, subtítulos karaoke, foco y anotaciones en el código, Shift+Enter, sin contadores.
 - **Plantilla:** A; el bloque Concepto → Código se repite por subtema, en el orden del dueño.
 
 ## Videos
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
-| 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | renderizado |
+| 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
+| 2 | Tipos, texto y fechas en pandas \| Pandas intermedio (propuesto) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | guion |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
@@ -40,3 +42,18 @@ Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con
 | (3 ejemplos) | Dónde se usa | Tienda `fillna(0)` · clima: cero inventa frío · contactos `drop_duplicates` |
 | (plus) | Plus: Ciencia de Datos | scikit-learn: `Input X contains NaN` → `dropna` → 49.7 g por mm |
 | (reto) | Reto y resumen | `fillna` sex + `dropna` → 342 filas, 200.9 mm, 9 «unknown» |
+
+## Video 2 · Fixing Types, Strings, and Dates
+Guion: `src/guiones/i02-tipos.json` → `out/guiones/i02-tipos.md` (~5:45 estimado; con la voz real suele bajar).
+Datos: `taxis.csv`, 6,433 viajes de taxi de NYC (marzo de 2019).
+
+| Contenido del dueño | Capítulo | Qué se ve |
+|---|---|---|
+| (gancho) | ¿A qué hora? | `.dt.hour` sobre texto → AttributeError; solución `pd.to_datetime` antes de 0:15 → 18:00 (417 viajes) |
+| 1. Converting Pandas Data Types | Tipos de datos | `dtypes` (pickup es `str`), `astype('category')` 53× menos memoria, `pd.to_numeric(errors='coerce')` |
+| 2. Cleaning Text with Pandas | Limpiar texto | `.str.contains('Airport')` 297, `case=False`, `strip` + `title` |
+| 3. Parsing Dates in Pandas | Convertir fechas | `to_datetime`, resta → duración 6:15, promedio 14.3 min, `dayfirst` (4 de marzo vs 3 de abril), `NaT` |
+| 4. Extracting Date Parts | Partes de la fecha | `.dt.hour`, `.day_name()`; **3D con look de cine:** 24 torres de viajes por hora; viernes 1,115; fin de semana 29.8 % |
+| (3 ejemplos) | Dónde se usa | Tienda (mes) · laboratorio (°C → número) · agenda (teléfonos) |
+| (plus) | Plus: Ciencia de Datos | Ingeniería de variables: `hora`, `dia`, `finde` |
+| (reto) | Reto y resumen | Duración en minutos: 50 viajes de más de 1 h · el más largo 107.7 min · martes |
