@@ -16,6 +16,7 @@ import { P03, P03Seleccionar } from "./videos/P03Seleccionar";
 import { P04, P04Resumir } from "./videos/P04Resumir";
 import { P05, P05Mascaras } from "./videos/P05Mascaras";
 import { DEMO_FRAMES, DemoCine } from "./videos/DemoCine";
+import { DemoEstilos } from "./videos/DemoEstilos";
 import { I01, I01Limpiar } from "./videos/I01Limpiar";
 import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, MiniN05V2, MiniN05V3, MiniP01, MiniP02, MiniP03, MiniP04, MiniP04A, MiniP04B, MiniP04C, MiniP05A, MiniP05B, MiniP05C, MiniI01A, MiniI01B, MiniI01C, MiniPlantilla } from "./miniaturas/Miniaturas";
 
@@ -27,6 +28,9 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Videos">
       <Composition id="Demo-Cine" component={DemoCine} durationInFrames={DEMO_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="Demo-Estilos-Actual" component={DemoEstilos} defaultProps={{ fondo: "actual" as const }} durationInFrames={600} fps={FPS} width={W} height={H} />
+      <Composition id="Demo-Estilos-Aurora" component={DemoEstilos} defaultProps={{ fondo: "aurora" as const }} durationInFrames={600} fps={FPS} width={W} height={H} />
+      <Composition id="Demo-Estilos-Rejilla" component={DemoEstilos} defaultProps={{ fondo: "rejilla" as const }} durationInFrames={600} fps={FPS} width={W} height={H} />
       <Composition id="Intro-Python" component={IntroPython} durationInFrames={INTRO_PY_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Intro-Pandas" component={IntroPandas} durationInFrames={INTRO_PD_FRAMES} fps={FPS} width={W} height={H} />
       <Composition
