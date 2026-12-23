@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** video 1 en main, listo para subir · video 2 aprobado, en producción.
+**Estado:** video 1 en main, listo para subir · video 2 renderizado; falta elegir miniatura y hacer merge.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -24,7 +24,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
-| 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | en producción |
+| 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | renderizado |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
@@ -44,7 +44,7 @@ Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con
 | (reto) | Reto y resumen | `fillna` sex + `dropna` → 342 filas, 200.9 mm, 9 «unknown» |
 
 ## Video 2 · Fixing Types, Strings, and Dates
-Guion: `src/guiones/i02-tipos.json` → `out/guiones/i02-tipos.md` (~5:45 estimado; con la voz real suele bajar).
+Guion: `src/guiones/i02-tipos.json` → `out/guiones/i02-tipos.md` (4:47 con la voz real).
 Datos: `taxis.csv`, 6,433 viajes de taxi de NYC (marzo de 2019).
 
 | Contenido del dueño | Capítulo | Qué se ve |

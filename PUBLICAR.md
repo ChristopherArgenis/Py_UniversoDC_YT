@@ -562,7 +562,7 @@ Plantilla por video:
 **Alternativas:** Limpiar texto y fechas | Pandas intermedio · Fechas y tipos de datos | Pandas intermedio
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: `.dt.hour` sobre texto → AttributeError → `pd.to_datetime` en ≈0:11 → 18:00, 417 viajes; sin intro del logo)
 **3D:** skyline de 24 torres (viajes por hora, alturas reales) con el look de cine
-**Video:** `out/I02-Tipos.mp4` (≈4:47, 1920×1080)
+**Video:** `out/I02-Tipos.mp4` (4:47, 1920×1080)
 **Miniatura:** pendiente de elegir: `Mini-I02-A` (¿MARZO O ABRIL? calendario 03/04) · `Mini-I02-B` (¿HORA PICO? reloj a las 6) · `Mini-I02-C` (¿TEXTO O FECHA? taxi)
 **Notebook:** Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
