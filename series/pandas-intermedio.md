@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** video 1 renderizado; miniatura B elegida; falta hacer merge a main antes de subirlo.
+**Estado:** video 1 renderizado; miniatura B elegida; en main (PR #6), listo para subir.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales

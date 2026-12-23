@@ -467,7 +467,7 @@ Plantilla por video:
 **Cierre:** fin de la serie con sus 5 temas + «Pandas intermedio · ya disponible en el canal»
 **Video:** `out/P05-Mascaras.mp4` (3:50, 1920×1080)
 **Miniatura (elegida por el dueño, opción A):** `Mini-P05-A` → SOLO LOS TRUE · filas reales 220–224 con su masa y la máscara (False apagadas, True en verde) · logo de pandas a todo color en tarjeta blanca
-**Notebook:** Notebook/Pandas-Basico/05-filtrar-y-actualizar.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Basico/05-filtrar-y-actualizar.ipynb (en main ✓, link de Colab funcionando)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/p05-filtrar/descripcion.txt`
 
@@ -516,7 +516,7 @@ Plantilla por video:
 **3D:** muro de 344 × 7 bloques con los 19 huecos reales, con el look de cine (`src/kit/cine.tsx`)
 **Video:** `out/I01-Limpiar.mp4` (5:09, 1920×1080)
 **Miniatura (elegida por el dueño, opción B):** `Mini-I01-B` · ¿LOS VES? muro de bloques con los huecos + lupa. Opciones con iconos 3D (`src/kit/iconos3d.tsx`): `Mini-I01-A` (¿DOS PROMEDIOS? balanza 4201.8 vs 4177.3) · `Mini-I01-B` (¿LOS VES? muro de bloques con los huecos + lupa) · `Mini-I01-C` (¿QUÉ SE BORRÓ? 344 → 333 + bote de basura)
-**Notebook:** Notebook/Pandas-Intermedio/01-faltantes-y-duplicados.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Intermedio/01-faltantes-y-duplicados.ipynb (en main ✓, link de Colab funcionando)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/i01-limpiar/descripcion.txt`
 
