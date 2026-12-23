@@ -25,7 +25,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | renderizado |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
-Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:01 con la voz real).
+Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
 
 | Contenido del dueño | Capítulo | Qué se ve |
 |---|---|---|
