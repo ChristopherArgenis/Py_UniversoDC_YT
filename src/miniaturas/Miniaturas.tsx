@@ -2,8 +2,10 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import * as THREE from "three";
 import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
+import { LogoPandas } from "../kit/logos";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
+import { BalanzaIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono } from "../kit/iconos3d";
 import anioN04 from "../datos/n04-anio.json";
 import ventasN05 from "../datos/n05-ventas.json";
 
@@ -535,29 +537,6 @@ const MAGENTA_PD = "#e70488";
  * Marca oficial de pandas a todo color (viewBox 210.21 × 280.43): barras azules, cuadro amarillo y cuadro magenta.
  * La guía de marca pide la versión a color solo sobre blanco, así que va en su propia tarjeta blanca.
  */
-const LogoPandas: React.FC<{ alto: number }> = ({ alto }) => {
-  const AZUL = "#150458";
-  const R: [number, number, number, number, string][] = [
-    [35.81, 84.15, 24.09, 166.27, AZUL],
-    [74.51, 43.03, 24.09, 50.02, AZUL],
-    [74.51, 107.65, 24.09, 23.6, "#FFCA00"],
-    [74.51, 145.78, 24.09, 50.02, AZUL],
-    [112.41, 84.21, 24.09, 50.02, AZUL],
-    [112.41, 148.84, 24.09, 23.6, "#E70488"],
-    [112.41, 187.05, 24.09, 50.02, AZUL],
-    [150.3, 30.0, 24.09, 166.27, AZUL],
-  ];
-  return (
-    <div style={{ background: "#ffffff", borderRadius: 40, padding: "28px 34px", boxShadow: "0 18px 50px #000b" }}>
-      <svg height={alto} width={(alto * 210.21) / 280.43} viewBox="0 0 210.21 280.43" style={{ display: "block" }}>
-        {R.map(([x, y, w, h, c], i) => (
-          <rect key={i} x={x} y={y} width={w} height={h} fill={c} />
-        ))}
-      </svg>
-    </div>
-  );
-};
-
 /** Fondo de la serie: azul marino degradado, limpio, con un brillo magenta suave detrás del logo. */
 const FondoPandas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <AbsoluteFill style={{ background: `linear-gradient(135deg, #0f1638 0%, ${C.bg} 60%, #070a16 100%)`, overflow: "hidden" }}>
@@ -816,5 +795,136 @@ export const MiniP04C: React.FC = () => (
       </div>
     </div>
     {LOGO_P04}
+  </FondoPandas>
+);
+
+// ---- Pandas básico · 05 · Máscaras booleanas: tres propuestas (texto + 1 visual + logo, sin palabras del título).
+
+const LOGO_P05 = (
+  <div style={{ position: "absolute", left: 900, top: 80 }}>
+    <LogoPandas alto={340} />
+  </div>
+);
+
+const TITULO_P05: React.FC<{ a: string; b: string }> = ({ a, b }) => (
+  <div style={{ position: "absolute", left: 70, top: 54, fontFamily: FONT, fontWeight: 900, fontSize: 104, lineHeight: 1.0, color: C.ink, ...CONTORNO }}>
+    {a}
+    <br />
+    <span style={{ color: C.yellow }}>{b}</span>
+  </div>
+);
+
+// A · La máscara en acción: filas reales consecutivas 220–224 (masa > 5000), las False se apagan y las True quedan en verde.
+const FILAS_P05: [string, string, boolean][] = [
+  ["220", "4500.0", false],
+  ["221", "5700.0", true],
+  ["222", "4450.0", false],
+  ["223", "5700.0", true],
+  ["224", "5400.0", true],
+];
+export const MiniP05A: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="SOLO LOS" b="TRUE" />
+    <div style={{ position: "absolute", left: 80, top: 300, display: "flex", flexDirection: "column", gap: 12 }}>
+      {FILAS_P05.map(([i, v, t]) => (
+        <div key={i} style={{ display: "flex", alignItems: "center", gap: 14, opacity: t ? 1 : 0.35 }}>
+          <div style={{ width: 90, textAlign: "right", fontFamily: MONO_MINI, fontWeight: 700, fontSize: 40, color: C.yellow }}>{i}</div>
+          <div style={{ width: 250, height: 64, borderRadius: 14, background: "#1b2350", display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 20, boxSizing: "border-box", fontFamily: MONO_MINI, fontWeight: 700, fontSize: 40, color: C.ink }}>{v}</div>
+          <div style={{ width: 190, height: 64, borderRadius: 14, background: t ? C.green : "#3d4a85", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 40, color: t ? C.bg : C.ink, boxShadow: t ? `0 0 30px ${C.green}88` : "none" }}>{t ? "True" : "False"}</div>
+        </div>
+      ))}
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// B · La trampa del gancho: asignas y los 11 vacíos siguen ahí (se resuelve en 0:10).
+const Vacios: React.FC<{ k: string; v: string }> = ({ k, v }) => (
+  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+    <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 40, color: C.ink, ...CONTORNO }}>{k}</div>
+    <div style={{ width: 280, height: 210, borderRadius: 26, border: `6px solid ${C.purple}`, background: `${C.purple}26`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontWeight: 900, fontSize: 150, color: C.purple }}>{v}</div>
+  </div>
+);
+export const MiniP05B: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="NO CAMBIÓ" b="NADA" />
+    <div style={{ position: "absolute", left: 80, top: 320, display: "flex", alignItems: "center", gap: 26 }}>
+      <Vacios k="antes" v="11" />
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 110, color: C.yellow, marginTop: 50, ...CONTORNO }}>→</div>
+      <Vacios k="después" v="11" />
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// C · El filtro: 344 filas entran, 61 pasan (masa > 5000, datos reales).
+export const MiniP05C: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿CUÁLES" b="PASAN?" />
+    <div style={{ position: "absolute", left: 80, top: 330, display: "flex", alignItems: "center", gap: 24 }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: C.ink, ...CONTORNO }}>344</div>
+      <svg width={180} height={200} viewBox="0 0 180 200">
+        <path d="M10 20 H170 L105 100 V170 L75 190 V100 Z" fill={C.yellow} />
+      </svg>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: C.green, textShadow: `0 0 40px ${C.green}66`, ...CONTORNO }}>61</div>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// ================================================================ Pandas intermedio · 1 · Datos faltantes y duplicados
+// Reglas del Asistente: texto 2–4 palabras, logo a color en tarjeta blanca, 1 elemento de apoyo (aquí, un icono 3D
+// modelado con Three.js en kit/iconos3d.tsx). Cifras reales (pandas 3.0.5).
+
+const ICONO_I01: React.CSSProperties = { position: "absolute", left: 20, top: 230, width: 860, height: 490 };
+const NUM_I01: React.CSSProperties = { fontFamily: FONT, fontWeight: 900, color: C.ink, ...CONTORNO };
+
+// A · El gancho: misma columna, dos promedios (mean 4201.8 vs sum/len 4177.3) → balanza desequilibrada.
+export const MiniI01A: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿DOS" b="PROMEDIOS?" />
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[0, 0.9, 11]} mira={[0, 0.3, 0]}>
+        <BalanzaIcono esc={1.05} pos={[0, -0.3, 0]} incl={-0.16} />
+      </Icono3D>
+    </div>
+    <div style={{ ...NUM_I01, position: "absolute", left: 60, top: 470, fontSize: 64 }}>4201.8</div>
+    <div style={{ ...NUM_I01, position: "absolute", left: 600, top: 262, fontSize: 64 }}>4177.3</div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// B · Los huecos: filas reales 0–11 de la tabla (7 columnas) con sus NaN en morado (fila 3 casi vacía, sex en 8–11) + lupa.
+const HUECOS_I01 = new Set(["2,3", "3,3", "4,3", "5,3", "6,3", "6,8", "6,9", "6,10", "6,11"]);
+export const MiniI01B: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿LOS" b="VES?" />
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[1.2, 0.4, 11]} mira={[0.6, -0.2, 0]}>
+        <group rotation={[0.08, -0.38, 0]}>
+          <MuroIcono filas={7} cols={12} huecos={HUECOS_I01} lado={0.62} />
+        </group>
+        <LupaIcono pos={[2.3, -0.2, 1.8]} esc={0.8} rot={0.5} />
+      </Icono3D>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// C · dropna sin opciones: 344 filas → 333 → bote de basura con bloques que caen.
+export const MiniI01C: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿QUÉ SE" b="BORRÓ?" />
+    <div style={{ ...ICONO_I01, left: 330 }}>
+      <Icono3D ancho={560} alto={490} pos={[0, 1.2, 12]} mira={[0, 0.6, 0]}>
+        <PapeleraIcono esc={1.05} pos={[0, -0.5, 0]} />
+      </Icono3D>
+    </div>
+    <div style={{ position: "absolute", left: 80, top: 330, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 0 }}>
+      <div style={{ ...NUM_I01, fontSize: 120, lineHeight: 1 }}>344</div>
+      <div style={{ ...NUM_I01, fontSize: 70, lineHeight: 1, color: C.yellow, marginLeft: 70 }}>↓</div>
+      <div style={{ ...NUM_I01, fontSize: 120, lineHeight: 1, color: C.purple }}>333</div>
+    </div>
+    {LOGO_P05}
   </FondoPandas>
 );

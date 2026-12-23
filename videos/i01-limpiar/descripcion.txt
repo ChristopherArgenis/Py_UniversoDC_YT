@@ -1,0 +1,31 @@
+Aprende a limpiar datos faltantes y duplicados en pandas: encontrar los NaN con isna, quitar filas con dropna, rellenar con fillna, borrar filas repetidas con drop_duplicates y entender cómo calcula pandas cuando faltan datos.
+¿Por qué la misma columna da dos promedios distintos? La respuesta aparece en los primeros 10 segundos.
+
+📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/01-faltantes-y-duplicados.ipynb
+
+Video 1 de Pandas intermedio, la serie que sigue a Pandas básico, para llegar a Ciencia de Datos. Con los 344 pingüinos de Palmer cuentas los 19 huecos de la tabla, decides qué filas quitar con dropna (subset, thresh y how), rellenas el sexo con una etiqueta y la masa con la mediana, limpias una carga repetida y ves qué especies viven en cada isla con drop_duplicates. Al final entiendes por qué mean salta los NaN, qué hace skipna y por qué NaN no es igual a NaN. Plus: un modelo de scikit-learn no entrena si hay NaN. Todo con pandas 3.
+
+Capítulos:
+00:00 ¿Dos promedios?
+00:34 ¿Dónde faltan datos?
+00:52 Inspeccionar los vacíos
+01:22 Elegir filas con dropna
+01:56 Rellenar datos faltantes
+02:28 Limpiar duplicados
+03:01 Cálculos con vacíos
+03:39 Dónde se usa
+04:08 Plus: Ciencia de Datos
+04:28 Reto y resumen
+04:52 Cierre
+
+El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+Reto: rellena sex con unknown y quita las filas que aún tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de la aleta y cuántos unknown sobreviven? Escribe tus respuestas en los comentarios.
+
+Serie anterior: Pandas básico (5 videos, en la lista de reproducción del canal).
+
+Fuentes: datos Palmer Penguins (Gorman, Williams y Fraser, 2014, PLoS ONE 9(3): e90081; Palmer Station LTER), licencia CC0, copia pública de seaborn-data. Documentación oficial de pandas (pandas.pydata.org) y de scikit-learn. Carga repetida, tienda, clima y contactos: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+
+Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+
+#python #pandas #cienciadedatos #limpiezadedatos

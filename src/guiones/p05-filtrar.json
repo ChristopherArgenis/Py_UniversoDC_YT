@@ -1,0 +1,228 @@
+{
+  "_nota": "pandas básico · Video 5 (final de la serie). LEY de apertura: el gancho es una trampa (asignación encadenada df[mascara]['sex'] = ... no cambia nada: ChainedAssignmentError en pandas 3) y la solución con un solo .loc sale antes de 0:15. Sin intro del logo. Plantilla A con los 5 subtemas del dueño en su orden. Datos reales: Palmer Penguins (CC0). Salidas verificadas con pandas 3.0.5. El cierre anuncia la serie Pandas intermedio (ya disponible). Reto con respuesta única: 100 pingüinos, 29.1 %, masa 5194.0 g.",
+  "id": "p05-filtrar",
+  "titulo": "Máscaras booleanas | Pandas básico",
+  "serie": "Pandas básico",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Basico/05-filtrar-y-actualizar.ipynb",
+  "aprobado": true,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Por qué no cambió?",
+      "pantalla": "Cuadro 0 lleno: celda con la asignación encadenada df[df['sex'].isna()]['sex'] = 'unknown' y debajo print(df['sex'].isna().sum()) → 11 en morado (no cambió nada) + aviso ChainedAssignmentError resumido. g2 (≈0:08, antes de 0:15): celda df.loc[df['sex'].isna(), 'sex'] = 'unknown' → 0 en verde; chip «filas y columna en un solo .loc». Nota: en pandas 2 el aviso es SettingWithCopyWarning. Fuente: Palmer Penguins (CC0).",
+      "codigo": [
+        "df[df['sex'].isna()]['sex'] = 'unknown'",
+        "print(df['sex'].isna().sum())   # 11  (ChainedAssignmentError)",
+        "---",
+        "df.loc[df['sex'].isna(), 'sex'] = 'unknown'",
+        "print(df['sex'].isna().sum())   # 0"
+      ],
+      "voz": {
+        "g1": "Quieres llenar los once vacíos de la columna sex. Filtras, eliges la columna, asignas… y siguen ahí los once. pandas solo te deja un aviso.",
+        "g2": "La solución: filas y columna en un solo punto loc. Ahora quedan cero vacíos.",
+        "g3": "Hoy aprendes a filtrar con verdadero y falso, y a cambiar datos sin que se pierdan los cambios."
+      },
+      "sub": {
+        "g1": "Quieres llenar los 11 vacíos de la columna sex. Filtras, eliges la columna, asignas… y siguen ahí los 11. pandas solo te deja un aviso.",
+        "g2": "La solución: filas y columna en un solo .loc. Ahora quedan 0 vacíos.",
+        "g3": "Hoy aprendes a filtrar con True y False, y a cambiar datos sin que se pierdan los cambios."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "basicos",
+      "capitulo": "Filtrar con True y False",
+      "pantalla": "Celda: pesados = df['body_mass_g'] > 5000; pesados.head() → 5 False (bool). La columna de masas se pinta: True verde, False gris (mini tabla de 6 filas con su máscara al lado). b2: df[pesados].shape → (61, 7) y df[pesados].head(3) (filas 221, 223, 224). b3: dos condiciones con & y paréntesis → 56 Adelie de Dream; nota «& = y · | = o».",
+      "codigo": [
+        "pesados = df['body_mass_g'] > 5000",
+        "pesados.head()",
+        "# 0    False ... Name: body_mass_g, dtype: bool",
+        "---",
+        "df[pesados].shape    # (61, 7)",
+        "df[pesados].head(3)  # 221, 223, 224: Gentoo Biscoe",
+        "---",
+        "adelie_dream = (df['species'] == 'Adelie') & (df['island'] == 'Dream')",
+        "print(adelie_dream.sum())   # 56"
+      ],
+      "voz": {
+        "b1": "Una comparación sobre una columna te da una máscara: una Series de verdadero y falso, uno por fila. Los primeros pingüinos pesan cinco mil gramos o menos: falso.",
+        "b2": "Si pones la máscara entre corchetes, pandas se queda solo con las filas en verdadero: sesenta y una de trescientas cuarenta y cuatro.",
+        "b3": "Para dos condiciones usa ampersand, que es «y», o la barra vertical, que es «o», y cada condición entre paréntesis: cincuenta y seis Adelie viven en Dream."
+      },
+      "sub": {
+        "b1": "Una comparación sobre una columna te da una máscara: una Series de True y False, uno por fila. Los primeros pingüinos pesan 5000 g o menos: False.",
+        "b2": "Si pones la máscara entre corchetes, pandas se queda solo con las filas en True: 61 de 344.",
+        "b3": "Para dos condiciones usa &, que es «y», o |, que es «o», y cada condición entre paréntesis: 56 Adelie viven en Dream."
+      }
+    },
+    {
+      "id": "mascaras",
+      "capitulo": "Resumir una máscara",
+      "pantalla": "Celda: pesados.sum() → 61 · pesados.mean() → 0.17732558139534885 · round(pesados.mean()*100, 1) → 17.7. Visual: 344 casillas, 61 en verde; chip «True cuenta 1, False cuenta 0». m2: nota en amarillo: los 2 pingüinos sin masa dan False (NaN > 5000 es False).",
+      "codigo": [
+        "print(pesados.sum())                     # 61",
+        "print(pesados.mean())                    # 0.17732558139534885",
+        "print(round(pesados.mean() * 100, 1))    # 17.7"
+      ],
+      "voz": {
+        "m1": "Una máscara también se resume. Para pandas, verdadero vale uno y falso vale cero: por eso punto sum cuenta cuántos cumplen, sesenta y uno.",
+        "m2": "Y punto mean te da la proporción: diecisiete punto siete por ciento. Ojo: los dos pingüinos sin masa cuentan como falso."
+      },
+      "sub": {
+        "m1": "Una máscara también se resume. Para pandas, True vale 1 y False vale 0: por eso .sum() cuenta cuántos cumplen, 61.",
+        "m2": "Y .mean() te da la proporción: 17.7 %. Ojo: los 2 pingüinos sin masa cuentan como False."
+      }
+    },
+    {
+      "id": "filtrados",
+      "capitulo": "Resumir lo filtrado",
+      "pantalla": "Celda: df.loc[pesados, 'flipper_length_mm'].mean() → 221.1 (redondeado) vs df.loc[df['body_mass_g'] <= 5000, 'flipper_length_mm'].mean() → 196.5. Dos barras horizontales: pesados 221.1 mm (verde) vs el resto 196.5 mm. f2: df.loc[pesados, 'species'].value_counts() → Gentoo 61: chip «los 61 son Gentoo».",
+      "codigo": [
+        "print(round(df.loc[pesados, 'flipper_length_mm'].mean(), 1))                # 221.1",
+        "print(round(df.loc[df['body_mass_g'] <= 5000, 'flipper_length_mm'].mean(), 1))  # 196.5",
+        "---",
+        "df.loc[pesados, 'species'].value_counts()",
+        "# species",
+        "# Gentoo    61",
+        "# Name: count, dtype: int64"
+      ],
+      "voz": {
+        "f1": "Lo filtrado se resume con todo lo del video anterior. Con loc, máscara y columna: los pingüinos pesados tienen aletas de doscientos veintiuno punto un milímetros en promedio; el resto, ciento noventa y seis punto cinco.",
+        "f2": "Y con value counts descubres algo: los sesenta y uno pesados son todos Gentoo."
+      },
+      "sub": {
+        "f1": "Lo filtrado se resume con todo lo del video anterior. Con loc, máscara y columna: los pingüinos pesados tienen aletas de 221.1 mm en promedio; el resto, 196.5.",
+        "f2": "Y con value_counts descubres algo: los 61 pesados son todos Gentoo."
+      }
+    },
+    {
+      "id": "actualizar",
+      "capitulo": "Cambiar datos con loc",
+      "pantalla": "Celda 1: df.loc[pesados, 'talla'] = 'grande' crea la columna; value_counts(dropna=False) → NaN 283 · grande 61. Celda 2: df.loc[df['body_mass_g'] <= 5000, 'talla'] = 'normal' → normal 281 · grande 61 · NaN 2. Mini tabla df.loc[[0, 3, 237], ['species', 'body_mass_g', 'talla']]: Adelie 3750.0 normal · Adelie NaN NaN · Gentoo 6300.0 grande.",
+      "codigo": [
+        "df.loc[pesados, 'talla'] = 'grande'",
+        "df['talla'].value_counts(dropna=False)   # NaN 283 · grande 61",
+        "---",
+        "df.loc[df['body_mass_g'] <= 5000, 'talla'] = 'normal'",
+        "df['talla'].value_counts(dropna=False)   # normal 281 · grande 61 · NaN 2",
+        "---",
+        "df.loc[[0, 3, 237], ['species', 'body_mass_g', 'talla']]",
+        "#     species  body_mass_g   talla",
+        "# 0    Adelie       3750.0  normal",
+        "# 3    Adelie          NaN     NaN",
+        "# 237  Gentoo       6300.0  grande"
+      ],
+      "voz": {
+        "a1": "Para cambiar datos, usa loc a la izquierda del igual: filas con la máscara, y la columna. Si la columna no existe, pandas la crea: sesenta y un grandes, y las demás filas quedan vacías.",
+        "a2": "Con la condición contraria llenas el resto: doscientos ochenta y uno normales.",
+        "a3": "Y los dos sin masa se quedan vacíos, que es lo honesto: no sabemos cuánto pesan."
+      },
+      "sub": {
+        "a1": "Para cambiar datos, usa loc a la izquierda del =: filas con la máscara, y la columna. Si la columna no existe, pandas la crea: 61 grandes, y las demás filas quedan vacías.",
+        "a2": "Con la condición contraria llenas el resto: 281 normales.",
+        "a3": "Y los 2 sin masa se quedan vacíos, que es lo honesto: no sabemos cuánto pesan."
+      }
+    },
+    {
+      "id": "confiable",
+      "capitulo": "Cambios que sí se guardan",
+      "pantalla": "Split: izquierda la versión encadenada df[mascara]['sex'] = ... tachada en morado con la etiqueta «2 pasos: el 2º cambia una copia»; derecha df.loc[mascara, 'sex'] = ... en verde «1 paso: cambia df». Diagrama: df → [filtro] → copia temporal → se tira. c3: celda gentoo = df[df['species'] == 'Gentoo'].copy(); gentoo['masa_kg'] = gentoo['body_mass_g'] / 1000; print(gentoo['masa_kg'].max()) → 6.3. Nota: en pandas 2, sin .copy() sale SettingWithCopyWarning.",
+      "codigo": [
+        "# ✗ dos pasos: el segundo cambia una copia",
+        "df[df['sex'].isna()]['sex'] = 'unknown'",
+        "# ✓ un solo paso",
+        "df.loc[df['sex'].isna(), 'sex'] = 'unknown'",
+        "---",
+        "gentoo = df[df['species'] == 'Gentoo'].copy()",
+        "gentoo['masa_kg'] = gentoo['body_mass_g'] / 1000",
+        "print(gentoo['masa_kg'].max())   # 6.3"
+      ],
+      "voz": {
+        "c1": "¿Por qué falló el gancho? Corchetes y luego corchetes son dos pasos: el primero crea una tabla temporal, y el segundo cambia esa copia, que se tira.",
+        "c2": "Con loc, filas y columna van en un solo paso, y el cambio cae en d f. Regla fácil: si vas a asignar, un solo loc.",
+        "c3": "Y si quieres una tabla aparte para trabajar, como solo los Gentoo, hazla con punto copy: así es otra tabla, y la cambias sin tocar d f."
+      },
+      "sub": {
+        "c1": "¿Por qué falló el gancho? [ ] y luego [ ] son dos pasos: el primero crea una tabla temporal, y el segundo cambia esa copia, que se tira.",
+        "c2": "Con loc, filas y columna van en un solo paso, y el cambio cae en df. Regla fácil: si vas a asignar, un solo .loc.",
+        "c3": "Y si quieres una tabla aparte para trabajar, como solo los Gentoo, hazla con .copy(): así es otra tabla, y la cambias sin tocar df."
+      }
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "3 tarjetas. Industria (simplificado): pedidos.loc[pedidos['dias'] > 3, 'estado'] = 'atrasado' → a tiempo 3 · atrasado 2. Ciencia (real): df.loc[df['island'] == 'Dream', 'species'].value_counts() → Chinstrap 68 · Adelie 56. Día a día (simplificado): gastos[gastos > 100].sum() → 260. Al final de x3: AvisoNotebook.",
+      "codigo": [
+        "pedidos.loc[pedidos['dias'] > 3, 'estado'] = 'atrasado'   # a tiempo 3 · atrasado 2",
+        "df.loc[df['island'] == 'Dream', 'species'].value_counts()  # Chinstrap 68 · Adelie 56",
+        "gastos[gastos > 100].sum()   # 260"
+      ],
+      "voz": {
+        "x1": "En la industria: marcar pedidos atrasados. Una línea con loc pone «atrasado» a los que llevan más de tres días: dos de cinco.",
+        "x2": "En ciencia: filtrando la isla Dream ves quién vive ahí: sesenta y ocho Chinstrap y cincuenta y seis Adelie, ningún Gentoo.",
+        "x3": "Y en tu día a día: ¿cuánto gastaste en los días de más de cien? Filtras y sumas: doscientos sesenta. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "sub": {
+        "x1": "En la industria: marcar pedidos atrasados. Una línea con loc pone «atrasado» a los que llevan más de 3 días: 2 de 5.",
+        "x2": "En ciencia: filtrando la isla Dream ves quién vive ahí: 68 Chinstrap y 56 Adelie, ningún Gentoo.",
+        "x3": "Y en tu día a día: ¿cuánto gastaste en los días de más de 100? Filtras y sumas: 260. Todo este código está en el notebook de Colab; el link está en la descripción para que lo pruebes tú."
+      },
+      "pausa": 1.0
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos. Celda: limpio = df[df['sex'].notna()]; print(limpio.shape) → (333, 8). Visual: 344 filas → 333 filas (11 tachadas en morado). Chip «filtrar = elegir con qué datos entrenas».",
+      "codigo": [
+        "limpio = df[df['sex'].notna()]",
+        "print(limpio.shape)   # (333, 8)"
+      ],
+      "voz": {
+        "p1": "En Ciencia de Datos, filtrar es el primer paso de la limpieza: antes de entrenar un modelo, te quedas con las filas completas.",
+        "p2": "Con una máscara de notna pasas de trescientos cuarenta y cuatro a trescientos treinta y tres pingüinos. Cada filtro decide con qué datos aprende tu modelo."
+      },
+      "sub": {
+        "p1": "En Ciencia de Datos, filtrar es el primer paso de la limpieza: antes de entrenar un modelo, te quedas con las filas completas.",
+        "p2": "Con una máscara de .notna() pasas de 344 a 333 pingüinos. Cada filtro decide con qué datos aprende tu modelo."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "Reto: «¿Cuántos pingüinos tienen la aleta de más de 210 mm y qué porcentaje son? (1 decimal)» y «¿Cuál es su masa promedio? (1 decimal)». Luego 3 tarjetas de resumen.",
+      "codigo": [
+        "df = pd.read_csv(url)",
+        "# 1) ¿Cuántos tienen flipper_length_mm > 210? ¿Qué porcentaje? (1 decimal)",
+        "# 2) ¿Cuál es su masa promedio? (1 decimal)"
+      ],
+      "voz": {
+        "r1": "Tu reto: ¿cuántos pingüinos tienen la aleta de más de doscientos diez milímetros, y qué porcentaje son? ¿Y cuál es su masa promedio?",
+        "r2": "Resuélvelo en el notebook y escribe tus respuestas en los comentarios.",
+        "r3": "En resumen: una comparación da una máscara de verdadero y falso; sum y mean la resumen; y para cambiar datos, un solo loc con filas y columna."
+      },
+      "sub": {
+        "r1": "Tu reto: ¿cuántos pingüinos tienen la aleta de más de 210 mm, y qué porcentaje son? ¿Y cuál es su masa promedio?",
+        "r2": "Resuélvelo en el notebook y escribe tus respuestas en los comentarios.",
+        "r3": "En resumen: una comparación da una máscara de True y False; .sum() y .mean() la resumen; y para cambiar datos, un solo .loc con filas y columna."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "Final de la serie: «Terminaste Pandas básico» con los 5 temas en chips (Series · DataFrame · loc e iloc · Resumir · Filtrar) + «Ya disponible: Pandas intermedio» (logo de pandas a color en tarjeta blanca) + AvisoNotebook; luego «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo». Mitad derecha libre en el cierre del canal.",
+      "codigo": [],
+      "voz": {
+        "z1": "Con este video termina pandas básico. La siguiente serie, pandas intermedio, ya está disponible en el canal. ¿Te sirvió? Ve más videos en Universo Ciencia de Datos. Suscríbete y sigue aprendiendo."
+      },
+      "sub": {
+        "z1": "Con este video termina pandas básico. La siguiente serie, pandas intermedio, ya está disponible en el canal. ¿Te sirvió? Ve más videos en @UniversoCienciaDatos. Suscríbete y sigue aprendiendo."
+      },
+      "pausa": 2.5
+    }
+  ]
+}

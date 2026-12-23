@@ -164,7 +164,7 @@ const Camara: React.FC = () => {
   return null;
 };
 
-export const IntroPandas: React.FC = () => {
+export const IntroPandas: React.FC<{ nivel?: string }> = ({ nivel = "básico" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const celdas = useMemo(armarCeldas, []);
@@ -210,7 +210,7 @@ export const IntroPandas: React.FC = () => {
             transform: `translateY(${(1 - texto) * 30}px)`,
           }}
         >
-          Curso de <span style={{ color: AZUL }}>pandas</span> <span style={{ color: MAGENTA }}>básico</span>
+          Curso de <span style={{ color: AZUL }}>pandas</span> <span style={{ color: MAGENTA }}>{nivel}</span>
         </div>
         <div
           style={{

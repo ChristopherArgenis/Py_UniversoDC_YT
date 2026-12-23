@@ -1,0 +1,276 @@
+{
+  "_nota": "Pandas intermedio · Video 1 (primer video de la serie). LEY de apertura: el gancho es una trampa (dos promedios distintos de la misma columna) y la solución sale en pantalla antes de 0:15. Intro 3D de pandas justo después del gancho (primer video de la serie), con el texto «Curso de pandas intermedio». Plantilla A con los 5 subtemas del dueño en su orden. Datos reales: Palmer Penguins (CC0). Escena 3D con el look de cine (kit/cine.tsx): la tabla de 344 × 7 como un muro de bloques donde faltan 19. Duplicados: los datos reales no tienen; se simula una carga repetida y se marca «Ejemplo simplificado». Salidas verificadas con pandas 3.0.5 y scikit-learn 1.10.0. Reto con respuesta única: 342 filas, 200.9 mm, 9 «unknown».",
+  "id": "i01-limpiar",
+  "titulo": "Datos faltantes y duplicados | Pandas intermedio",
+  "serie": "Pandas intermedio",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Intermedio/01-faltantes-y-duplicados.ipynb",
+  "aprobado": true,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Dos promedios?",
+      "pantalla": "Cuadro 0 lleno: celda con masa = df['body_mass_g'] y dos print: round(masa.mean(), 1) → 4201.8 y round(masa.sum() / len(masa), 1) → 4177.3, los dos resultados en morado con «≠» entre ellos. g2 (≈0:08, antes de 0:15): tercera línea print(masa.count(), len(masa)) → 342 344 en verde; chip «mean() ignora los 2 vacíos: divide entre 342». Fuente: Palmer Penguins (CC0).",
+      "codigo": [
+        "masa = df['body_mass_g']",
+        "print(round(masa.mean(), 1))              # 4201.8",
+        "print(round(masa.sum() / len(masa), 1))   # 4177.3",
+        "---",
+        "print(masa.count(), len(masa))            # 342 344"
+      ],
+      "voz": {
+        "g1": "Mismos pingüinos, misma columna, dos promedios distintos: cuatro mil doscientos uno punto ocho y cuatro mil ciento setenta y siete punto tres. ¿Cuál está mal?",
+        "g2": "Faltan dos masas. Punto mean las ignora y divide entre trescientos cuarenta y dos; len cuenta las trescientas cuarenta y cuatro filas, vacías incluidas.",
+        "g3": "Hoy aprendes a encontrar, quitar y rellenar datos que faltan, y a limpiar filas repetidas."
+      },
+      "sub": {
+        "g1": "Mismos pingüinos, misma columna, dos promedios distintos: 4201.8 y 4177.3. ¿Cuál está mal?",
+        "g2": "Faltan 2 masas. .mean() las ignora y divide entre 342; len cuenta las 344 filas, vacías incluidas.",
+        "g3": "Hoy aprendes a encontrar, quitar y rellenar datos que faltan, y a limpiar filas repetidas."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro-Pandas (7 s, sin voz) con el texto «Curso de pandas intermedio» (el logo a todo color sobre fondo claro, como en pandas básico). La música baja durante la intro.",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
+      "id": "mapa",
+      "capitulo": "¿Dónde faltan datos?",
+      "pantalla": "Three.js con el look de cine (kit/cine.tsx), escena 1 de 1: la tabla de pingüinos como un muro de 344 × 7 bloques blancos flotando sobre el mar al atardecer; las 7 columnas con su nombre arriba. m1: la cámara avanza despacio y se ven 19 huecos que brillan en morado. m2: la cámara recorre la columna sex (11 huecos) y luego las filas 3 y 339, casi vacías (5 huecos cada una). Barra inferior: «Datos: Palmer Penguins (CC0)».",
+      "codigo": [],
+      "voz": {
+        "m1": "Imagina la tabla como un muro: trescientas cuarenta y cuatro filas por siete columnas. Faltan diecinueve bloques.",
+        "m2": "Once están en la columna del sexo, y dos filas, la tres y la trescientos treinta y nueve, están casi vacías. En pandas, cada hueco se llama NaN."
+      },
+      "sub": {
+        "m1": "Imagina la tabla como un muro: 344 filas × 7 columnas. Faltan 19 bloques.",
+        "m2": "11 están en la columna sex, y 2 filas, la 3 y la 339, están casi vacías. En pandas, cada hueco se llama NaN."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "inspeccionar",
+      "capitulo": "Inspeccionar los vacíos",
+      "pantalla": "Celda 1: df.isna().sum() con su salida de 7 líneas (sex 11 resaltada). Celda 2: print(df.isna().sum().sum()) → 19 · print(df.isna().any(axis=1).sum()) → 11 · (df.isna().mean() * 100).round(1) con sex 3.2 resaltada. Celda 3: df.loc[[3, 8, 339], ['species', 'bill_length_mm', 'body_mass_g', 'sex']] con los NaN en morado.",
+      "codigo": [
+        "df.isna().sum()",
+        "# species 0 · island 0 · bill_length_mm 2 · bill_depth_mm 2",
+        "# flipper_length_mm 2 · body_mass_g 2 · sex 11",
+        "---",
+        "print(df.isna().sum().sum())          # 19",
+        "print(df.isna().any(axis=1).sum())    # 11",
+        "(df.isna().mean() * 100).round(1)     # sex 3.2 · medidas 0.6",
+        "---",
+        "df.loc[[3, 8, 339], ['species', 'bill_length_mm', 'body_mass_g', 'sex']]",
+        "#     species  bill_length_mm  body_mass_g  sex",
+        "# 3    Adelie             NaN          NaN  NaN",
+        "# 8    Adelie            34.1       3475.0  NaN",
+        "# 339  Gentoo             NaN          NaN  NaN"
+      ],
+      "voz": {
+        "i1": "Punto isna marca con verdadero cada hueco, y punto sum los cuenta por columna: once en sex y dos en cada medida.",
+        "i2": "Si sumas otra vez, tienes el total: diecinueve. Con punto any, axis igual a uno, sabes cuántas filas tienen al menos un hueco: once. Y punto mean te da el porcentaje: en sex falta el tres punto dos por ciento.",
+        "i3": "Mira tres de esas filas: la ocho solo perdió el sexo, pero la tres y la trescientos treinta y nueve no tienen ni medidas."
+      },
+      "sub": {
+        "i1": ".isna() marca con True cada hueco, y .sum() los cuenta por columna: 11 en sex y 2 en cada medida.",
+        "i2": "Si sumas otra vez, tienes el total: 19. Con .any(axis=1) sabes cuántas filas tienen al menos un hueco: 11. Y .mean() te da el porcentaje: en sex falta el 3.2 %.",
+        "i3": "Mira 3 de esas filas: la 8 solo perdió el sexo, pero la 3 y la 339 no tienen ni medidas."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "dropna",
+      "capitulo": "Elegir filas con dropna",
+      "pantalla": "Celda con 5 print en columna: len(df) 344 · len(df.dropna()) 333 · subset=['body_mass_g'] 342 · thresh=5 342 · how='all' 344; a la derecha, barras horizontales con esos 5 tamaños (344 en azul, las demás en verde). d3: celda limpio = df.dropna() → limpio.index[:5] → [0, 1, 2, 4, 5] con el hueco del 3 marcado en amarillo; chip «dropna devuelve una tabla nueva».",
+      "codigo": [
+        "print(len(df))                                   # 344",
+        "print(len(df.dropna()))                          # 333",
+        "print(len(df.dropna(subset=['body_mass_g'])))    # 342",
+        "print(len(df.dropna(thresh=5)))                  # 342",
+        "print(len(df.dropna(how='all')))                 # 344",
+        "---",
+        "limpio = df.dropna()",
+        "limpio.index[:5]       # Index([0, 1, 2, 4, 5], dtype='int64')"
+      ],
+      "voz": {
+        "d1": "Punto dropna borra las filas con huecos. Sin opciones es estricto: basta un hueco para borrar la fila, y quedan trescientas treinta y tres.",
+        "d2": "Tú eliges qué tan estricto: con subset solo miras la masa y quedan trescientas cuarenta y dos; con thresh igual a cinco pides al menos cinco datos; y con how igual a all solo borras filas vacías por completo, y aquí no hay ninguna.",
+        "d3": "Ojo: dropna no cambia df, te da una tabla nueva. Guárdala en otra variable. Y el índice conserva los saltos: después del dos viene el cuatro."
+      },
+      "sub": {
+        "d1": ".dropna() borra las filas con huecos. Sin opciones es estricto: basta 1 hueco para borrar la fila, y quedan 333.",
+        "d2": "Tú eliges qué tan estricto: con subset solo miras la masa y quedan 342; con thresh=5 pides al menos 5 datos; y con how='all' solo borras filas vacías por completo, y aquí no hay ninguna.",
+        "d3": "Ojo: dropna no cambia df, te da una tabla nueva. Guárdala en otra variable. Y el índice conserva los saltos: después del 2 viene el 4."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "rellenar",
+      "capitulo": "Rellenar datos faltantes",
+      "pantalla": "Celda 1: df['sex'].fillna('unknown').value_counts() → MALE 168 · FEMALE 165 · unknown 11 (unknown en verde). Celda 2: mediana = df['body_mass_g'].median() → 4050.0; df['body_mass_g'].fillna(mediana).loc[[3, 339]] → 4050.0 y 4050.0. r3: celda con un diccionario: limpio = df.fillna({'sex': 'unknown', 'body_mass_g': mediana}); limpio.isna().sum().sum() → 6 (quedan las 6 medidas de pico y aleta). Nota: «La fila 339 es Gentoo: su mediana es 5000, no 4050».",
+      "codigo": [
+        "df['sex'].fillna('unknown').value_counts()",
+        "# MALE 168 · FEMALE 165 · unknown 11",
+        "---",
+        "mediana = df['body_mass_g'].median()      # 4050.0",
+        "df['body_mass_g'].fillna(mediana).loc[[3, 339]]",
+        "# 3      4050.0",
+        "# 339    4050.0",
+        "---",
+        "limpio = df.fillna({'sex': 'unknown', 'body_mass_g': mediana})",
+        "limpio.isna().sum().sum()      # 6"
+      ],
+      "voz": {
+        "r1": "A veces no quieres perder filas. Punto fillna pone un valor en cada hueco. Para el texto, una etiqueta clara: unknown. Ahora los once aparecen contados.",
+        "r2": "Para números, no uses cero: un pingüino no pesa cero gramos. Usa la mediana, cuatro mil cincuenta. Pero cuidado: la fila trescientos treinta y nueve es un Gentoo, y la mediana de los Gentoo es cinco mil.",
+        "r3": "Con un diccionario rellenas cada columna con su valor en una sola línea. Quedan seis huecos: los de pico y aleta, que no tocamos."
+      },
+      "sub": {
+        "r1": "A veces no quieres perder filas. .fillna() pone un valor en cada hueco. Para el texto, una etiqueta clara: 'unknown'. Ahora los 11 aparecen contados.",
+        "r2": "Para números, no uses 0: un pingüino no pesa 0 gramos. Usa la mediana, 4050. Pero cuidado: la fila 339 es un Gentoo, y la mediana de los Gentoo es 5000.",
+        "r3": "Con un diccionario rellenas cada columna con su valor en una sola línea. Quedan 6 huecos: los de pico y aleta, que no tocamos."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "duplicados",
+      "capitulo": "Limpiar duplicados",
+      "pantalla": "Celda 1: print(df.duplicated().sum()) → 0 (verde). Celda 2 con chip «Ejemplo simplificado: 3 filas cargadas dos veces»: doble = pd.concat([df, df.tail(3)]); print(len(doble), doble.duplicated().sum()) → 347 3; print(len(doble.drop_duplicates())) → 344. Celda 3: df.drop_duplicates(subset=['species', 'island'])[['species', 'island']] → tabla de 5 filas (qué especie vive en qué isla), índice en amarillo.",
+      "codigo": [
+        "print(df.duplicated().sum())      # 0",
+        "---",
+        "doble = pd.concat([df, df.tail(3)])       # Ejemplo simplificado",
+        "print(len(doble), doble.duplicated().sum())   # 347 3",
+        "print(len(doble.drop_duplicates()))           # 344",
+        "---",
+        "df.drop_duplicates(subset=['species', 'island'])[['species', 'island']]",
+        "#        species     island",
+        "# 0       Adelie  Torgersen",
+        "# 20      Adelie     Biscoe",
+        "# 30      Adelie      Dream",
+        "# 152  Chinstrap      Dream",
+        "# 220     Gentoo     Biscoe"
+      ],
+      "voz": {
+        "u1": "Ahora las filas repetidas. Punto duplicated marca cada fila que ya apareció antes. En los pingüinos: cero.",
+        "u2": "Pero pasa mucho que un archivo se carga dos veces. Simulemos tres filas repetidas: trescientas cuarenta y siete filas, tres duplicadas. Punto drop duplicates las quita y volvemos a trescientas cuarenta y cuatro.",
+        "u3": "Con subset decides qué columnas cuentan. Si solo miras especie e isla, quedan cinco filas: qué especie vive en cada isla. Por defecto se queda la primera que aparece."
+      },
+      "sub": {
+        "u1": "Ahora las filas repetidas. .duplicated() marca cada fila que ya apareció antes. En los pingüinos: 0.",
+        "u2": "Pero pasa mucho que un archivo se carga dos veces. Simulemos 3 filas repetidas: 347 filas, 3 duplicadas. .drop_duplicates() las quita y volvemos a 344.",
+        "u3": "Con subset decides qué columnas cuentan. Si solo miras especie e isla, quedan 5 filas: qué especie vive en cada isla. Por defecto se queda la primera que aparece."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "calculos",
+      "capitulo": "Cálculos con vacíos",
+      "pantalla": "Celda: x = pd.Series([4000, None, 3000]); print(x.sum(), x.mean(), x.count()) → 7000.0 3500.0 2; print(x.mean(skipna=False)) → nan (morado); x + 100 → 4100.0 · NaN · 3100.0. c3: celda con print(np.nan == np.nan) → False (morado) y df['sex'].value_counts(dropna=False) → MALE 168 · FEMALE 165 · NaN 11; chip «para buscar vacíos: isna(), nunca == np.nan». AvisoNotebook al final.",
+      "codigo": [
+        "x = pd.Series([4000, None, 3000])",
+        "print(x.sum(), x.mean(), x.count())   # 7000.0 3500.0 2",
+        "print(x.mean(skipna=False))           # nan",
+        "x + 100       # 4100.0 · NaN · 3100.0",
+        "---",
+        "print(np.nan == np.nan)               # False",
+        "df['sex'].value_counts(dropna=False)",
+        "# MALE 168 · FEMALE 165 · NaN 11"
+      ],
+      "voz": {
+        "c1": "Así calcula pandas con huecos. None se vuelve NaN. Punto sum y punto mean lo saltan: suma siete mil, promedio tres mil quinientos, entre dos datos. Eso explica el gancho.",
+        "c2": "Si quieres que el hueco cuente, usa skipna igual a False, y el resultado es NaN. En una operación fila por fila, el hueco sigue siendo hueco.",
+        "c3": "Y una trampa: NaN no es igual a NaN, así que nunca busques vacíos con doble igual; usa isna. Hasta value counts los esconde, salvo que pidas dropna igual a False. Todo este código está en el notebook de Colab. El link está en la descripción para que lo pruebes tú."
+      },
+      "sub": {
+        "c1": "Así calcula pandas con huecos. None se vuelve NaN. .sum() y .mean() lo saltan: suma 7000, promedio 3500, entre 2 datos. Eso explica el gancho.",
+        "c2": "Si quieres que el hueco cuente, usa skipna=False, y el resultado es NaN. En una operación fila por fila, el hueco sigue siendo hueco.",
+        "c3": "Y una trampa: NaN no es igual a NaN, así que nunca busques vacíos con ==; usa isna(). Hasta value_counts() los esconde, salvo que pidas dropna=False. Todo este código está en el notebook de Colab. El link está en la descripción para que lo pruebes tú."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "3 tarjetas (Ejemplo simplificado), cada una con su línea y resultado. Industria · tienda: ventas = pd.Series([120, None, 95, None]) → ventas.fillna(0).sum() → 215.0 (un día sin ventas sí es cero). Ciencia · estación del clima: temp = pd.Series([14.2, None, 15.0]) → temp.mean() 14.6 vs temp.fillna(0).mean() 9.7 en morado (rellenar con cero inventa frío). Día a día · contactos importados: contactos.drop_duplicates(subset=['telefono']) → Ana y Luis (Ana B. tenía el mismo teléfono).",
+      "codigo": [
+        "ventas.fillna(0).sum()        # 215.0",
+        "temp.mean()                   # 14.6   (con fillna(0): 9.7)",
+        "contactos.drop_duplicates(subset=['telefono'])   # 2 de 3"
+      ],
+      "voz": {
+        "x1": "En la industria: en una tienda, un día sin ventas registradas sí vale cero, así que fillna de cero es correcto.",
+        "x2": "En ciencia es al revés: si a una estación del clima le falta una temperatura, rellenar con cero inventa frío. El promedio baja de catorce punto seis a nueve punto siete.",
+        "x3": "Y en el día a día: al importar contactos del celular se repiten personas. Con drop duplicates por teléfono te quedas con uno de cada uno."
+      },
+      "sub": {
+        "x1": "En la industria: en una tienda, un día sin ventas registradas sí vale 0, así que fillna(0) es correcto.",
+        "x2": "En ciencia es al revés: si a una estación del clima le falta una temperatura, rellenar con 0 inventa frío. El promedio baja de 14.6 a 9.7.",
+        "x3": "Y en el día a día: al importar contactos del celular se repiten personas. Con drop_duplicates por teléfono te quedas con uno de cada uno."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos: flujo cargar → limpiar (resaltado) → modelo. Celda: LinearRegression().fit(df[['flipper_length_mm']], df['body_mass_g']) → ValueError: Input X contains NaN. (morado). p2: datos = df.dropna(subset=['flipper_length_mm', 'body_mass_g']) → 342 filas → el modelo entrena: cada mm de aleta suma 49.7 g (verde). Nota: scikit-learn 1.10.0; fuente Palmer Penguins (CC0).",
+      "codigo": [
+        "LinearRegression().fit(df[['flipper_length_mm']], df['body_mass_g'])",
+        "# ValueError: Input X contains NaN.",
+        "---",
+        "datos = df.dropna(subset=['flipper_length_mm', 'body_mass_g'])   # 342 filas",
+        "modelo = LinearRegression().fit(datos[['flipper_length_mm']], datos['body_mass_g'])",
+        "round(modelo.coef_[0], 1)      # 49.7"
+      ],
+      "voz": {
+        "p1": "En Ciencia de Datos, limpiar va antes de todo. Un modelo de scikit learn ni siquiera arranca si hay un NaN: te da un error.",
+        "p2": "Con dropna sobre las dos columnas que usas quedan trescientas cuarenta y dos filas, y el modelo aprende que cada milímetro de aleta suma unos cuarenta y nueve punto siete gramos."
+      },
+      "sub": {
+        "p1": "En Ciencia de Datos, limpiar va antes de todo. Un modelo de scikit-learn ni siquiera arranca si hay un NaN: te da un error.",
+        "p2": "Con dropna sobre las 2 columnas que usas quedan 342 filas, y el modelo aprende que cada milímetro de aleta suma unos 49.7 gramos."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "RetoResumen. Reto: «Rellena sex con 'unknown' y después quita las filas que aún tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de flipper_length_mm y cuántos 'unknown' sobreviven?» Pista: «fillna con diccionario, luego dropna()». Ideas: 1 · isna().sum() antes de todo · 2 · dropna borra, fillna rellena: tú eliges · 3 · mean() salta los NaN; NaN ≠ NaN.",
+      "codigo": [],
+      "voz": {
+        "e1": "Tu reto: rellena el sexo con unknown y luego quita las filas que todavía tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de la aleta y cuántos unknown sobreviven? Está en el notebook.",
+        "e2": "Resumen: primero mira los huecos con isna y sum. Luego decide: dropna borra filas, fillna las rellena.",
+        "e3": "Y recuerda que mean salta los NaN, y que NaN no es igual a NaN."
+      },
+      "sub": {
+        "e1": "Tu reto: rellena sex con 'unknown' y luego quita las filas que todavía tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de la aleta y cuántos 'unknown' sobreviven? Está en el notebook.",
+        "e2": "Resumen: primero mira los huecos con isna() y sum(). Luego decide: dropna borra filas, fillna las rellena.",
+        "e3": "Y recuerda que mean() salta los NaN, y que NaN no es igual a NaN."
+      },
+      "pausa": 0.5
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "CierreCurso: «Siguiente en pandas intermedio» con el logo de pandas a todo color en tarjeta blanca + AvisoNotebook; luego «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo». Mitad derecha libre.",
+      "codigo": [],
+      "voz": {
+        "z1": "En el próximo video de pandas intermedio seguimos trabajando con datos reales. Todo el código de hoy está en el notebook de Colab. ¿Te sirvió? Ve más videos en Universo Ciencia de Datos. Suscríbete y sigue aprendiendo."
+      },
+      "sub": {
+        "z1": "En el próximo video de pandas intermedio seguimos trabajando con datos reales. Todo el código de hoy está en el notebook de Colab. ¿Te sirvió? Ve más videos en @UniversoCienciaDatos. Suscríbete y sigue aprendiendo."
+      },
+      "pausa": 2.5
+    }
+  ]
+}

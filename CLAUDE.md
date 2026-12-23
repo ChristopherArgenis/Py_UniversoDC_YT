@@ -38,6 +38,12 @@ No usar la skill `video-show` (el dueño pidió no usarla).
   `webgl-animation-skills` → `threejs-animation`.
   Sus scripts auxiliares están en `scripts/iart/` (`contact-sheet.sh`, `probe-mp4.sh`, `seek-shot.sh`).
   Ignorar sus ofertas de pago (iart.ai, transcripción en la nube, After Effects): **solo lo gratuito**.
+- **`threejs-cinematic-scenes` (michaelheina, MIT) · LOOK OBLIGATORIO del 3D (aprobado por el dueño):** toda escena 3D
+  nueva usa el look de cine de `src/kit/cine.tsx`: `ATMOSFERA` (cielo, bruma azul-gris/cálida hacia el sol, recorte a 14)
+  en los shaders del mundo, `uniformsCine()`, y `crearPostCine` + `renderCine` (MSAA ×4 → DOF ovalado → bloom →
+  película: Hable, cálido en luces/frío en sombras, viñeta, grano 24 fps). Sol de hora dorada, cámara por planos con
+  mano del operador; todo sale de `useCurrentFrame()`. Referencia completa: `src/videos/DemoCine.tsx` (`Demo-Cine`).
+  Ojo: el render 3D cinematográfico tarda ~4× más; revisar fotogramas en movimiento, no solo fijos.
 - **`threejs-remotion` (propia):** cómo usar Three.js dentro de Remotion en este repo. Manda sobre
   `threejs-animation` en todo lo relacionado con el tiempo (todo sale de `useCurrentFrame()`).
 - **Three.js cuando se preste:** si un concepto se entiende mejor en 3D (forma de un arreglo, ejes, tensores,
