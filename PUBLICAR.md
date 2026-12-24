@@ -563,7 +563,7 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: `.dt.hour` sobre texto → AttributeError → `pd.to_datetime` en ≈0:11 → 18:00, 417 viajes; intro del logo después del gancho)
 **3D:** skyline de 24 torres (viajes por hora, alturas reales) con el look de cine
 **Video:** `out/I02-Tipos.mp4` (4:54, 1920×1080)
-**Miniatura:** pendiente de elegir: `Mini-I02-A` (¿MARZO O ABRIL? calendario 03/04) · `Mini-I02-B` (¿HORA PICO? reloj a las 6) · `Mini-I02-C` (¿TEXTO O FECHA? taxi)
+**Miniatura:** `Mini-I02-D` (pedida por el dueño: un solo ejemplo para los 3 temas · «1 COLUMNA, 3 LÍOS» · celda `str` con el primer viaje real → calendario SÁB 23 MARZO 2019 · 20:21; iconos 3D «pro»: cerámica, vidrio oscuro y metal). Opciones anteriores: A calendario, B reloj, C taxi.
 **Notebook:** Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i02-tipos/descripcion.txt`

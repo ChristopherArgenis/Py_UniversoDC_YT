@@ -5,7 +5,7 @@ import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
 import { LogoPandas } from "../kit/logos";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
-import { BalanzaIcono, CalendarioIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono, RelojIcono, TaxiIcono } from "../kit/iconos3d";
+import { BalanzaIcono, CalendarioIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono, RelojIcono, TaxiIcono, CalendarioPro, CeldaPro, FlechaPro } from "../kit/iconos3d";
 import anioN04 from "../datos/n04-anio.json";
 import ventasN05 from "../datos/n05-ventas.json";
 
@@ -971,5 +971,29 @@ export const MiniI02C: React.FC = () => (
       </Icono3D>
     </div>
     {LOGO_P05}
+  </FondoPandas>
+);
+
+// D · Un solo ejemplo para los 3 temas: el primer viaje del archivo (fila 0, real) llega como texto (str) y
+// pd.to_datetime lo vuelve fecha: sábado 23 de marzo de 2019, 20:21 (.dt.day_name() = 'Saturday', .dt.hour = 20).
+export const MiniI02D: React.FC = () => (
+  <FondoPandas>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 520px 220px at 880px 520px, #e7048833, transparent 70%)" }} />
+    <div style={{ position: "absolute", left: 66, top: 48, fontFamily: FONT, fontWeight: 900, fontSize: 96, lineHeight: 1.0, color: C.ink, ...CONTORNO }}>
+      1 COLUMNA,
+      <br />
+      <span style={{ color: C.yellow }}>3 LÍOS</span>
+    </div>
+    <div style={{ position: "absolute", left: 960, top: 46 }}>
+      <LogoPandas alto={230} />
+    </div>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 330px 34px at 820px 668px, #000c, transparent 75%), radial-gradient(ellipse 230px 26px at 365px 640px, #000b, transparent 75%)" }} />
+    <div style={{ position: "absolute", left: 0, top: 236, width: 1280, height: 470 }}>
+      <Icono3D ancho={1280} alto={470} pos={[0, 0.4, 11.5]} mira={[0, 0, 0]} fov={30}>
+        <CeldaPro pos={[-3.55, -0.45, 0]} esc={1.05} valor="2019-03-23 20:21:09" tipo="str" />
+        <FlechaPro pos={[-0.55, -0.45, 0.6]} esc={0.9} />
+        <CalendarioPro pos={[2.35, 0, 0]} esc={0.98} dia="SÁB" num="23" mes="MARZO 2019" hora="20:21" />
+      </Icono3D>
+    </div>
   </FondoPandas>
 );

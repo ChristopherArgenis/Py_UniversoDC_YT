@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { continueRender, delayRender } from "remotion";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
@@ -258,4 +259,205 @@ export const TaxiIcono: React.FC<{ pos?: [number, number, number]; esc?: number 
       ))}
     </group>
   );
+};
+
+// ---------------------------------------------------------------- Línea «pro» (cerámica, vidrio oscuro y metal)
+// Más sobria que el plástico de juguete: blanco cerámico satinado, vidrio oscuro con canto biselado, metal cepillado
+// dorado y texto nítido impreso en la superficie (textura de canvas, con perspectiva real).
+
+const ceramica = (color = "#f6f7fb") => new THREE.MeshPhysicalMaterial({ color, roughness: 0.38, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.35, sheen: 0.3 });
+const metal = (color = "#e3c27a") => new THREE.MeshPhysicalMaterial({ color, roughness: 0.22, metalness: 1, clearcoat: 0.4 });
+const esmalte = (color: string) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 });
+
+/** Textura con texto dibujado en canvas 2D (espera a que carguen las fuentes del video). */
+const useTexturaTexto = (w: number, h: number, dibujar: (c: CanvasRenderingContext2D) => void, clave: string) => {
+  const { advance } = useThree();
+  const tex = useMemo(() => {
+    const cv = document.createElement("canvas");
+    cv.width = w;
+    cv.height = h;
+    const t = new THREE.CanvasTexture(cv);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clave]);
+  const [handle] = React.useState(() => delayRender(`textura ${clave}`));
+  React.useEffect(() => {
+    document.fonts.ready.then(() => {
+      const c = (tex.image as HTMLCanvasElement).getContext("2d")!;
+      c.clearRect(0, 0, w, h);
+      dibujar(c);
+      tex.needsUpdate = true;
+      advance(performance.now());
+      requestAnimationFrame(() => {
+        advance(performance.now());
+        continueRender(handle);
+      });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tex]);
+  return tex;
+};
+
+/** Calendario de escritorio refinado: hoja cerámica con la fecha impresa, cabecera de esmalte y aros de metal. */
+export const CalendarioPro: React.FC<{
+  pos?: [number, number, number];
+  esc?: number;
+  rot?: [number, number, number];
+  dia: string;
+  num: string;
+  mes: string;
+  hora?: string;
+  color?: string;
+}> = ({ pos = [0, 0, 0], esc = 1, rot = [0.04, -0.32, 0], dia, num, mes, hora, color = "#e70488" }) => {
+  const hoja = useMemo(() => ceramica(), []);
+  const lomo = useMemo(() => esmalte("#150458"), []);
+  const cab = useMemo(() => { const m = esmalte(color); m.color.set(color).convertSRGBToLinear().lerp(new THREE.Color(color), 0.45); return m; }, [color]);
+  const aro = useMemo(() => metal(), []);
+  const W = 3.2;
+  const H = 3.7;
+  const tex = useTexturaTexto(
+    640,
+    560,
+    (c) => {
+      c.clearRect(0, 0, 640, 560);
+      c.textAlign = "center";
+      c.fillStyle = "#8a90b0";
+      c.font = "800 56px Poppins";
+      c.fillText(mes, 320, 88);
+      c.fillStyle = "#150458";
+      c.font = "900 270px Poppins";
+      c.fillText(num, 320, 340);
+      if (hora) {
+        c.fillStyle = color;
+        c.font = "700 74px 'JetBrains Mono'";
+        c.fillText(hora, 320, 470);
+      }
+    },
+    `cal-${dia}-${num}-${mes}-${hora}`
+  );
+  const texCab = useTexturaTexto(
+    640,
+    180,
+    (c) => {
+      c.clearRect(0, 0, 640, 180);
+      c.textAlign = "center";
+      c.fillStyle = "#ffffff";
+      c.font = "900 104px Poppins";
+      c.fillText(dia, 320, 128);
+    },
+    `cab-${dia}`
+  );
+  return (
+    <group position={pos} scale={esc} rotation={rot}>
+      {/* base trasera (lomo) un poco más grande, para que se vea el canto */}
+      <mesh geometry={caja(W + 0.12, H + 0.12, 0.3, 0.16)} material={lomo} position={[0, 0, -0.22]} />
+      <mesh geometry={caja(W, H, 0.22, 0.12)} material={hoja} />
+      <mesh geometry={caja(W, 0.95, 0.3, 0.12)} material={cab} position={[0, H / 2 - 0.47, 0.04]} />
+      {texCab && (
+        <mesh position={[0, H / 2 - 0.47, 0.2]}>
+          <planeGeometry args={[W * 0.9, (W * 0.9 * 180) / 640]} />
+          <meshBasicMaterial map={texCab} transparent toneMapped={false} />
+        </mesh>
+      )}
+      {tex && (
+        <mesh position={[0, -0.45, 0.115]}>
+          <planeGeometry args={[W * 0.92, (W * 0.92 * 560) / 640]} />
+          <meshBasicMaterial map={tex} transparent toneMapped={false} />
+        </mesh>
+      )}
+      {[-0.95, 0, 0.95].map((x) => (
+        <group key={x} position={[x, H / 2 + 0.02, 0.06]}>
+          <mesh material={aro} rotation={[0, Math.PI / 2, 0]}>
+            <torusGeometry args={[0.24, 0.055, 24, 64]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+/** Celda de datos de vidrio oscuro con un valor de texto impreso y su etiqueta de tipo. */
+export const CeldaPro: React.FC<{ pos?: [number, number, number]; esc?: number; rot?: [number, number, number]; valor: string; tipo: string; colorTipo?: string }> = ({
+  pos = [0, 0, 0],
+  esc = 1,
+  rot = [0.04, 0.32, 0],
+  valor,
+  tipo,
+  colorTipo = "#c792ea",
+}) => {
+  const vidrio = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#1b2350", roughness: 0.12, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.25 }), []);
+  const canto = useMemo(() => metal("#c9cfe8"), []);
+  const pill = useMemo(() => esmalte(colorTipo), [colorTipo]);
+  pill.color.convertSRGBToLinear();
+  const W = 3.9;
+  const H = 1.9;
+  const tex = useTexturaTexto(
+    1024,
+    300,
+    (c) => {
+      c.clearRect(0, 0, 1024, 300);
+      c.textAlign = "center";
+      c.fillStyle = "#b9d0ff";
+      c.font = "700 96px 'JetBrains Mono'";
+      const [a, b] = valor.split(" ");
+      c.fillText(`'${a}`, 512, 128);
+      c.fillText(`${b}'`, 512, 250);
+    },
+    `celda-${valor}`
+  );
+  const texT = useTexturaTexto(
+    300,
+    120,
+    (c) => {
+      c.clearRect(0, 0, 300, 120);
+      c.textAlign = "center";
+      c.fillStyle = "#1b0b2e";
+      c.font = "700 76px 'JetBrains Mono'";
+      c.fillText(tipo, 150, 88);
+    },
+    `tipo-${tipo}`
+  );
+  return (
+    <group position={pos} scale={esc} rotation={rot}>
+      <mesh geometry={caja(W + 0.1, H + 0.1, 0.24, 0.16)} material={canto} position={[0, 0, -0.06]} />
+      <mesh geometry={caja(W, H, 0.3, 0.14)} material={vidrio} />
+      {tex && (
+        <mesh position={[0, 0, 0.16]}>
+          <planeGeometry args={[W * 0.95, (W * 0.95 * 300) / 1024]} />
+          <meshBasicMaterial map={tex} transparent toneMapped={false} />
+        </mesh>
+      )}
+      <group position={[W / 2 - 0.55, H / 2 + 0.05, 0.22]}>
+        <mesh geometry={caja(1.05, 0.48, 0.18, 0.2)} material={pill} />
+        {texT && (
+          <mesh position={[0, 0, 0.1]}>
+            <planeGeometry args={[0.95, 0.38]} />
+            <meshBasicMaterial map={texT} transparent toneMapped={false} />
+          </mesh>
+        )}
+      </group>
+    </group>
+  );
+};
+
+/** Flecha gruesa de metal dorado (antes → después). */
+export const FlechaPro: React.FC<{ pos?: [number, number, number]; esc?: number }> = ({ pos = [0, 0, 0], esc = 1 }) => {
+  const geo = useMemo(() => {
+    const s = new THREE.Shape();
+    s.moveTo(-0.9, 0.22);
+    s.lineTo(0.2, 0.22);
+    s.lineTo(0.2, 0.55);
+    s.lineTo(0.95, 0);
+    s.lineTo(0.2, -0.55);
+    s.lineTo(0.2, -0.22);
+    s.lineTo(-0.9, -0.22);
+    s.closePath();
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 6 });
+    g.center();
+    return g;
+  }, []);
+  const mat = useMemo(() => metal("#ffd166"), []);
+  return <mesh geometry={geo} material={mat} position={pos} scale={esc} rotation={[0.1, -0.15, 0]} />;
 };
