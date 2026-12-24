@@ -14,6 +14,10 @@ import { Anotacion, TeclaEjecutar, TituloCinetico } from "../kit/estilo2";
 import { ATMOSFERA, cieloYMar, crearPostCine, renderCine, SOL_DORADO, uniformsCine } from "../kit/cine";
 import { C, FONT, MONO } from "../kit/theme";
 import guion from "../guiones/i02-tipos.json";
+import { IntroPandas } from "./IntroPandas";
+
+// Intro 3D del logo, justo después del gancho (regla del dueño: en todos los videos).
+const Intro: React.FC<EscenaProps> = () => <IntroPandas nivel="intermedio" />;
 
 // Pandas intermedio · Video 2 · Tipos, texto y fechas (Plantilla A, ESTILO 2, LEY de apertura: trampa → solución < 0:15).
 // Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC TLC, copia de seaborn-data). Salidas reales de pandas 3.0.5.
@@ -724,6 +728,7 @@ export const I02Tipos: React.FC = () => (
     guion={I02}
     escenas={{
       gancho: Gancho,
+      intro: Intro,
       tipos: Tipos,
       texto: Texto,
       fechas: Fechas,

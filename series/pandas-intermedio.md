@@ -44,7 +44,7 @@ Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con
 | (reto) | Reto y resumen | `fillna` sex + `dropna` → 342 filas, 200.9 mm, 9 «unknown» |
 
 ## Video 2 · Fixing Types, Strings, and Dates
-Guion: `src/guiones/i02-tipos.json` → `out/guiones/i02-tipos.md` (4:47 con la voz real).
+Guion: `src/guiones/i02-tipos.json` → `out/guiones/i02-tipos.md` (4:54 con la voz real, con la intro).
 Datos: `taxis.csv`, 6,433 viajes de taxi de NYC (marzo de 2019).
 
 | Contenido del dueño | Capítulo | Qué se ve |

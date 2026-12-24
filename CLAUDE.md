@@ -101,10 +101,13 @@ Numpy 1D termina con su formato actual. **En TODAS las series siguientes es obli
   el cuadro 0 y **la solución en pantalla a más tardar en el segundo 0:15**; la explicación detallada viene después.
 - Dónde va lo que se quita: el nombre de la serie vive en el título, la miniatura y la barra de capítulos; la respuesta
   del reto anterior va en el **comentario fijado** o, si hace falta, en una tarjeta breve **al final** (antes del cierre).
-- Las plantillas A, B y C de abajo se aplican **sin** las escenas `sello` y `recuerda` al inicio.
+- Las plantillas A, B y C de abajo se aplican **sin** las escenas `sello` y `recuerda` al inicio, y **con** la escena
+  `intro` justo después de `gancho`.
 - **Intro 3D del logo** (`Intro-Python`, `Intro-Pandas` en `src/videos/`, modelos con Sculta vía
-  `scripts/logo_python.py` y `scripts/logo_pandas.py`): va **justo después del gancho** (≈0:15–0:20), nunca al
-  inicio. Solo en el primer video de cada serie y en videos clave, no en todos.
+  `scripts/logo_python.py` y `scripts/logo_pandas.py`): va **justo después del gancho** (≈0:15–0:30), nunca al
+  inicio. **En TODOS los videos (regla del dueño, «le da clase»):** gancho que resuelve algo rápido → intro del logo
+  con el nombre de la serie (p. ej. `<IntroPandas nivel="intermedio" />`, escena `intro` de 7 s sin voz, `"limpia": true`)
+  → el resto del video.
   Logos oficiales sin alterar: pandas siempre en minúsculas y, a todo color, sobre fondo blanco (por eso su intro es clara).
 - **Logos SIEMPRE con sus colores originales (regla del dueño)**, en video, escenas 3D y miniaturas: nunca la versión
   blanca ni de un solo color. pandas = barras azules `#150458` + cuadro amarillo `#FFCA00` + cuadro magenta `#E70488`;

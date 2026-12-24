@@ -37,6 +37,14 @@
       }
     },
     {
+      "id": "intro",
+      "pantalla": "Intro-Pandas (7 s, sin voz) con el texto «Curso de pandas intermedio». La música baja durante la intro. (Regla del dueño: la intro va en todos los videos, después del gancho.)",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
       "id": "tipos",
       "capitulo": "Tipos de datos",
       "pantalla": "Celda 1: df.dtypes (5 columnas) con pickup str resaltada y Anotacion «texto, no fecha». Celda 2: color en category y la memoria antes/después; al lado, grande «53× menos memoria» (medido con pandas 3.0.5). Celda 3 (Ejemplo simplificado): to_numeric con errors='coerce'.",

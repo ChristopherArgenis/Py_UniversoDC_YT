@@ -8,14 +8,14 @@ Video 2 de Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes r
 
 Capítulos:
 00:00 ¿A qué hora?
-00:30 Tipos de datos
-01:14 Limpiar texto
-01:58 Convertir fechas
-02:40 Partes de la fecha
-03:18 Dónde se usa
-03:46 Plus: Ciencia de Datos
-04:06 Reto y resumen
-04:34 Cierre
+00:37 Tipos de datos
+01:21 Limpiar texto
+02:05 Convertir fechas
+02:47 Partes de la fecha
+03:25 Dónde se usa
+03:53 Plus: Ciencia de Datos
+04:13 Reto y resumen
+04:41 Cierre
 
 El código está en pantalla desde el inicio (00:00), y completo en el notebook.
 Reto: calcula la duración de cada viaje en minutos. ¿Cuántos viajes duraron más de una hora, cuánto duró el más largo y qué día de la semana fue? Escribe tus respuestas en los comentarios.
