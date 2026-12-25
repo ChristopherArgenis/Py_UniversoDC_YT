@@ -25,6 +25,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 |---|---|---|---|---|
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
 | 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | renderizado |
+| 4 | Filtrar, ordenar y crear columnas \| Pandas intermedio (propuesto) | filtrar datos pandas | `04-filtrar-ordenar-columnas.ipynb` | guion para aprobar |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
@@ -57,3 +58,20 @@ Datos: `taxis.csv`, 6,433 viajes de taxi de NYC (marzo de 2019).
 | (3 ejemplos) | Dónde se usa | Tienda (mes) · laboratorio (°C → número) · agenda (teléfonos) |
 | (plus) | Plus: Ciencia de Datos | Ingeniería de variables: `hora`, `dia`, `finde` |
 | (reto) | Reto y resumen | Duración en minutos: 50 viajes de más de 1 h · el más largo 107.7 min · martes |
+
+## Video 4 · Filtering, Sorting, and New Columns
+Guion: `src/guiones/i04-filtrar.json` → `out/guiones/i04-filtrar.md` (~5:48 estimado; con la voz real suele bajar).
+Datos: los mismos `taxis.csv` del video 2 (la TLC solo registra propinas pagadas con tarjeta).
+
+| Contenido del dueño | Capítulo | Qué se ve |
+|---|---|---|
+| (gancho) | ¿Más de 50 y más de 10? | `&` sin paréntesis → TypeError; con paréntesis → 81 viajes, antes de 0:15 |
+| (intro) | — | Intro 3D de pandas («Curso de pandas intermedio») |
+| 1. Combining Boolean Filters | Combinar filtros | `&` 81 · `\|` 231 · `~` 1,856 (se cuelan 44 sin dato) · `and` → ValueError |
+| 2. Filtering Lists and Ranges | Listas y rangos | `isin` 482 · `between(10, 20)` 2,062 · `~isin` 1,165 |
+| 3. Sorting Data with Pandas | Ordenar datos | `sort_values` (propina 33.20, distancia 0), dos columnas, `nlargest`; **3D:** 16 torres que se ordenan |
+| 4. Adding Calculated Columns | Columnas calculadas | `propina_pct`: tarjeta 23.8 % vs efectivo 0.0 %; `mph` mediana 10.0, máximo 4,834 (dato raro) |
+| 5. Recoding Values in Pandas | Recodificar valores | `map` (tarjeta/efectivo), `np.where` (sí 4,122), `pd.cut` (corto 1,696 · medio 3,726 · largo 960; 51 fuera) |
+| (3 ejemplos) | Dónde se usa | Tienda `isin` · laboratorio `between` · gastos `sort_values` |
+| (plus) | Plus: Ciencia de Datos | Preparar para un modelo: solo tarjeta + `propina_alta` (54 % son 1) |
+| (reto) | Reto y resumen | Tarjeta + Manhattan/Brooklyn + tarifa 10–20 → 1,407 viajes · 22.3 % · Times Sq/Theatre District |
