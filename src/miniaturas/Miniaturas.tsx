@@ -5,7 +5,7 @@ import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
 import { LogoPandas } from "../kit/logos";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
-import { BalanzaIcono, CalendarioIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono, RelojIcono, TaxiIcono, CalendarioPro, CeldaPro, FlechaPro } from "../kit/iconos3d";
+import { BalanzaIcono, CalendarioIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono, RelojIcono, TaxiIcono, CalendarioPro, CeldaPro, FlechaPro, EmbudoPro } from "../kit/iconos3d";
 import anioN04 from "../datos/n04-anio.json";
 import ventasN05 from "../datos/n05-ventas.json";
 
@@ -993,6 +993,29 @@ export const MiniI02D: React.FC = () => (
         <CeldaPro pos={[-3.55, -0.45, 0]} esc={1.05} valor="2019-03-23 20:21:09" tipo="str" />
         <FlechaPro pos={[-0.55, -0.45, 0.6]} esc={0.9} />
         <CalendarioPro pos={[2.35, 0, 0]} esc={0.98} dia="SÁB" num="23" mes="MARZO 2019" hora="20:21" />
+      </Icono3D>
+    </div>
+  </FondoPandas>
+);
+
+// ================================================================ Pandas intermedio · 4 · Filtrar, ordenar y crear columnas
+// Un solo ejemplo real (el gancho): de 6,433 viajes, el filtro tarifa > 50 y propina > 10 deja 81. Embudo 3D «pro».
+export const MiniI04: React.FC = () => (
+  <FondoPandas>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 260px 300px at 820px 470px, #3ddc8422, transparent 70%)" }} />
+    <div style={{ position: "absolute", left: 66, top: 70, fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1.02, color: C.ink, ...CONTORNO }}>
+      6,433
+      <br />
+      <span style={{ fontSize: 76 }}>VIAJES…</span>
+      <br />
+      <span style={{ color: C.green }}>SOLO 81</span>
+    </div>
+    <div style={{ position: "absolute", left: 960, top: 46 }}>
+      <LogoPandas alto={230} />
+    </div>
+    <div style={{ position: "absolute", left: 400, top: 150, width: 640, height: 570 }}>
+      <Icono3D ancho={640} alto={570} pos={[0, 0.6, 13]} mira={[0, -0.4, 0]} fov={32}>
+        <EmbudoPro pos={[0.2, 0.3, 0]} esc={0.95} entran={30} salen={3} />
       </Icono3D>
     </div>
   </FondoPandas>

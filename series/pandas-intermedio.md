@@ -10,7 +10,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 - **Formato:** 16:9, voz de Alex (`alex_nicola`), subtítulos, capítulos. Dura lo que tenga que durar.
 - **LEY de apertura:** sin saludo, sin sello, sin repaso; el primer segundo ya es el gancho; si es una trampa, la
   solución en pantalla antes de 0:15. El reto anterior se responde en el comentario fijado.
-- **Intro 3D de pandas** (`Intro-Pandas`, texto «Curso de pandas intermedio») tras el gancho del video 1 y en videos clave.
+- **Intro 3D de pandas** (`Intro-Pandas`, texto «Curso de pandas intermedio») tras el gancho, en todos los videos (regla del dueño).
 - **Marca:** «pandas» en minúsculas en narración y subtítulos; logo siempre a color (en escenas oscuras, en tarjeta blanca).
 - **3D:** con el look de cine (`src/kit/cine.tsx`), solo donde aporte.
 - **Títulos:** «Tema | Pandas intermedio», ≤ 60 caracteres, sin «en pandas». Acento de la serie: magenta `#e70488`.
@@ -25,7 +25,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 |---|---|---|---|---|
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
 | 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | renderizado |
-| 4 | Filtrar, ordenar y crear columnas \| Pandas intermedio (propuesto) | filtrar datos pandas | `04-filtrar-ordenar-columnas.ipynb` | guion para aprobar |
+| 4 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `04-filtrar-ordenar-columnas.ipynb` | renderizado |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
@@ -60,7 +60,7 @@ Datos: `taxis.csv`, 6,433 viajes de taxi de NYC (marzo de 2019).
 | (reto) | Reto y resumen | Duración en minutos: 50 viajes de más de 1 h · el más largo 107.7 min · martes |
 
 ## Video 4 · Filtering, Sorting, and New Columns
-Guion: `src/guiones/i04-filtrar.json` → `out/guiones/i04-filtrar.md` (~5:48 estimado; con la voz real suele bajar).
+Guion: `src/guiones/i04-filtrar.json` → `out/guiones/i04-filtrar.md` (4:59 con la voz real, con la intro).
 Datos: los mismos `taxis.csv` del video 2 (la TLC solo registra propinas pagadas con tarjeta).
 
 | Contenido del dueño | Capítulo | Qué se ve |

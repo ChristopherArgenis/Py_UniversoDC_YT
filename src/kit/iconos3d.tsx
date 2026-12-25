@@ -461,3 +461,34 @@ export const FlechaPro: React.FC<{ pos?: [number, number, number]; esc?: number 
   const mat = useMemo(() => metal("#ffd166"), []);
   return <mesh geometry={geo} material={mat} position={pos} scale={esc} rotation={[0.1, -0.15, 0]} />;
 };
+
+/** Embudo de vidrio oscuro con aro de metal: muchos cubos entran arriba y pocos salen (filtrar). */
+export const EmbudoPro: React.FC<{ pos?: [number, number, number]; esc?: number; entran?: number; salen?: number }> = ({ pos = [0, 0, 0], esc = 1, entran = 26, salen = 3 }) => {
+  const vidrio = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#1b2350", roughness: 0.1, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.3, side: THREE.DoubleSide }), []);
+  const aro = useMemo(() => metal(), []);
+  const cubo = useMemo(() => ceramica("#e9ecf8"), []);
+  const verde = useMemo(() => { const m = esmalte("#3ddc84"); m.color.convertSRGBToLinear(); m.emissive = new THREE.Color("#0b6b38"); m.emissiveIntensity = 0.8; return m; }, []);
+  const geo = useMemo(() => {
+    const p = [new THREE.Vector2(0.32, -2.2), new THREE.Vector2(0.32, -0.9), new THREE.Vector2(0.5, -0.6), new THREE.Vector2(2.3, 1.2), new THREE.Vector2(2.35, 1.3)];
+    return new THREE.LatheGeometry(p, 96);
+  }, []);
+  const gc = useMemo(() => caja(0.42, 0.42, 0.42, 0.08), []);
+  // cubos apilados en la boca (posiciones fijas, pseudoaleatorias)
+  const arriba = useMemo(() => Array.from({ length: entran }, (_, i) => {
+    const a = i * 2.399;
+    const r = 0.35 + 1.55 * Math.sqrt((i + 0.5) / entran);
+    return { p: [Math.cos(a) * r, 1.05 + (i % 3) * 0.32 + (r < 1 ? -0.25 : 0), Math.sin(a) * r * 0.75] as [number, number, number], rot: [i * 0.7, i * 1.3, i * 0.4] as [number, number, number] };
+  }), [entran]);
+  return (
+    <group position={pos} scale={esc} rotation={[0.28, 0.4, 0]}>
+      <mesh geometry={geo} material={vidrio} />
+      <mesh material={aro} position={[0, 1.3, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[2.35, 0.09, 24, 128]} />
+      </mesh>
+      {arriba.map((c, i) => <mesh key={i} geometry={gc} material={cubo} position={c.p} rotation={c.rot} />)}
+      {Array.from({ length: salen }, (_, i) => (
+        <mesh key={`s${i}`} geometry={gc} material={verde} position={[0.05 * (i % 2 ? 1 : -1), -2.65 - i * 0.62, 0]} rotation={[i * 0.5, i * 0.9, 0.2]} />
+      ))}
+    </group>
+  );
+};
