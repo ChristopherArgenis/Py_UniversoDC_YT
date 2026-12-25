@@ -1,8 +1,10 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
+import { ArrowDownWideNarrow, Columns3, Funnel, ListFilter, Replace } from "lucide-react";
+import { FondoNeon, FraseNeon, NEON, NodoCentral, NodoNeon, Orbita, Pildora, TextoGigante } from "../kit/miniNeon";
 import * as THREE from "three";
 import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
-import { LogoPandas } from "../kit/logos";
+import { LogoPandas, LogoPandasSvg } from "../kit/logos";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
 import { BalanzaIcono, CalendarioIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono, RelojIcono, TaxiIcono, CalendarioPro, CeldaPro, FlechaPro, EmbudoPro } from "../kit/iconos3d";
@@ -1019,4 +1021,39 @@ export const MiniI04: React.FC = () => (
       </Icono3D>
     </div>
   </FondoPandas>
+);
+
+// B · Estilo «neón» (referencia del dueño): los 5 temas del video como nodos en órbita alrededor del logo de pandas;
+// texto gigante «(&)» = la trampa del gancho; frase «¿por qué truena?»; dato real abajo.
+const CX4 = 905;
+const CY4 = 380;
+const R4 = 225;
+const NODOS_I04 = [
+  { ang: -90, color: NEON.cian, Icono: Funnel, etiqueta: "COMBINAR" },
+  { ang: -18, color: NEON.amarillo, Icono: ListFilter, etiqueta: "LISTAS Y RANGOS" },
+  { ang: 54, color: NEON.morado, Icono: ArrowDownWideNarrow, etiqueta: "ORDENAR", abajo: true },
+  { ang: 126, color: NEON.rojo, Icono: Replace, etiqueta: "RECODIFICAR", abajo: true },
+  { ang: 198, color: NEON.verde, Icono: Columns3, etiqueta: "COLUMNAS" },
+].map((n) => ({ ...n, x: CX4 + R4 * Math.cos((n.ang * Math.PI) / 180), y: CY4 + R4 * Math.sin((n.ang * Math.PI) / 180) }));
+
+export const MiniI04B: React.FC = () => (
+  <FondoNeon>
+    <div style={{ position: "absolute", left: 56, top: 40 }}>
+      <Pildora color={NEON.cian} size={30} brillo>PANDAS INTERMEDIO</Pildora>
+    </div>
+    <TextoGigante size={270} style={{ left: 50, top: 140 }}>(&amp;)</TextoGigante>
+    <FraseNeon size={84} style={{ left: 54, top: 448 }}>
+      ¿por qué
+      <br />
+      truena?
+    </FraseNeon>
+    <div style={{ position: "absolute", left: 60, top: 672, fontFamily: MONO_MINI, fontSize: 20, color: "#cfe9f5", opacity: 0.85 }}>6,433 viajes reales de taxi · NYC 2019</div>
+    <Orbita cx={CX4} cy={CY4} r={R4} nodos={NODOS_I04} />
+    {NODOS_I04.map((n) => (
+      <NodoNeon key={n.etiqueta} x={n.x} y={n.y} color={n.color} Icono={n.Icono} etiqueta={n.etiqueta} abajo={n.abajo} />
+    ))}
+    <NodoCentral x={CX4} y={CY4} d={168}>
+      <LogoPandasSvg alto={108} />
+    </NodoCentral>
+  </FondoNeon>
 );
