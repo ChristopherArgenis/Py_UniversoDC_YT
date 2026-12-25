@@ -5,7 +5,7 @@
   "serie": "Pandas intermedio",
   "plantilla": "A",
   "notebook": "Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#e70488",
@@ -119,14 +119,14 @@
       "codigo": [
         "df['propina_pct'] = df['tip'] / df['fare'] * 100",
         "df['propina_pct'].round(1).head(3)          # 30.7 · 0.0 · 31.5",
-        "df[df['payment'] == 'credit card']['propina_pct'].mean()   # 23.8",
-        "df[df['payment'] == 'cash']['propina_pct'].mean()          # 0.0",
+        "print(round(df[df['payment'] == 'credit card']['propina_pct'].mean(), 1))   # 23.8",
+        "print(round(df[df['payment'] == 'cash']['propina_pct'].mean(), 1))          # 0.0",
         "---",
         "df['pickup'] = pd.to_datetime(df['pickup'])",
         "df['dropoff'] = pd.to_datetime(df['dropoff'])",
         "df['minutos'] = (df['dropoff'] - df['pickup']).dt.total_seconds() / 60",
         "df['mph'] = df['distance'] / (df['minutos'] / 60)",
-        "df['mph'].median(), df['mph'].max()        # (10.0, 4834.3)"
+        "print(round(df['mph'].median(), 1), round(df['mph'].max(), 1))   # 10.0 4834.3"
       ],
       "voz": {
         "k1": "Una columna nueva se crea como una variable: df, corchetes con el nombre nuevo, igual a una cuenta. Propina entre tarifa, por cien: el porcentaje de propina de cada viaje, en toda la columna a la vez.",
@@ -169,7 +169,7 @@
       "pantalla": "3 tarjetas (Ejemplos simplificados): Industria · Tienda: ventas[ventas['categoria'].isin(['bebida', 'lácteo'])] → 4 productos. Ciencia · Laboratorio: temp.between(20, 30).sum() → 2 lecturas en rango. Día a día · Gastos: gastos.sort_values('monto', ascending=False) → renta primero.",
       "codigo": [
         "ventas[ventas['categoria'].isin(['bebida', 'lácteo'])]     # 4 productos",
-        "temp.between(20, 30).sum()                                 # 2",
+        "print(temp.between(20, 30).sum())                          # 2",
         "gastos.sort_values('monto', ascending=False)               # renta primero"
       ],
       "voz": {
@@ -190,7 +190,7 @@
       "codigo": [
         "t = df[df['payment'] == 'credit card'].copy()",
         "t['propina_alta'] = (t['propina_pct'] >= 25).astype(int)",
-        "t['propina_alta'].mean().round(3)     # 0.543  (2485 de 4577)"
+        "print(t['propina_alta'].mean().round(3))     # 0.543  (2485 de 4577)"
       ],
       "voz": {
         "p1": "En ciencia de datos, filtrar, crear columnas y recodificar es preparar los datos para un modelo. Primero filtras: solo tarjeta, porque en efectivo la propina no se registra.",
