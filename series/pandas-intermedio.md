@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** videos 1 y 2 en main, listos para subir · video 3 renderizado (miniatura B elegida), falta merge · video 4 en guion.
+**Estado:** videos 1 y 2 en main, listos para subir · video 3 renderizado (miniatura B elegida), falta merge · video 4 renderizado, falta merge.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -26,7 +26,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
 | 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | en main |
 | 3 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `03-filtrar-ordenar-columnas.ipynb` | renderizado |
-| 4 | Agrupar y tablas resumen \| Pandas intermedio (elegido) | groupby pandas | `04-agrupar-y-tablas-resumen.ipynb` | en producción |
+| 4 | Agrupar y tablas resumen \| Pandas intermedio (elegido) | groupby pandas | `04-agrupar-y-tablas-resumen.ipynb` | renderizado |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
@@ -78,7 +78,7 @@ Datos: los mismos `taxis.csv` del video 2 (la TLC solo registra propinas pagadas
 | (reto) | Reto y resumen | Tarjeta + Manhattan/Brooklyn + tarifa 10–20 → 1,407 viajes · 22.3 % · Times Sq/Theatre District |
 
 ## Video 4 · Grouping and Summary Tables
-Guion: `src/guiones/i04-agrupar.json` → `out/guiones/i04-agrupar.md` (~5:13 estimado; con la voz real suele bajar).
+Guion: `src/guiones/i04-agrupar.json` → `out/guiones/i04-agrupar.md` (4:43 con la voz real, con la intro).
 Datos: los mismos `taxis.csv` (6,407 viajes con distrito de origen).
 
 | Contenido del dueño | Capítulo | Qué se ve |

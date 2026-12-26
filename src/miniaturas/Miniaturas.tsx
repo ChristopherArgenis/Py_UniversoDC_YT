@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { ArrowDownWideNarrow, Columns3, Funnel, ListFilter, Replace } from "lucide-react";
+import { ArrowDownWideNarrow, Boxes, Columns3, Funnel, Hash, Layers3, ListFilter, Replace, Table2, Tags } from "lucide-react";
 import { FondoNeon, FraseNeon, NEON, NodoCentral, NodoNeon, Orbita, Pildora, TextoGigante } from "../kit/miniNeon";
 import * as THREE from "three";
 import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
@@ -1050,6 +1050,38 @@ export const MiniI03B: React.FC = () => (
     <div style={{ position: "absolute", left: 60, top: 672, fontFamily: MONO_MINI, fontSize: 20, color: "#cfe9f5", opacity: 0.85 }}>6,433 viajes reales de taxi · NYC 2019</div>
     <Orbita cx={CX3} cy={CY3} r={R3} nodos={NODOS_I03} />
     {NODOS_I03.map((n) => (
+      <NodoNeon key={n.etiqueta} x={n.x} y={n.y} color={n.color} Icono={n.Icono} etiqueta={n.etiqueta} abajo={n.abajo} />
+    ))}
+    <NodoCentral x={CX3} y={CY3} d={168}>
+      <LogoPandasSvg alto={108} />
+    </NodoCentral>
+  </FondoNeon>
+);
+
+// ================================================================ Pandas intermedio · 4 · Agrupar y tablas resumen (estilo neón)
+// Dato real del gancho: propina promedio por distrito, Queens 3.04 vs Bronx 0.15 (≈ 20 veces). Los 5 temas como nodos.
+const NODOS_I04 = [
+  { ang: -90, color: NEON.cian, Icono: Boxes, etiqueta: "AGRUPAR" },
+  { ang: -18, color: NEON.amarillo, Icono: Tags, etiqueta: "AGG CON NOMBRE" },
+  { ang: 54, color: NEON.morado, Icono: Layers3, etiqueta: "VARIAS COLUMNAS", abajo: true },
+  { ang: 126, color: NEON.rojo, Icono: Hash, etiqueta: "CONTAR", abajo: true },
+  { ang: 198, color: NEON.verde, Icono: Table2, etiqueta: "PIVOT TABLE" },
+].map((n) => ({ ...n, x: CX3 + R3 * Math.cos((n.ang * Math.PI) / 180), y: CY3 + R3 * Math.sin((n.ang * Math.PI) / 180) }));
+
+export const MiniI04: React.FC = () => (
+  <FondoNeon>
+    <div style={{ position: "absolute", left: 56, top: 40 }}>
+      <Pildora color={NEON.cian} size={30} brillo>PANDAS INTERMEDIO</Pildora>
+    </div>
+    <TextoGigante size={290} style={{ left: 44, top: 130 }}>×20</TextoGigante>
+    <FraseNeon size={78} style={{ left: 54, top: 452 }}>
+      ¿misma
+      <br />
+      ciudad?
+    </FraseNeon>
+    <div style={{ position: "absolute", left: 60, top: 672, fontFamily: MONO_MINI, fontSize: 20, color: "#cfe9f5", opacity: 0.85 }}>propina: Queens 3.04 vs Bronx 0.15 · NYC 2019</div>
+    <Orbita cx={CX3} cy={CY3} r={R3} nodos={NODOS_I04} />
+    {NODOS_I04.map((n) => (
       <NodoNeon key={n.etiqueta} x={n.x} y={n.y} color={n.color} Icono={n.Icono} etiqueta={n.etiqueta} abajo={n.abajo} />
     ))}
     <NodoCentral x={CX3} y={CY3} d={168}>

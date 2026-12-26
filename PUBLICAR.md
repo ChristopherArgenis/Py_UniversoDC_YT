@@ -649,3 +649,50 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #filtrardatos
 **Comentario fijado:** 🚕 Reto: viajes con tarjeta, desde Manhattan o Brooklyn y con tarifa entre 10 y 20 dólares. ¿Cuántos son, cuál es su porcentaje de propina promedio y de qué zona salió el que dejó el mayor porcentaje? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: 50 viajes de más de 1 hora · el más largo duró 107.7 min · fue en martes.)
 **Solución (para responder comentarios):** 1,407 viajes · 22.3 % · Times Sq/Theatre District
+
+## Pandas intermedio · 04 · Agrupar y tablas resumen
+**Título (elegido por el dueño):** Agrupar y tablas resumen | Pandas intermedio
+**Alternativas:** groupby y tablas dinámicas | Pandas intermedio · Agrupa datos y crea tablas resumen | Pandas intermedio
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: groupby().mean() con texto → TypeError → ['tip'] → Queens 3.04 · Bronx 0.15 en ≈0:10; intro del logo después del gancho)
+**3D:** dividir → aplicar → combinar con el look de cine (641 cubos = 6,407 viajes → 4 montones → 4 torres de propina promedio)
+**Video:** `out/I04-Agrupar.mp4` (4:43, 1920×1080)
+**Miniatura:** `Mini-I04` (estilo neón: «×20» + «¿misma ciudad?» + 5 nodos de temas alrededor del logo de pandas)
+**Notebook:** Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
+**Descripción:** `videos/i04-agrupar/descripcion.txt`
+
+**Descripción:**
+> Aprende a agrupar datos y crear tablas resumen con pandas: groupby, agg con nombre, agrupar por varias columnas, size vs count, nunique, value_counts y tablas dinámicas con pivot_table.
+> ¿Por qué truena groupby().mean()? La solución aparece en los primeros 15 segundos.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb
+>
+> Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York ves en 3D cómo funciona agrupar (dividir, aplicar, combinar), armas un resumen por distrito con columnas que tú nombras, agrupas por dos columnas, cuentas por grupo sin confundir size con count y construyes tablas dinámicas con totales. Descubres por qué en Queens la propina promedio es 20 veces la del Bronx. Plus: transform para comparar cada fila con su grupo. Todo con pandas 3.
+>
+> Capítulos:
+> 00:00 ¿Dónde dejan más propina?
+> 00:34 Entender la agrupación
+> 01:10 Resúmenes con nombre
+> 01:39 Varias columnas
+> 02:10 Contar por grupo
+> 02:43 Tablas dinámicas
+> 03:21 Dónde se usa
+> 03:37 Plus: Ciencia de Datos
+> 04:00 Reto y resumen
+> 04:31 Cierre
+>
+> El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+> Reto: quédate con los viajes pagados con tarjeta y agrupa por color de taxi y distrito de origen, con viajes y propina promedio. ¿Qué combinación deja más propina, de cuánto es y cuántos viajes tiene? Escribe tus respuestas en los comentarios.
+>
+> Video anterior: Filtrar, ordenar y crear columnas | Pandas intermedio.
+>
+> Fuentes: viajes de taxi de Nueva York, marzo de 2019 (NYC Taxi and Limousine Commission, datos abiertos), copia pública de seaborn-data. En estos datos solo se registran las propinas pagadas con tarjeta. Documentación oficial de pandas (pandas.pydata.org). Tienda, laboratorio y gastos: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca. Iconos: Lucide (licencia ISC).
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #groupby
+
+**#:** #python #pandas #cienciadedatos #groupby
+**Comentario fijado:** 🚕 Reto: solo viajes con tarjeta, agrupados por color de taxi y distrito de origen. ¿Qué combinación deja más propina, de cuánto es y cuántos viajes tiene? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: 1,407 viajes · 22.3 % · Times Sq/Theatre District.)
+**Solución (para responder comentarios):** taxi amarillo desde Queens · 7.51 dólares · 242 viajes
