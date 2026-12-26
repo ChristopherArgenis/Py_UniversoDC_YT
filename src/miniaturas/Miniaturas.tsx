@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { ArrowDownWideNarrow, Boxes, Columns3, Funnel, Hash, Layers3, ListFilter, Replace, Table2, Tags } from "lucide-react";
+import { ArrowDownWideNarrow, Binary, Boxes, Calculator, CalendarDays, Clock, Columns3, Copy, Funnel, Hash, Layers3, ListFilter, PaintBucket, Replace, Search, Table2, Tags, Trash2, Type } from "lucide-react";
+import { ArbolTemas, ChipSerie, FondoTabla, FraseMarcador, PI, PieDato, TextoCalco } from "../kit/miniPandas";
 import { FondoNeon, FraseNeon, NEON, NodoCentral, NodoNeon, Orbita, Pildora, TextoGigante } from "../kit/miniNeon";
 import * as THREE from "three";
 import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
@@ -1088,4 +1089,81 @@ export const MiniI04: React.FC = () => (
       <LogoPandasSvg alto={108} />
     </NodoCentral>
   </FondoNeon>
+);
+
+// ================================================================ PANDAS INTERMEDIO · identidad propia (no la de Big Data)
+// Fondo de hoja de cálculo índigo con horizonte magenta, texto «calcomanía» amarillo→magenta, frase sobre marcador,
+// fichas cuadradas en árbol colgando del logo. Un dato real del gancho de cada video.
+
+export const MiniPI01: React.FC = () => (
+  <FondoTabla semilla={1}>
+    <ChipSerie />
+    <TextoCalco size={250} style={{ left: 46, top: 132 }}>NaN</TextoCalco>
+    <FraseMarcador lineas={["¿dos", "promedios?"]} size={66} style={{ left: 60, top: 430 }} />
+    <PieDato>masa de 344 pingüinos: 4201.8 vs 4177.3 · Palmer Penguins</PieDato>
+    <ArbolTemas
+      fichas={[
+        { color: PI.amarillo, Icono: Search, etiqueta: "BUSCAR" },
+        { color: PI.magenta, Icono: Trash2, etiqueta: "DROPNA" },
+        { color: PI.blanco, Icono: PaintBucket, etiqueta: "FILLNA" },
+        { color: PI.lila, Icono: Copy, etiqueta: "DUPLICADOS" },
+        { color: PI.rosa, Icono: Calculator, etiqueta: "CÁLCULOS" },
+      ]}
+    />
+  </FondoTabla>
+);
+
+export const MiniPI02: React.FC = () => (
+  <FondoTabla semilla={2}>
+    <ChipSerie />
+    <TextoCalco size={210} style={{ left: 46, top: 150 }}>18:00</TextoCalco>
+    <FraseMarcador lineas={["¿texto", "o fecha?"]} size={66} style={{ left: 60, top: 430 }} />
+    <PieDato>la hora con más viajes de taxi: 417 de 6,433 · NYC 2019</PieDato>
+    <ArbolTemas
+      x0={690}
+      x1={1140}
+      fichas={[
+        { color: PI.amarillo, Icono: Binary, etiqueta: "TIPOS" },
+        { color: PI.magenta, Icono: Type, etiqueta: "TEXTO" },
+        { color: PI.blanco, Icono: CalendarDays, etiqueta: "FECHAS" },
+        { color: PI.lila, Icono: Clock, etiqueta: "HORA Y DÍA" },
+      ]}
+    />
+  </FondoTabla>
+);
+
+export const MiniPI03: React.FC = () => (
+  <FondoTabla semilla={3}>
+    <ChipSerie />
+    <TextoCalco size={250} style={{ left: 40, top: 136 }}>(&amp;)</TextoCalco>
+    <FraseMarcador lineas={["¿por qué", "truena?"]} size={66} style={{ left: 60, top: 430 }} />
+    <PieDato>tarifa &gt; 50 y propina &gt; 10 · 6,433 viajes de taxi · NYC 2019</PieDato>
+    <ArbolTemas
+      fichas={[
+        { color: PI.amarillo, Icono: Funnel, etiqueta: "COMBINAR" },
+        { color: PI.magenta, Icono: ListFilter, etiqueta: "LISTAS" },
+        { color: PI.blanco, Icono: ArrowDownWideNarrow, etiqueta: "ORDENAR" },
+        { color: PI.lila, Icono: Columns3, etiqueta: "COLUMNAS" },
+        { color: PI.rosa, Icono: Replace, etiqueta: "RECODIFICAR" },
+      ]}
+    />
+  </FondoTabla>
+);
+
+export const MiniPI04: React.FC = () => (
+  <FondoTabla semilla={5}>
+    <ChipSerie />
+    <TextoCalco size={260} style={{ left: 40, top: 130 }}>×20</TextoCalco>
+    <FraseMarcador lineas={["¿misma", "ciudad?"]} size={66} style={{ left: 60, top: 430 }} />
+    <PieDato>propina promedio: Queens 3.04 vs Bronx 0.15 · NYC 2019</PieDato>
+    <ArbolTemas
+      fichas={[
+        { color: PI.amarillo, Icono: Boxes, etiqueta: "AGRUPAR" },
+        { color: PI.magenta, Icono: Tags, etiqueta: "AGG" },
+        { color: PI.blanco, Icono: Layers3, etiqueta: "VARIAS" },
+        { color: PI.lila, Icono: Hash, etiqueta: "CONTAR" },
+        { color: PI.rosa, Icono: Table2, etiqueta: "PIVOT" },
+      ]}
+    />
+  </FondoTabla>
 );
