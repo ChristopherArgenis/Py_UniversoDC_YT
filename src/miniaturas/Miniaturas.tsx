@@ -1,11 +1,13 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
+import { ArrowDownWideNarrow, Columns3, Funnel, ListFilter, Replace } from "lucide-react";
+import { FondoNeon, FraseNeon, NEON, NodoCentral, NodoNeon, Orbita, Pildora, TextoGigante } from "../kit/miniNeon";
 import * as THREE from "three";
 import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
-import { LogoPandas } from "../kit/logos";
+import { LogoPandas, LogoPandasSvg } from "../kit/logos";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
-import { BalanzaIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono } from "../kit/iconos3d";
+import { BalanzaIcono, CalendarioIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono, RelojIcono, TaxiIcono, CalendarioPro, CeldaPro, FlechaPro, EmbudoPro } from "../kit/iconos3d";
 import anioN04 from "../datos/n04-anio.json";
 import ventasN05 from "../datos/n05-ventas.json";
 
@@ -927,4 +929,131 @@ export const MiniI01C: React.FC = () => (
     </div>
     {LOGO_P05}
   </FondoPandas>
+);
+
+// ================================================================ Pandas intermedio · 2 · Tipos, texto y fechas
+// Reglas del Asistente: 2–4 palabras, logo a color en tarjeta blanca, 1 icono 3D. Cifras reales (pandas 3.0.5, taxis de NYC).
+
+// A · La trampa del día y el mes: '03/04/2019' → 4 de marzo o, con dayfirst=True, 3 de abril.
+export const MiniI02A: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿MARZO" b="O ABRIL?" />
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[0, 0.3, 11]} mira={[0, 0, 0]}>
+        <CalendarioIcono esc={1.25} />
+      </Icono3D>
+    </div>
+    <div style={{ position: "absolute", left: 20, top: 230, width: 860, height: 490, display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 70, boxSizing: "border-box" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 92, color: "#150458", letterSpacing: -2 }}>03/04</div>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// B · La hora pico: 18:00, 417 viajes (el máximo de las 24 horas).
+export const MiniI02B: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿HORA" b="PICO?" />
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[0, 0.2, 11]} mira={[0, 0, 0]}>
+        <RelojIcono esc={1.25} hora={18} />
+      </Icono3D>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// C · Los datos: un taxi de NYC; la fecha llega como texto.
+export const MiniI02C: React.FC = () => (
+  <FondoPandas>
+    <TITULO_P05 a="¿TEXTO" b="O FECHA?" />
+    <div style={ICONO_I01}>
+      <Icono3D ancho={860} alto={490} pos={[0, 1.4, 12]} mira={[0, 0.4, 0]}>
+        <TaxiIcono esc={1.3} />
+      </Icono3D>
+    </div>
+    {LOGO_P05}
+  </FondoPandas>
+);
+
+// D · Un solo ejemplo para los 3 temas: el primer viaje del archivo (fila 0, real) llega como texto (str) y
+// pd.to_datetime lo vuelve fecha: sábado 23 de marzo de 2019, 20:21 (.dt.day_name() = 'Saturday', .dt.hour = 20).
+export const MiniI02D: React.FC = () => (
+  <FondoPandas>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 520px 220px at 880px 520px, #e7048833, transparent 70%)" }} />
+    <div style={{ position: "absolute", left: 66, top: 48, fontFamily: FONT, fontWeight: 900, fontSize: 96, lineHeight: 1.0, color: C.ink, ...CONTORNO }}>
+      1 COLUMNA,
+      <br />
+      <span style={{ color: C.yellow }}>3 LÍOS</span>
+    </div>
+    <div style={{ position: "absolute", left: 960, top: 46 }}>
+      <LogoPandas alto={230} />
+    </div>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 330px 34px at 820px 668px, #000c, transparent 75%), radial-gradient(ellipse 230px 26px at 365px 640px, #000b, transparent 75%)" }} />
+    <div style={{ position: "absolute", left: 0, top: 236, width: 1280, height: 470 }}>
+      <Icono3D ancho={1280} alto={470} pos={[0, 0.4, 11.5]} mira={[0, 0, 0]} fov={30}>
+        <CeldaPro pos={[-3.55, -0.45, 0]} esc={1.05} valor="2019-03-23 20:21:09" tipo="str" />
+        <FlechaPro pos={[-0.55, -0.45, 0.6]} esc={0.9} />
+        <CalendarioPro pos={[2.35, 0, 0]} esc={0.98} dia="SÁB" num="23" mes="MARZO 2019" hora="20:21" />
+      </Icono3D>
+    </div>
+  </FondoPandas>
+);
+
+// ================================================================ Pandas intermedio · 4 · Filtrar, ordenar y crear columnas
+// Un solo ejemplo real (el gancho): de 6,433 viajes, el filtro tarifa > 50 y propina > 10 deja 81. Embudo 3D «pro».
+export const MiniI04: React.FC = () => (
+  <FondoPandas>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse 260px 300px at 820px 470px, #3ddc8422, transparent 70%)" }} />
+    <div style={{ position: "absolute", left: 66, top: 70, fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1.02, color: C.ink, ...CONTORNO }}>
+      6,433
+      <br />
+      <span style={{ fontSize: 76 }}>VIAJES…</span>
+      <br />
+      <span style={{ color: C.green }}>SOLO 81</span>
+    </div>
+    <div style={{ position: "absolute", left: 960, top: 46 }}>
+      <LogoPandas alto={230} />
+    </div>
+    <div style={{ position: "absolute", left: 400, top: 150, width: 640, height: 570 }}>
+      <Icono3D ancho={640} alto={570} pos={[0, 0.6, 13]} mira={[0, -0.4, 0]} fov={32}>
+        <EmbudoPro pos={[0.2, 0.3, 0]} esc={0.95} entran={30} salen={3} />
+      </Icono3D>
+    </div>
+  </FondoPandas>
+);
+
+// B · Estilo «neón» (referencia del dueño): los 5 temas del video como nodos en órbita alrededor del logo de pandas;
+// texto gigante «(&)» = la trampa del gancho; frase «¿por qué truena?»; dato real abajo.
+const CX4 = 905;
+const CY4 = 380;
+const R4 = 225;
+const NODOS_I04 = [
+  { ang: -90, color: NEON.cian, Icono: Funnel, etiqueta: "COMBINAR" },
+  { ang: -18, color: NEON.amarillo, Icono: ListFilter, etiqueta: "LISTAS Y RANGOS" },
+  { ang: 54, color: NEON.morado, Icono: ArrowDownWideNarrow, etiqueta: "ORDENAR", abajo: true },
+  { ang: 126, color: NEON.rojo, Icono: Replace, etiqueta: "RECODIFICAR", abajo: true },
+  { ang: 198, color: NEON.verde, Icono: Columns3, etiqueta: "COLUMNAS" },
+].map((n) => ({ ...n, x: CX4 + R4 * Math.cos((n.ang * Math.PI) / 180), y: CY4 + R4 * Math.sin((n.ang * Math.PI) / 180) }));
+
+export const MiniI04B: React.FC = () => (
+  <FondoNeon>
+    <div style={{ position: "absolute", left: 56, top: 40 }}>
+      <Pildora color={NEON.cian} size={30} brillo>PANDAS INTERMEDIO</Pildora>
+    </div>
+    <TextoGigante size={270} style={{ left: 50, top: 140 }}>(&amp;)</TextoGigante>
+    <FraseNeon size={84} style={{ left: 54, top: 448 }}>
+      ¿por qué
+      <br />
+      truena?
+    </FraseNeon>
+    <div style={{ position: "absolute", left: 60, top: 672, fontFamily: MONO_MINI, fontSize: 20, color: "#cfe9f5", opacity: 0.85 }}>6,433 viajes reales de taxi · NYC 2019</div>
+    <Orbita cx={CX4} cy={CY4} r={R4} nodos={NODOS_I04} />
+    {NODOS_I04.map((n) => (
+      <NodoNeon key={n.etiqueta} x={n.x} y={n.y} color={n.color} Icono={n.Icono} etiqueta={n.etiqueta} abajo={n.abajo} />
+    ))}
+    <NodoCentral x={CX4} y={CY4} d={168}>
+      <LogoPandasSvg alto={108} />
+    </NodoCentral>
+  </FondoNeon>
 );

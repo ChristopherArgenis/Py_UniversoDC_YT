@@ -1,0 +1,237 @@
+{
+  "_nota": "Pandas intermedio · Video 4 (numeración del dueño). ESTILO 2 (rejilla, karaoke, foco/anotación, Shift+Enter, sin contadores). LEY de apertura: gancho = trampa real (& sin paréntesis → TypeError) y la solución en pantalla antes de 0:15 → 81 viajes. Intro 3D de pandas justo después del gancho (regla: en todos los videos). Plantilla A con los 5 subtemas del dueño en orden. Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC Taxi & Limousine Commission, copia pública de seaborn-data, taxis.csv, 6,433 viajes); la TLC solo registra propinas pagadas con tarjeta. Escena 3D con el look de cine: 16 torres que se ordenan (propinas reales). Salidas verificadas con pandas 3.0.5. Reto: 1407 · 22.3 · Times Sq/Theatre District.",
+  "id": "i04-filtrar",
+  "titulo": "Filtrar, ordenar y crear columnas | Pandas intermedio",
+  "serie": "Pandas intermedio",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb",
+  "aprobado": true,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "estilo": 2,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Más de 50 y más de 10?",
+      "pantalla": "Cuadro 0: celda con df[df['fare'] > 50 & df['tip'] > 10] → TypeError en morado; al lado, grande «¿?» morado y «tarifa > 50 y propina > 10». En g2 (≈0:10) entra la celda corregida con paréntesis (vivo + Shift+Enter) y al lado, grande en verde: «81 viajes». Anotación: «( ) en cada condición». g3: chips de los 5 temas. Fuente abajo: NYC TLC 2019 (copia de seaborn-data).",
+      "codigo": [
+        "df[df['fare'] > 50 & df['tip'] > 10]",
+        "# TypeError: Cannot perform 'rand_' with a dtyped [float64] array and scalar of type [bool]",
+        "---",
+        "len(df[(df['fare'] > 50) & (df['tip'] > 10)])",
+        "# 81"
+      ],
+      "voz": {
+        "g1": "¿Cuántos viajes en taxi pagaron más de cincuenta dólares de tarifa y además dejaron más de diez de propina? Lo escribimos con un ampersand, y pandas truena.",
+        "g2": "El filtro está bien; faltan paréntesis. Python resuelve el ampersand antes que las comparaciones. Pon cada condición entre paréntesis, y ahora sí: ochenta y un viajes.",
+        "g3": "Hoy vas a combinar filtros, filtrar con listas y rangos, ordenar, crear columnas nuevas y recodificar valores."
+      },
+      "sub": {
+        "g1": "¿Cuántos viajes en taxi pagaron más de 50 dólares de tarifa y además dejaron más de 10 de propina? Lo escribimos con &, y pandas truena.",
+        "g2": "El filtro está bien; faltan paréntesis. Python resuelve el & antes que las comparaciones. Pon cada condición entre paréntesis, y ahora sí: 81 viajes.",
+        "g3": "Hoy vas a combinar filtros, filtrar con listas y rangos, ordenar, crear columnas nuevas y recodificar valores."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro-Pandas (7 s, sin voz) con el texto «Curso de pandas intermedio». La música baja durante la intro.",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
+      "id": "combinar",
+      "capitulo": "Combinar filtros",
+      "pantalla": "Título cinético «Combina filtros con & | ~» (clave: «&»). Celda 1 (foco por línea): las condiciones guardadas en variables y los tres operadores; al lado, en columna, «& y → 81», «| o → 231», «~ no → 1,856». Anotación en la línea de ~: «¡incluye 44 sin dato!». c3: chip morado «and / or → ValueError» y una tarjeta «efectivo 1,812 + sin dato 44 = 1,856».",
+      "codigo": [
+        "caro = df['fare'] > 50",
+        "propina = df['tip'] > 10",
+        "len(df[caro & propina])      # y  → 81",
+        "len(df[caro | propina])      # o  → 231",
+        "len(df[~(df['payment'] == 'credit card')])   # no → 1856",
+        "# df[caro and propina] → ValueError: The truth value of a Series is ambiguous"
+      ],
+      "voz": {
+        "c1": "Para leerlo mejor, guarda cada condición en una variable: caro, tarifa mayor que cincuenta; propina, propina mayor que diez. El ampersand pide que se cumplan las dos: ochenta y un viajes.",
+        "c2": "La barra vertical es o: basta con que se cumpla una, y son doscientos treinta y uno. La virgulilla niega: lo que no se pagó con tarjeta da mil ochocientos cincuenta y seis.",
+        "c3": "Ojo: en efectivo hay mil ochocientos doce. Los otros cuarenta y cuatro son pagos sin dato, y la negación también se los lleva. Y no uses and ni or con palabras: con una columna, pandas no sabe qué responder."
+      },
+      "sub": {
+        "c1": "Para leerlo mejor, guarda cada condición en una variable: caro, tarifa mayor que 50; propina, propina mayor que 10. El & pide que se cumplan las dos: 81 viajes.",
+        "c2": "La barra vertical | es «o»: basta con que se cumpla una, y son 231. La virgulilla ~ niega: lo que no se pagó con tarjeta da 1,856.",
+        "c3": "Ojo: en efectivo hay 1,812. Los otros 44 son pagos sin dato, y la negación también se los lleva. Y no uses and ni or con palabras: con una columna, pandas no sabe qué responder."
+      }
+    },
+    {
+      "id": "listas",
+      "capitulo": "Listas y rangos",
+      "pantalla": "Título cinético «Listas con isin, rangos con between». Celda con 3 líneas (foco por línea); al lado, grande, el número de filas de cada una: 482 · 2,062 · 1,165. Anotación en isin: «una lista en vez de muchas |». En l2, chip «10 ≤ fare ≤ 20 (incluye los extremos)». En l3, chip «incluye 26 sin distrito».",
+      "codigo": [
+        "df[df['pickup_borough'].isin(['Brooklyn', 'Bronx'])]    # 482 filas",
+        "df[df['fare'].between(10, 20)]                          # 2062 filas",
+        "df[~df['pickup_borough'].isin(['Manhattan'])]           # 1165 filas"
+      ],
+      "voz": {
+        "l1": "Si quieres varios valores, no encadenes barras. Usa punto isin con una lista: los viajes que salen de Brooklyn o del Bronx son cuatrocientos ochenta y dos.",
+        "l2": "Para un rango, punto between: tarifas entre diez y veinte dólares, con los dos extremos incluidos. Son dos mil sesenta y dos.",
+        "l3": "Y se combinan con lo anterior: la virgulilla con isin te da los que no salen de Manhattan. Son mil ciento sesenta y cinco, y ahí también entran los veintiséis sin distrito."
+      },
+      "sub": {
+        "l1": "Si quieres varios valores, no encadenes barras. Usa .isin() con una lista: los viajes que salen de Brooklyn o del Bronx son 482.",
+        "l2": "Para un rango, .between(): tarifas entre 10 y 20 dólares, con los dos extremos incluidos. Son 2,062.",
+        "l3": "Y se combinan con lo anterior: ~ con .isin() te da los que no salen de Manhattan. Son 1,165, y ahí también entran los 26 sin distrito."
+      }
+    },
+    {
+      "id": "ordenar",
+      "capitulo": "Ordenar datos",
+      "pantalla": "o1: celda sort_values con la salida (3 filas, índice 622, 4218, 2387); anotación en el índice: «cada fila conserva su número»; chip morado en la fila 622: «distance 0.00: dato raro». o2: Three.js con el look de cine: 16 torres de cristal (altura = propina real de los primeros 16 viajes con tarjeta) que se deslizan y quedan en orden de mayor a menor; texto «mismas filas, otro orden». o3: celda con sort_values de dos columnas (salida: Bronx 81.86, 71.20, 60.52) y nlargest; AvisoNotebook al final no (va en recodificar).",
+      "codigo": [
+        "df.sort_values('tip', ascending=False)[['fare', 'tip', 'distance']].head(3)",
+        "#        fare    tip  distance",
+        "# 622   120.00  33.20      0.00",
+        "# 4218   75.50  23.19     26.92",
+        "# 2387   69.06  20.80      1.80",
+        "---",
+        "df.sort_values(['pickup_borough', 'fare'], ascending=[True, False])",
+        "#   Bronx 81.86 · Bronx 71.20 · Bronx 60.52 …",
+        "df.nlargest(3, 'tip')     # el mismo top 3, en una línea"
+      ],
+      "voz": {
+        "o1": "Para ordenar, punto sort values. Con ascending igual a False va de mayor a menor: la propina más alta fue de treinta y tres dólares con veinte. Y ordenar destapa lo raro: ese viaje tiene distancia cero.",
+        "o2": "Así se ve ordenar: las mismas filas en otro orden. Nada se borra, nada cambia de valor, y cada fila se lleva su índice.",
+        "o3": "También puedes ordenar por dos columnas: el distrito de la A a la Z y, dentro de cada uno, la tarifa de mayor a menor. Y para un top tres, n largest lo hace en una línea."
+      },
+      "sub": {
+        "o1": "Para ordenar, .sort_values(). Con ascending=False va de mayor a menor: la propina más alta fue de 33.20 dólares. Y ordenar destapa lo raro: ese viaje tiene distancia 0.",
+        "o2": "Así se ve ordenar: las mismas filas en otro orden. Nada se borra, nada cambia de valor, y cada fila se lleva su índice.",
+        "o3": "También puedes ordenar por dos columnas: el distrito de la A a la Z y, dentro de cada uno, la tarifa de mayor a menor. Y para un top 3, .nlargest() lo hace en una línea."
+      }
+    },
+    {
+      "id": "calculadas",
+      "capitulo": "Columnas calculadas",
+      "pantalla": "k1: celda que crea propina_pct (foco en la línea de la cuenta); anotación «toda la columna a la vez»; salida 30.7, 0.0, 31.5. k2: al lado, dos resultados grandes: «tarjeta 23.8 %» en verde y «efectivo 0.0 %» en morado con nota «la TLC no registra propinas en efectivo». k3: celda con minutos y mph; salida mediana 10.0 y máximo 4834.3; el máximo en morado con anotación «dividir entre casi 0».",
+      "codigo": [
+        "df['propina_pct'] = df['tip'] / df['fare'] * 100",
+        "df['propina_pct'].round(1).head(3)          # 30.7 · 0.0 · 31.5",
+        "print(round(df[df['payment'] == 'credit card']['propina_pct'].mean(), 1))   # 23.8",
+        "print(round(df[df['payment'] == 'cash']['propina_pct'].mean(), 1))          # 0.0",
+        "---",
+        "df['pickup'] = pd.to_datetime(df['pickup'])",
+        "df['dropoff'] = pd.to_datetime(df['dropoff'])",
+        "df['minutos'] = (df['dropoff'] - df['pickup']).dt.total_seconds() / 60",
+        "df['mph'] = df['distance'] / (df['minutos'] / 60)",
+        "print(round(df['mph'].median(), 1), round(df['mph'].max(), 1))   # 10.0 4834.3"
+      ],
+      "voz": {
+        "k1": "Una columna nueva se crea como una variable: df, corchetes con el nombre nuevo, igual a una cuenta. Propina entre tarifa, por cien: el porcentaje de propina de cada viaje, en toda la columna a la vez.",
+        "k2": "Con tarjeta, la propina promedio es de veintitrés punto ocho por ciento. En efectivo sale cero, y no es que nadie deje propina: estos datos solo registran la que se paga con tarjeta.",
+        "k3": "Con las fechas del video anterior sacas los minutos y la velocidad. La mediana es de diez millas por hora, pero el máximo dice cuatro mil ochocientas treinta y cuatro. Revisa siempre una columna nueva: dividir entre casi cero inventa valores."
+      },
+      "sub": {
+        "k1": "Una columna nueva se crea como una variable: df['nombre'] = una cuenta. Propina entre tarifa, por 100: el porcentaje de propina de cada viaje, en toda la columna a la vez.",
+        "k2": "Con tarjeta, la propina promedio es de 23.8 %. En efectivo sale 0, y no es que nadie deje propina: estos datos solo registran la que se paga con tarjeta.",
+        "k3": "Con las fechas del video anterior sacas los minutos y la velocidad. La mediana es de 10 millas por hora, pero el máximo dice 4,834. Revisa siempre una columna nueva: dividir entre casi 0 inventa valores."
+      }
+    },
+    {
+      "id": "recodificar",
+      "capitulo": "Recodificar valores",
+      "pantalla": "e1: celda con map (foco en el diccionario); salida tarjeta 4577 · efectivo 1812 · NaN 44; anotación «lo que no está en el diccionario → NaN». e2: línea np.where; al lado «sí 4,122 · no 2,311». e3: línea pd.cut; al lado, una regla horizontal con los cortes 0 | 1 | 5 | 40 y los tramos corto 1,696 · medio 3,726 · largo 960; chip morado «51 con distancia 0 quedan fuera». Al final, AvisoNotebook.",
+      "codigo": [
+        "import numpy as np",
+        "df['pago'] = df['payment'].map({'credit card': 'tarjeta', 'cash': 'efectivo'})",
+        "df['con_propina'] = np.where(df['tip'] > 0, 'sí', 'no')",
+        "df['tramo'] = pd.cut(df['distance'], bins=[0, 1, 5, 40],",
+        "                     labels=['corto', 'medio', 'largo'])",
+        "df['tramo'].value_counts()",
+        "# medio 3726 · corto 1696 · largo 960   (51 con distancia 0 quedan en NaN)"
+      ],
+      "voz": {
+        "e1": "Recodificar es cambiar unos valores por otros. Con punto map y un diccionario, credit card pasa a tarjeta y cash a efectivo. Lo que no está en el diccionario queda vacío.",
+        "e2": "Con n p punto where decides con una condición: si la propina es mayor que cero, sí; si no, no. Cuatro mil ciento veintidós viajes dejaron propina registrada.",
+        "e3": "Y pd punto cut convierte números en categorías: hasta una milla es corto, hasta cinco es medio, y más es largo. Los cincuenta y un viajes con distancia cero quedan fuera, porque el primer tramo no incluye el cero."
+      },
+      "sub": {
+        "e1": "Recodificar es cambiar unos valores por otros. Con .map() y un diccionario, 'credit card' pasa a 'tarjeta' y 'cash' a 'efectivo'. Lo que no está en el diccionario queda vacío.",
+        "e2": "Con np.where() decides con una condición: si la propina es mayor que 0, «sí»; si no, «no». 4,122 viajes dejaron propina registrada.",
+        "e3": "Y pd.cut() convierte números en categorías: hasta 1 milla es corto, hasta 5 es medio, y más es largo. Los 51 viajes con distancia 0 quedan fuera, porque el primer tramo no incluye el 0."
+      }
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "3 tarjetas (Ejemplos simplificados): Industria · Tienda: ventas[ventas['categoria'].isin(['bebida', 'lácteo'])] → 4 productos. Ciencia · Laboratorio: temp.between(20, 30).sum() → 2 lecturas en rango. Día a día · Gastos: gastos.sort_values('monto', ascending=False) → renta primero.",
+      "codigo": [
+        "ventas[ventas['categoria'].isin(['bebida', 'lácteo'])]     # 4 productos",
+        "print(temp.between(20, 30).sum())                          # 2",
+        "gastos.sort_values('monto', ascending=False)               # renta primero"
+      ],
+      "voz": {
+        "x1": "En una tienda, isin filtra varias categorías a la vez.",
+        "x2": "En un laboratorio, between te dice qué lecturas cayeron en el rango normal.",
+        "x3": "Y en tus gastos, sort values te muestra primero el más grande."
+      },
+      "sub": {
+        "x1": "En una tienda, .isin() filtra varias categorías a la vez.",
+        "x2": "En un laboratorio, .between() te dice qué lecturas cayeron en el rango normal.",
+        "x3": "Y en tus gastos, .sort_values() te muestra primero el más grande."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos: dos pasos de preparación para un modelo. p1: celda que filtra solo tarjeta (anotación «en efectivo la propina no se registra»). p2: línea que crea propina_alta (1 si propina_pct ≥ 25) y su promedio 0.543; al lado, grande «54 % son 1» y chip «la columna que el modelo va a predecir».",
+      "codigo": [
+        "t = df[df['payment'] == 'credit card'].copy()",
+        "t['propina_alta'] = (t['propina_pct'] >= 25).astype(int)",
+        "print(t['propina_alta'].mean().round(3))     # 0.543  (2485 de 4577)"
+      ],
+      "voz": {
+        "p1": "En ciencia de datos, filtrar, crear columnas y recodificar es preparar los datos para un modelo. Primero filtras: solo tarjeta, porque en efectivo la propina no se registra.",
+        "p2": "Luego creas lo que el modelo va a predecir: propina alta, uno si dejó veinticinco por ciento o más. El cincuenta y cuatro por ciento de los viajes son unos."
+      },
+      "sub": {
+        "p1": "En ciencia de datos, filtrar, crear columnas y recodificar es preparar los datos para un modelo. Primero filtras: solo tarjeta, porque en efectivo la propina no se registra.",
+        "p2": "Luego creas lo que el modelo va a predecir: propina_alta, 1 si dejó 25 % o más. El 54 % de los viajes son 1."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "RetoResumen: reto (viajes con tarjeta, que salen de Manhattan o Brooklyn y con tarifa entre 10 y 20: 1) ¿cuántos son? 2) promedio de propina_pct (1 decimal) 3) ¿de qué zona salió el de mayor porcentaje?) y 3 ideas: & | ~ con paréntesis · isin y between · sort_values, map, where y cut.",
+      "codigo": [
+        "# Reto: tarjeta + (Manhattan o Brooklyn) + tarifa entre 10 y 20",
+        "# 1) ¿Cuántos viajes?  2) ¿Promedio de propina_pct?  3) ¿Zona del mayor porcentaje?",
+        "# Solución (oculta en el notebook): 1407 · 22.3 · Times Sq/Theatre District"
+      ],
+      "voz": {
+        "r1": "Tu reto: quédate con los viajes pagados con tarjeta, que salieron de Manhattan o Brooklyn, con tarifa entre diez y veinte. ¿Cuántos son? ¿Cuál es su porcentaje de propina promedio? ¿Y de qué zona salió el que dejó el mayor porcentaje? Escribe tus respuestas en los comentarios.",
+        "r2": "Resumen: combina filtros con ampersand, barra y virgulilla, siempre con paréntesis. Isin y between filtran listas y rangos.",
+        "r3": "Sort values ordena sin borrar nada, y con map, where y cut creas columnas nuevas a partir de las que ya tienes."
+      },
+      "sub": {
+        "r1": "Tu reto: quédate con los viajes pagados con tarjeta, que salieron de Manhattan o Brooklyn, con tarifa entre 10 y 20. ¿Cuántos son? ¿Cuál es su porcentaje de propina promedio? ¿Y de qué zona salió el que dejó el mayor porcentaje? Escribe tus respuestas en los comentarios.",
+        "r2": "Resumen: combina filtros con &, | y ~, siempre con paréntesis. .isin() y .between() filtran listas y rangos.",
+        "r3": ".sort_values() ordena sin borrar nada, y con .map(), np.where() y pd.cut() creas columnas nuevas a partir de las que ya tienes."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "CierreCurso: logo de pandas (tarjeta blanca) + «SIGUIENTE · Pandas intermedio» + AvisoNotebook; luego Cierre del canal (mitad derecha libre).",
+      "codigo": [],
+      "voz": {
+        "z1": "Ya sabes filtrar, ordenar y crear columnas nuevas. En el próximo video de pandas intermedio seguimos con datos reales. Todo el código está en el notebook de Colab; el link está en la descripción."
+      },
+      "sub": {
+        "z1": "Ya sabes filtrar, ordenar y crear columnas nuevas. En el próximo video de pandas intermedio seguimos con datos reales. Todo el código está en el notebook de Colab; el link está en la descripción."
+      }
+    }
+  ]
+}

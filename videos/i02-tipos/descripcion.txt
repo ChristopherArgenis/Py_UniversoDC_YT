@@ -1,0 +1,29 @@
+Aprende a corregir tipos de datos, limpiar texto y convertir fechas en pandas: astype, to_numeric, el accesor str, to_datetime y cómo sacar la hora, el día y el mes con dt.
+¿Por qué pandas truena al pedir la hora de una fecha? La solución aparece en los primeros 15 segundos.
+
+📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb
+
+Video 2 de Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York descubres que las fechas llegaron como texto, conviertes una columna a category para usar 53 veces menos memoria, rescatas números sucios con to_numeric y errors coerce, buscas los viajes a los aeropuertos con str.contains y limpias texto con strip y title. Después conviertes las fechas, calculas cuánto dura cada viaje, evitas la trampa del día y el mes con dayfirst y descubres a qué hora y qué día se piden más taxis. Plus: ingeniería de variables para un modelo. Todo con pandas 3.
+
+Capítulos:
+00:00 ¿A qué hora?
+00:37 Tipos de datos
+01:21 Limpiar texto
+02:05 Convertir fechas
+02:47 Partes de la fecha
+03:25 Dónde se usa
+03:53 Plus: Ciencia de Datos
+04:13 Reto y resumen
+04:41 Cierre
+
+El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+Reto: calcula la duración de cada viaje en minutos. ¿Cuántos viajes duraron más de una hora, cuánto duró el más largo y qué día de la semana fue? Escribe tus respuestas en los comentarios.
+
+Video anterior: Datos faltantes y duplicados | Pandas intermedio.
+
+Fuentes: viajes de taxi de Nueva York, marzo de 2019 (NYC Taxi and Limousine Commission, datos abiertos), copia pública de seaborn-data. Documentación oficial de pandas (pandas.pydata.org). Números sucios, texto de Manhattan, tienda, laboratorio y agenda: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+
+Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+
+#python #pandas #cienciadedatos #limpiezadedatos

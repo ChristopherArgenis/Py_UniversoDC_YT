@@ -1,0 +1,225 @@
+{
+  "_nota": "Pandas intermedio · Video 2. ESTILO 2 (rejilla, karaoke, foco/anotación, Shift+Enter, sin contadores). LEY de apertura: gancho = trampa real (.dt sobre texto → AttributeError) y la solución con pd.to_datetime en pantalla antes de 0:15. Sin intro del logo (no es el primer video). Plantilla A con los 4 subtemas del dueño en orden. Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC Taxi & Limousine Commission, copia pública de seaborn-data, taxis.csv, 6,433 viajes). Escena 3D con el look de cine: 24 torres de viajes por hora. Salidas verificadas con pandas 3.0.5. Reto: 50 · 107.7 · Tuesday.",
+  "id": "i02-tipos",
+  "titulo": "Tipos, texto y fechas | Pandas intermedio",
+  "serie": "Pandas intermedio",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb",
+  "aprobado": true,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "estilo": 2,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿A qué hora?",
+      "pantalla": "Cuadro 0: celda con df = pd.read_csv('taxis.csv') y df['pickup'].dt.hour → AttributeError en morado. En g2 (≈0:12) entra la celda de la solución con pd.to_datetime y la salida 18; al lado, grande: «18:00 · 417 viajes». Fuente abajo: NYC TLC 2019 (copia de seaborn-data).",
+      "codigo": [
+        "df = pd.read_csv('taxis.csv')",
+        "df['pickup'].dt.hour",
+        "# AttributeError: Can only use .dt accessor with datetimelike values",
+        "---",
+        "df['pickup'] = pd.to_datetime(df['pickup'])",
+        "df['pickup'].dt.hour.value_counts().idxmax()",
+        "# 18   (417 viajes)"
+      ],
+      "voz": {
+        "g1": "¿A qué hora se piden más taxis en Nueva York? Tenemos seis mil cuatrocientos treinta y tres viajes reales. Le pedimos la hora con punto d t punto hour, y pandas truena.",
+        "g2": "El problema: pickup parece fecha, pero es texto. Una línea lo arregla: pd punto to datetime. Ahora sí: la hora con más viajes es las seis de la tarde, con cuatrocientos diecisiete.",
+        "g3": "Hoy vas a corregir tipos de datos, limpiar texto y convertir fechas, para sacarles la hora, el día y el mes."
+      },
+      "sub": {
+        "g1": "¿A qué hora se piden más taxis en Nueva York? Tenemos 6,433 viajes reales. Le pedimos la hora con .dt.hour, y pandas truena.",
+        "g2": "El problema: pickup parece fecha, pero es texto. Una línea lo arregla: pd.to_datetime(). Ahora sí: la hora con más viajes es las 18:00, con 417.",
+        "g3": "Hoy vas a corregir tipos de datos, limpiar texto y convertir fechas, para sacarles la hora, el día y el mes."
+      }
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro-Pandas (7 s, sin voz) con el texto «Curso de pandas intermedio». La música baja durante la intro. (Regla del dueño: la intro va en todos los videos, después del gancho.)",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
+      "id": "tipos",
+      "capitulo": "Tipos de datos",
+      "pantalla": "Celda 1: df.dtypes (5 columnas) con pickup str resaltada y Anotacion «texto, no fecha». Celda 2: color en category y la memoria antes/después; al lado, grande «53× menos memoria» (medido con pandas 3.0.5). Celda 3 (Ejemplo simplificado): to_numeric con errors='coerce'.",
+      "codigo": [
+        "df[['pickup', 'passengers', 'fare', 'color']].dtypes",
+        "# pickup str · passengers int64 · fare float64 · color str",
+        "---",
+        "df['color'].memory_usage(deep=True)                      # 352965",
+        "df['color'].astype('category').memory_usage(deep=True)   # 6674",
+        "---",
+        "s = pd.Series(['12.5', '8', 'N/A', '1,200'])     # Ejemplo simplificado",
+        "pd.to_numeric(s, errors='coerce')                    # [12.5, 8.0, NaN, NaN]",
+        "pd.to_numeric(s.str.replace(',', ''), errors='coerce')  # [12.5, 8.0, NaN, 1200.0]"
+      ],
+      "voz": {
+        "t1": "Primero, mira los tipos con punto dtypes. Los números salen como int sesenta y cuatro y float sesenta y cuatro. Pero pickup sale como str: texto. Para pandas, esa fecha vale lo mismo que un nombre.",
+        "t2": "Con punto astype cambias el tipo. color solo tiene dos valores, yellow y green. Como category, pasa de trescientos cincuenta y dos mil bytes a seis mil seiscientos: cincuenta y tres veces menos memoria.",
+        "t3": "¿Y si los números llegan como texto sucio? astype float truena con N A. Mejor usa pd punto to numeric con errors igual a coerce: lo que no se puede convertir queda como NaN. Y si el número trae coma, quítala antes con str punto replace."
+      },
+      "sub": {
+        "t1": "Primero, mira los tipos con .dtypes. Los números salen como int64 y float64. Pero pickup sale como str: texto. Para pandas, esa fecha vale lo mismo que un nombre.",
+        "t2": "Con .astype() cambias el tipo. color solo tiene 2 valores, yellow y green. Como category, pasa de 352,965 bytes a 6,674: 53 veces menos memoria.",
+        "t3": "¿Y si los números llegan como texto sucio? .astype(float) truena con 'N/A'. Mejor usa pd.to_numeric() con errors='coerce': lo que no se puede convertir queda como NaN. Y si el número trae coma, quítala antes con .str.replace()."
+      }
+    },
+    {
+      "id": "texto",
+      "capitulo": "Limpiar texto",
+      "pantalla": "Celda 1: str.contains('Airport', na=False).sum() → 297 con foco en .str y Anotacion «toda la columna, sin ciclos»; chips JFK 151 · LaGuardia 146. Celda 2: contains('airport') → 0 y case=False → 297. Celda 3 (Ejemplo simplificado): value_counts de 4 versiones de Manhattan → strip + title → Manhattan 3, Queens 1.",
+      "codigo": [
+        "df['pickup_zone'].str.contains('Airport', na=False).sum()   # 297",
+        "# JFK Airport 151 · LaGuardia Airport 146",
+        "---",
+        "df['pickup_zone'].str.contains('airport', na=False).sum()               # 0",
+        "df['pickup_zone'].str.contains('airport', case=False, na=False).sum()   # 297",
+        "---",
+        "m = pd.Series([' Manhattan', 'manhattan ', 'MANHATTAN', 'Queens'])   # Ejemplo simplificado",
+        "m.value_counts()                         # 4 valores distintos",
+        "m.str.strip().str.title().value_counts()   # Manhattan 3 · Queens 1"
+      ],
+      "voz": {
+        "s1": "Para el texto, pandas tiene punto str: aplica una operación de texto a toda la columna, sin ciclos. Con punto str punto contains buscas una palabra: doscientos noventa y siete viajes salieron de un aeropuerto.",
+        "s2": "El na igual a False es porque veintiséis zonas están vacías: así cuentan como no. Y ojo, contains distingue mayúsculas: airport con minúscula da cero. Con case igual a False, deja de importar.",
+        "s3": "El texto sucio se ve así: espacios de más y mayúsculas mezcladas. Para pandas son cuatro valores distintos. Con str punto strip quitas los espacios, con str punto title igualas las mayúsculas, y quedan Manhattan tres y Queens uno."
+      },
+      "sub": {
+        "s1": "Para el texto, pandas tiene .str: aplica una operación de texto a toda la columna, sin ciclos. Con .str.contains() buscas una palabra: 297 viajes salieron de un aeropuerto.",
+        "s2": "El na=False es porque 26 zonas están vacías: así cuentan como no. Y ojo, contains distingue mayúsculas: 'airport' con minúscula da 0. Con case=False, deja de importar.",
+        "s3": "El texto sucio se ve así: espacios de más y mayúsculas mezcladas. Para pandas son 4 valores distintos. Con .str.strip() quitas los espacios, con .str.title() igualas las mayúsculas, y quedan Manhattan 3 y Queens 1."
+      }
+    },
+    {
+      "id": "fechas",
+      "capitulo": "Convertir fechas",
+      "pantalla": "Celda 1: to_datetime de pickup y dropoff, la resta y duracion.iloc[0] → 0 days 00:06:15; al lado los dtypes cambian de str a datetime64[us]. Celda 2: minutos y su promedio 14.3; grande «14.3 min». Celda 3 (Ejemplo simplificado): '03/04/2019' sin y con dayfirst=True (4 de marzo vs 3 de abril) y errors='coerce' → NaT.",
+      "codigo": [
+        "df['pickup'] = pd.to_datetime(df['pickup'])",
+        "df['dropoff'] = pd.to_datetime(df['dropoff'])",
+        "duracion = df['dropoff'] - df['pickup']",
+        "duracion.iloc[0]          # 0 days 00:06:15",
+        "---",
+        "minutos = duracion.dt.total_seconds() / 60",
+        "round(minutos.mean(), 1)   # 14.3",
+        "---",
+        "pd.to_datetime('03/04/2019')                  # 2019-03-04  (4 de marzo)",
+        "pd.to_datetime('03/04/2019', dayfirst=True)   # 2019-04-03  (3 de abril)",
+        "pd.to_datetime(pd.Series(['2019-03-01', 'mañana']), errors='coerce')   # 2019-03-01 · NaT"
+      ],
+      "voz": {
+        "f1": "Ahora las fechas. pd punto to datetime convierte el texto en fechas de verdad, de tipo datetime sesenta y cuatro. Y con fechas ya puedes restar: dropoff menos pickup es la duración. El primer viaje duró seis minutos con quince segundos.",
+        "f2": "Con punto d t punto total seconds, entre sesenta, la pasas a minutos. En promedio, un viaje en taxi duró catorce punto tres minutos.",
+        "f3": "Cuidado con el día y el mes. Tres barra cuatro barra dos mil diecinueve, para pandas es el cuatro de marzo, porque lee primero el mes. Si tus datos ponen primero el día, usa dayfirst igual a True: tres de abril. Y con errors igual a coerce, lo que no es fecha queda como NaT."
+      },
+      "sub": {
+        "f1": "Ahora las fechas. pd.to_datetime() convierte el texto en fechas de verdad, de tipo datetime64. Y con fechas ya puedes restar: dropoff - pickup es la duración. El primer viaje duró 6 minutos con 15 segundos.",
+        "f2": "Con .dt.total_seconds() / 60 la pasas a minutos. En promedio, un viaje en taxi duró 14.3 minutos.",
+        "f3": "Cuidado con el día y el mes. '03/04/2019', para pandas es el 4 de marzo, porque lee primero el mes. Si tus datos ponen primero el día, usa dayfirst=True: 3 de abril. Y con errors='coerce', lo que no es fecha queda como NaT."
+      }
+    },
+    {
+      "id": "partes",
+      "capitulo": "Partes de la fecha",
+      "pantalla": "Celda 1: .dt.hour.head(3) → 20 16 17 y .dt.day_name().head(3) → Saturday Monday Wednesday, con foco en .dt. q2: ESCENA 3D con el look de cine: 24 torres (una por hora, alturas reales: 205, 110, 101, 67, 57, 51, 142, … 417 a las 18 h) como un skyline al atardecer; la cámara recorre de la madrugada a la torre de las 18 h, que brilla. Celda 2: day_name().value_counts().head(3) → Friday 1115 · Saturday 1046 · Wednesday 966 y el % de fin de semana 29.8. Al final, AvisoNotebook.",
+      "codigo": [
+        "df['pickup'].dt.hour.head(3)         # 20 · 16 · 17",
+        "df['pickup'].dt.day_name().head(3)   # Saturday · Monday · Wednesday",
+        "---",
+        "df['pickup'].dt.day_name().value_counts().head(3)",
+        "# Friday 1115 · Saturday 1046 · Wednesday 966",
+        "round((df['pickup'].dt.dayofweek >= 5).mean() * 100, 1)   # 29.8"
+      ],
+      "voz": {
+        "q1": "Con la fecha convertida, punto d t te da sus partes: punto hour, la hora. Punto day name, el día de la semana. Punto month, el mes. El primer viaje fue un sábado a las ocho de la noche.",
+        "q2": "Así se ven los viajes por hora. De madrugada casi nadie: a las cinco de la mañana, el mínimo, cincuenta y uno. Y la torre más alta, a las seis de la tarde.",
+        "q3": "Por día, el viernes gana con mil ciento quince viajes. Y punto dayofweek cuenta desde lunes igual a cero: el fin de semana es cinco o más, casi tres de cada diez viajes. Todo este código está en el notebook de Colab; el link está en la descripción."
+      },
+      "sub": {
+        "q1": "Con la fecha convertida, .dt te da sus partes: .hour, la hora. .day_name(), el día de la semana. .month, el mes. El primer viaje fue un sábado a las 20:00.",
+        "q2": "Así se ven los viajes por hora. De madrugada casi nadie: a las 5:00, el mínimo, 51. Y la torre más alta, a las 18:00.",
+        "q3": "Por día, el viernes gana con 1,115 viajes. Y .dayofweek cuenta desde lunes = 0: el fin de semana es 5 o más, casi 3 de cada 10 viajes. Todo este código está en el notebook de Colab; el link está en la descripción."
+      }
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "3 Tarjetas (Ejemplos simplificados): Tienda (fechas de venta → mes con más ventas: febrero, 2), Laboratorio (lecturas '21.5 °C' → número, promedio 21.5), Agenda (teléfonos '555-010-2030' → '5550102030').",
+      "codigo": [
+        "pd.to_datetime(ventas['fecha']).dt.month.value_counts()   # 2: 2 · 1: 1",
+        "lecturas.str.replace(' °C', '').astype(float).mean()      # 21.5",
+        "telefonos.str.replace('-', '')                             # 5550102030"
+      ],
+      "voz": {
+        "x1": "En una tienda, las fechas de venta llegan como texto. Las conviertes, sacas el mes, y ves cuándo se vende más.",
+        "x2": "En un laboratorio, el sensor guarda veintiuno punto cinco grados como texto, con su unidad. Quitas la unidad, conviertes a número y ya puedes promediar.",
+        "x3": "Y en tu agenda, los teléfonos vienen con guiones. Con str punto replace los dejas todos iguales, para comparar y buscar repetidos."
+      },
+      "sub": {
+        "x1": "En una tienda, las fechas de venta llegan como texto. Las conviertes, sacas el mes, y ves cuándo se vende más.",
+        "x2": "En un laboratorio, el sensor guarda '21.5 °C' como texto, con su unidad. Quitas la unidad, conviertes a número y ya puedes promediar.",
+        "x3": "Y en tu agenda, los teléfonos vienen con guiones. Con .str.replace() los dejas todos iguales, para comparar y buscar repetidos."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos. Fase p1: chip «texto → el modelo no lo entiende». Fase p2: celda que crea hora, dia y finde con .dt y muestra las 3 primeras filas.",
+      "codigo": [
+        "df['hora'] = df['pickup'].dt.hour",
+        "df['dia'] = df['pickup'].dt.dayofweek",
+        "df['finde'] = df['dia'] >= 5",
+        "df[['pickup', 'hora', 'dia', 'finde']].head(3)",
+        "#   2019-03-23 20:21:09  20  5   True",
+        "#   2019-03-04 16:11:55  16  0  False",
+        "#   2019-03-27 17:53:01  17  2  False"
+      ],
+      "voz": {
+        "p1": "En ciencia de datos, este paso prepara los datos para un modelo. Un modelo no entiende una fecha escrita como texto. Pero sí entiende números.",
+        "p2": "Por eso se crean columnas nuevas a partir de la fecha: la hora, el día de la semana y si es fin de semana. Se llama ingeniería de variables, y empieza con punto d t."
+      },
+      "sub": {
+        "p1": "En ciencia de datos, este paso prepara los datos para un modelo. Un modelo no entiende una fecha escrita como texto. Pero sí entiende números.",
+        "p2": "Por eso se crean columnas nuevas a partir de la fecha: la hora, el día de la semana y si es fin de semana. Se llama ingeniería de variables, y empieza con .dt."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "RetoResumen: reto (convierte dropoff, duración en minutos: 1) ¿cuántos viajes duran más de 60 minutos? 2) ¿cuánto duró el más largo? (1 decimal) 3) ¿qué día de la semana fue?) y 3 ideas: astype / to_numeric · .str limpia toda la columna · to_datetime + .dt.",
+      "codigo": [
+        "# Reto: duración en minutos de cada viaje",
+        "# 1) ¿Cuántos duran más de 60 min?   2) ¿Cuánto duró el más largo?   3) ¿Qué día fue?",
+        "# Solución (oculta en el notebook): 50 · 107.7 · Tuesday"
+      ],
+      "voz": {
+        "r1": "Tu reto: convierte dropoff a fecha y calcula la duración de cada viaje en minutos. ¿Cuántos viajes duraron más de una hora? ¿Cuánto duró el más largo? ¿Y qué día de la semana fue? Escribe tus respuestas en los comentarios.",
+        "r2": "Resumen: con astype y to numeric corriges los tipos, y punto str limpia el texto de toda la columna.",
+        "r3": "Y con to datetime, las fechas dejan de ser texto: punto d t te da la hora, el día y el mes."
+      },
+      "sub": {
+        "r1": "Tu reto: convierte dropoff a fecha y calcula la duración de cada viaje en minutos. ¿Cuántos viajes duraron más de una hora? ¿Cuánto duró el más largo? ¿Y qué día de la semana fue? Escribe tus respuestas en los comentarios.",
+        "r2": "Resumen: con .astype() y pd.to_numeric() corriges los tipos, y .str limpia el texto de toda la columna.",
+        "r3": "Y con pd.to_datetime(), las fechas dejan de ser texto: .dt te da la hora, el día y el mes."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "CierreCurso: logo de pandas (tarjeta blanca) + «SIGUIENTE · Pandas intermedio» + AvisoNotebook; luego Cierre del canal (mitad derecha libre).",
+      "codigo": [],
+      "voz": {
+        "z1": "Ya sabes arreglar tipos, texto y fechas. En el próximo video de pandas intermedio seguimos con datos reales. Todo el código está en el notebook de Colab; el link está en la descripción."
+      },
+      "sub": {
+        "z1": "Ya sabes arreglar tipos, texto y fechas. En el próximo video de pandas intermedio seguimos con datos reales. Todo el código está en el notebook de Colab; el link está en la descripción."
+      }
+    }
+  ]
+}

@@ -72,6 +72,7 @@ Allá «el código solo en pantalla, 3–5 líneas, no son tutoriales, nunca dec
 - La **descripción** lleva el **link directo a Colab** del notebook. Sigue prohibido pegar código en la
   descripción (YouTube rechaza `<` y `>`): se pone el link y el minuto donde aparece el código.
 - **Títulos:** «Tema | Nombre de la serie», **sin #N** (ej. «Arreglos de NumPy | Numpy 1D»). ≤ 60 caracteres.
+  **Sin «en pandas», «en NumPy», etc. (regla del dueño):** la serie ya lo dice; ej. «Tipos, texto y fechas | Pandas intermedio».
 - **Duración:** media ~5–7 min; puede ser más larga **si el tema lo amerita** (no hay tope duro de 10 min).
 
 ## Formato del video
@@ -100,15 +101,30 @@ Numpy 1D termina con su formato actual. **En TODAS las series siguientes es obli
   el cuadro 0 y **la solución en pantalla a más tardar en el segundo 0:15**; la explicación detallada viene después.
 - Dónde va lo que se quita: el nombre de la serie vive en el título, la miniatura y la barra de capítulos; la respuesta
   del reto anterior va en el **comentario fijado** o, si hace falta, en una tarjeta breve **al final** (antes del cierre).
-- Las plantillas A, B y C de abajo se aplican **sin** las escenas `sello` y `recuerda` al inicio.
+- Las plantillas A, B y C de abajo se aplican **sin** las escenas `sello` y `recuerda` al inicio, y **con** la escena
+  `intro` justo después de `gancho`.
 - **Intro 3D del logo** (`Intro-Python`, `Intro-Pandas` en `src/videos/`, modelos con Sculta vía
-  `scripts/logo_python.py` y `scripts/logo_pandas.py`): va **justo después del gancho** (≈0:15–0:20), nunca al
-  inicio. Solo en el primer video de cada serie y en videos clave, no en todos.
+  `scripts/logo_python.py` y `scripts/logo_pandas.py`): va **justo después del gancho** (≈0:15–0:30), nunca al
+  inicio. **En TODOS los videos (regla del dueño, «le da clase»):** gancho que resuelve algo rápido → intro del logo
+  con el nombre de la serie (p. ej. `<IntroPandas nivel="intermedio" />`, escena `intro` de 7 s sin voz, `"limpia": true`)
+  → el resto del video.
   Logos oficiales sin alterar: pandas siempre en minúsculas y, a todo color, sobre fondo blanco (por eso su intro es clara).
 - **Logos SIEMPRE con sus colores originales (regla del dueño)**, en video, escenas 3D y miniaturas: nunca la versión
   blanca ni de un solo color. pandas = barras azules `#150458` + cuadro amarillo `#FFCA00` + cuadro magenta `#E70488`;
   Python = serpiente azul `#3776AB` + amarilla `#FFD43B`. Si la escena es oscura, el logo de pandas va sobre un panel
   o tarjeta blanca (su guía pide color solo sobre blanco), no en blanco. (En «De listas a Series» quedó en blanco: no repetir.)
+
+## ESTILO 2 (aprobado por el dueño · obligatorio desde Pandas intermedio 2)
+Cada guion nuevo lleva `"estilo": 2`. Piezas en `src/kit/estilo2.tsx`; referencia: `src/videos/DemoEstilos.tsx` (`Demo-Estilo2`).
+- **Fondo de rejilla** en perspectiva (`FondoRejilla`, con el acento de la serie en el horizonte), en vez de los puntos.
+- **Subtítulos karaoke:** la palabra que dice Alex en amarillo, lo dicho en blanco, lo que falta atenuado; el código
+  (`df.dropna()`, `subset=`…) en verde con letra mono. Lo hace el motor solo con `"estilo": 2`.
+- **Títulos cinéticos** (`TituloCinetico`): entran palabra por palabra, la palabra clave en amarillo.
+- **Señalamiento:** `Celda` con `foco={{linea, de, a}}` (se acerca y atenúa las demás líneas) y `Anotacion` (flecha
+  que se dibuja + globo coral) para explicar una parte del código. Ejecución: `Celda vivo` (borde verde al salir la
+  salida) + `TeclaEjecutar` (Shift + Enter). Resultado final grande al lado (p. ej. «−11 filas»).
+- **Prohibido (el dueño dijo que incomoda): contadores.** Nada de cuenta regresiva, pausas con reloj ni números que
+  cuentan hacia arriba: las cifras aparecen ya con su valor.
 
 ## Las 3 plantillas (todas abren con Gancho)
 Cada guion declara `"plantilla": "A" | "B" | "C"`. Los ids de escena de la tabla se usan tal cual en el JSON.

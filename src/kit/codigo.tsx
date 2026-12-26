@@ -95,25 +95,35 @@ export const Celda: React.FC<{
   n?: number;
   /** Frame en que aparece la celda vacía (por defecto, 10 frames antes de su primera línea). Usa 0 si la escena empieza con ella. */
   desde?: number;
-}> = ({ lineas, salida, atSalida = 1e9, resaltar = [], resaltarDesde = 1e9, vel = 18, ancho = 1100, size = 34, titulo = "notebook.ipynb", n = 1, desde }) => {
+  /** Estilo 2: foco en una línea (de `de` a `a`): se acerca un poco y las demás se atenúan. */
+  foco?: { linea: number; de: number; a: number };
+  /** Estilo 2: al ejecutarse, borde verde que brilla y barra que recorre la celda. */
+  vivo?: boolean;
+}> = ({ lineas, salida, atSalida = 1e9, resaltar = [], resaltarDesde = 1e9, vel = 18, ancho = 1100, size = 34, titulo = "notebook.ipynb", n = 1, desde, foco, vivo = false }) => {
   const frame = useCurrentFrame();
+  const enFoco = foco ? interpolate(frame, [foco.de, foco.de + 12, foco.a, foco.a + 12], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   const alto = size * 1.55;
   const primera = lineas[0]?.at ?? 0;
   const sal = (salida ?? []).map((x, i) => (typeof x === "string" ? { t: x, at: atSalida + i * 4 } : x));
   const primeraSalida = sal.length ? Math.min(...sal.map((x) => x.at)) : 1e9;
   const ejecutada = frame >= primeraSalida;
+  const brillo = vivo && ejecutada ? interpolate(frame, [primeraSalida, primeraSalida + 20], [1, 0], { extrapolateRight: "clamp" }) : 0;
+  const barrido = vivo ? interpolate(frame, [primeraSalida - 14, primeraSalida], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   return (
     <Aparece at={desde ?? Math.max(0, primera - 10)}>
+      <div style={{ transform: enFoco ? `scale(${1 + 0.05 * enFoco})` : undefined, transformOrigin: foco ? `0px ${70 + foco.linea * alto}px` : undefined }}>
       <div
         style={{
           width: ancho,
           background: "#0f1530",
-          border: `3px solid ${C.dim}33`,
+          border: `3px solid ${vivo && ejecutada ? C.green : C.dim + "33"}`,
           borderRadius: 24,
           overflow: "hidden",
-          boxShadow: "0 30px 80px #0008",
+          boxShadow: vivo && ejecutada ? `0 0 ${30 + 50 * brillo}px ${C.green}55, 0 30px 80px #0008` : "0 30px 80px #0008",
+          position: "relative",
         }}
       >
+        {vivo && barrido > 0 && barrido < 100 && <div style={{ position: "absolute", left: 0, top: 50, height: 4, width: `${barrido}%`, background: C.green }} />}
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "14px 22px", background: `${C.bg2}`, borderBottom: `2px solid ${C.dim}22` }}>
           {[C.coral, C.yellow, C.green].map((c) => (
             <div key={c} style={{ width: 16, height: 16, borderRadius: 8, background: c }} />
@@ -129,7 +139,8 @@ export const Celda: React.FC<{
               const total = l.py.length;
               const vis = Math.floor(interpolate(frame, [l.at, l.at + Math.max(6, Math.min(vel, total * 1.2))], [0, total], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
               const escribiendo = frame >= l.at && vis < total;
-              const on = resaltar.includes(i) && frame >= resaltarDesde;
+              const on = (resaltar.includes(i) && frame >= resaltarDesde) || (foco?.linea === i && enFoco > 0.5);
+              const atenua = foco && foco.linea !== i ? 1 - 0.7 * enFoco : 1;
               return (
                 <div
                   key={i}
@@ -143,6 +154,7 @@ export const Celda: React.FC<{
                     background: on ? `${C.yellow}26` : "transparent",
                     borderLeft: `6px solid ${on ? C.yellow : "transparent"}`,
                     paddingLeft: 12,
+                    opacity: atenua,
                   }}
                 >
                   {frame >= l.at && <LineaPy texto={l.py} visibles={vis} />}
@@ -175,6 +187,7 @@ export const Celda: React.FC<{
             ))}
           </div>
         )}
+      </div>
       </div>
       {sal.length > 0 && primeraSalida < 1e8 && <Sfx src="tick.wav" at={primeraSalida} volume={0.3} />}
     </Aparece>

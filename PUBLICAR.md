@@ -467,7 +467,7 @@ Plantilla por video:
 **Cierre:** fin de la serie con sus 5 temas + «Pandas intermedio · ya disponible en el canal»
 **Video:** `out/P05-Mascaras.mp4` (3:50, 1920×1080)
 **Miniatura (elegida por el dueño, opción A):** `Mini-P05-A` → SOLO LOS TRUE · filas reales 220–224 con su masa y la máscara (False apagadas, True en verde) · logo de pandas a todo color en tarjeta blanca
-**Notebook:** Notebook/Pandas-Basico/05-filtrar-y-actualizar.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Basico/05-filtrar-y-actualizar.ipynb (en main ✓, link de Colab funcionando)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/p05-filtrar/descripcion.txt`
 
@@ -516,7 +516,7 @@ Plantilla por video:
 **3D:** muro de 344 × 7 bloques con los 19 huecos reales, con el look de cine (`src/kit/cine.tsx`)
 **Video:** `out/I01-Limpiar.mp4` (5:09, 1920×1080)
 **Miniatura (elegida por el dueño, opción B):** `Mini-I01-B` · ¿LOS VES? muro de bloques con los huecos + lupa. Opciones con iconos 3D (`src/kit/iconos3d.tsx`): `Mini-I01-A` (¿DOS PROMEDIOS? balanza 4201.8 vs 4177.3) · `Mini-I01-B` (¿LOS VES? muro de bloques con los huecos + lupa) · `Mini-I01-C` (¿QUÉ SE BORRÓ? 344 → 333 + bote de basura)
-**Notebook:** Notebook/Pandas-Intermedio/01-faltantes-y-duplicados.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Intermedio/01-faltantes-y-duplicados.ipynb (en main ✓, link de Colab funcionando)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/i01-limpiar/descripcion.txt`
 
@@ -556,3 +556,96 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #limpiezadedatos
 **Comentario fijado:** 🐧 Reto: rellena sex con 'unknown' y quita las filas que aún tengan huecos. ¿Cuántas filas quedan, cuál es el promedio de la aleta y cuántos 'unknown' sobreviven? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto final de Pandas básico: 100 pingüinos con aleta de más de 210 mm, 29.1 %, masa promedio 5194.0 g.)
 **Solución (para responder comentarios):** df.fillna({'sex': 'unknown'}).dropna() → 342 filas · aleta 200.9 mm · 9 'unknown' (las filas 3 y 339 se van por no tener medidas)
+
+## Pandas intermedio · 02 · Tipos, texto y fechas
+**Título (elegido por el dueño):** Tipos, texto y fechas | Pandas intermedio
+**Alternativas:** Limpiar texto y fechas | Pandas intermedio · Fechas y tipos de datos | Pandas intermedio
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: `.dt.hour` sobre texto → AttributeError → `pd.to_datetime` en ≈0:11 → 18:00, 417 viajes; intro del logo después del gancho)
+**3D:** skyline de 24 torres (viajes por hora, alturas reales) con el look de cine
+**Video:** `out/I02-Tipos.mp4` (4:54, 1920×1080)
+**Miniatura:** `Mini-I02-D` (pedida por el dueño: un solo ejemplo para los 3 temas · «1 COLUMNA, 3 LÍOS» · celda `str` con el primer viaje real → calendario SÁB 23 MARZO 2019 · 20:21; iconos 3D «pro»: cerámica, vidrio oscuro y metal). Opciones anteriores: A calendario, B reloj, C taxi.
+**Notebook:** Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
+**Descripción:** `videos/i02-tipos/descripcion.txt`
+
+**Descripción:**
+> Aprende a corregir tipos de datos, limpiar texto y convertir fechas en pandas: astype, to_numeric, el accesor str, to_datetime y cómo sacar la hora, el día y el mes con dt.
+> ¿Por qué pandas truena al pedir la hora de una fecha? La solución aparece en los primeros 15 segundos.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb
+>
+> Video 2 de Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York descubres que las fechas llegaron como texto, conviertes una columna a category para usar 53 veces menos memoria, rescatas números sucios con to_numeric y errors coerce, buscas los viajes a los aeropuertos con str.contains y limpias texto con strip y title. Después conviertes las fechas, calculas cuánto dura cada viaje, evitas la trampa del día y el mes con dayfirst y descubres a qué hora y qué día se piden más taxis. Plus: ingeniería de variables para un modelo. Todo con pandas 3.
+>
+> Capítulos:
+> 00:00 ¿A qué hora?
+> 00:37 Tipos de datos
+> 01:21 Limpiar texto
+> 02:05 Convertir fechas
+> 02:47 Partes de la fecha
+> 03:25 Dónde se usa
+> 03:53 Plus: Ciencia de Datos
+> 04:13 Reto y resumen
+> 04:41 Cierre
+>
+> El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+> Reto: calcula la duración de cada viaje en minutos. ¿Cuántos viajes duraron más de una hora, cuánto duró el más largo y qué día de la semana fue? Escribe tus respuestas en los comentarios.
+>
+> Video anterior: Datos faltantes y duplicados | Pandas intermedio.
+>
+> Fuentes: viajes de taxi de Nueva York, marzo de 2019 (NYC Taxi and Limousine Commission, datos abiertos), copia pública de seaborn-data. Documentación oficial de pandas (pandas.pydata.org). Números sucios, texto de Manhattan, tienda, laboratorio y agenda: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #limpiezadedatos
+
+**#:** #python #pandas #cienciadedatos #limpiezadedatos
+**Comentario fijado:** 🚕 Reto: calcula cuánto dura cada viaje en minutos. ¿Cuántos viajes duraron más de una hora, cuánto duró el más largo y qué día de la semana fue? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video 1: 342 filas, aleta promedio 200.9 mm y 9 'unknown'.)
+**Solución (para responder comentarios):** minutos = (dropoff - pickup).dt.total_seconds() / 60 → 50 viajes de más de 60 min · el más largo 107.7 min · martes (Tuesday)
+
+## Pandas intermedio · 04 · Filtrar, ordenar y crear columnas
+**Título (elegido por el dueño):** Filtrar, ordenar y crear columnas | Pandas intermedio
+**Alternativas:** Filtros, orden y columnas nuevas | Pandas intermedio · Filtros combinados y columnas nuevas | Pandas intermedio
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: `&` sin paréntesis → TypeError → con paréntesis 81 viajes en ≈0:12; intro del logo después del gancho)
+**3D:** 16 torres (propinas reales de los primeros 16 viajes con tarjeta) que se ordenan de mayor a menor, con el look de cine
+**Video:** `out/I04-Filtrar.mp4` (4:59, 1920×1080)
+**Miniatura:** `Mini-I04` («6,433 VIAJES… SOLO 81» + embudo 3D «pro»: vidrio oscuro, aro de metal, cubos de cerámica; salen 3 verdes)
+**Notebook:** Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
+**Descripción:** `videos/i04-filtrar/descripcion.txt`
+
+**Descripción:**
+> Aprende a filtrar, ordenar y crear columnas nuevas en pandas: combinar filtros con & | ~, isin, between, sort_values, nlargest, columnas calculadas, map, np.where y pd.cut.
+> ¿Por qué truena un filtro con dos condiciones? La solución aparece en los primeros 15 segundos.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb
+>
+> Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York combinas filtros (y por qué siempre van entre paréntesis), filtras con listas y rangos, ordenas por una y por dos columnas, calculas el porcentaje de propina y la velocidad de cada viaje (y descubres un dato imposible) y recodificas valores en categorías nuevas. Plus: cómo se preparan los datos para un modelo. Todo con pandas 3.
+>
+> Capítulos:
+> 00:00 ¿Más de 50 y más de 10?
+> 00:36 Combinar filtros
+> 01:14 Listas y rangos
+> 01:45 Ordenar datos
+> 02:18 Columnas calculadas
+> 02:59 Recodificar valores
+> 03:35 Dónde se usa
+> 03:49 Plus: Ciencia de Datos
+> 04:11 Reto y resumen
+> 04:45 Cierre
+>
+> El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+> Reto: quédate con los viajes pagados con tarjeta que salieron de Manhattan o Brooklyn, con tarifa entre 10 y 20 dólares. ¿Cuántos son, cuál es su porcentaje de propina promedio y de qué zona salió el que dejó el mayor porcentaje? Escribe tus respuestas en los comentarios.
+>
+> Video anterior: Tipos, texto y fechas | Pandas intermedio.
+>
+> Fuentes: viajes de taxi de Nueva York, marzo de 2019 (NYC Taxi and Limousine Commission, datos abiertos), copia pública de seaborn-data. En estos datos solo se registran las propinas pagadas con tarjeta. Documentación oficial de pandas (pandas.pydata.org). Tienda, laboratorio y gastos: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca.
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #filtrardatos
+
+**#:** #python #pandas #cienciadedatos #filtrardatos
+**Comentario fijado:** 🚕 Reto: viajes con tarjeta, desde Manhattan o Brooklyn y con tarifa entre 10 y 20 dólares. ¿Cuántos son, cuál es su porcentaje de propina promedio y de qué zona salió el que dejó el mayor porcentaje? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: 50 viajes de más de 1 hora · el más largo duró 107.7 min · fue en martes.)
+**Solución (para responder comentarios):** 1,407 viajes · 22.3 % · Times Sq/Theatre District
