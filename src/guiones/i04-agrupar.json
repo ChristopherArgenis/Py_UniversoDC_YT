@@ -5,7 +5,7 @@
   "serie": "Pandas intermedio",
   "plantilla": "A",
   "notebook": "Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#e70488",
@@ -251,10 +251,10 @@
       "pantalla": "CierreCurso: tarjeta «SIGUIENTE · Pandas intermedio · seguimos con datos reales» con el logo de pandas en su tarjeta blanca + AvisoNotebook con la ruta del notebook. Cierre del canal; la mitad derecha libre para la pantalla final.",
       "codigo": [],
       "voz": {
-        "z1": "Ya sabes agrupar y resumir. En el próximo video de pandas intermedio seguimos con datos reales. El notebook está en la descripción."
+        "z1": "Ya sabes agrupar y resumir. En el próximo video de pandas intermedio seguimos con datos reales. Todo el código está en el notebook de Colab, y el link, en la descripción."
       },
       "sub": {
-        "z1": "Ya sabes agrupar y resumir. En el próximo video de pandas intermedio seguimos con datos reales. El notebook está en la descripción."
+        "z1": "Ya sabes agrupar y resumir. En el próximo video de pandas intermedio seguimos con datos reales. Todo el código está en el notebook de Colab, y el link, en la descripción."
       }
     }
   ]

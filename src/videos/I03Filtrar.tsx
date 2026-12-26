@@ -19,7 +19,7 @@ import { IntroPandas } from "./IntroPandas";
 // Intro 3D del logo, justo después del gancho (regla del dueño: en todos los videos).
 const Intro: React.FC<EscenaProps> = () => <IntroPandas nivel="intermedio" />;
 
-// Pandas intermedio · Video 4 · Filtrar, ordenar y crear columnas (Plantilla A, ESTILO 2, LEY de apertura: trampa → solución < 0:15).
+// Pandas intermedio · Video 3 · Filtrar, ordenar y crear columnas (Plantilla A, ESTILO 2, LEY de apertura: trampa → solución < 0:15).
 // Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC TLC, copia de seaborn-data). Salidas reales de pandas 3.0.5.
 // Escena 3D «ordenar» con el look de cine: 16 torres (propinas reales) que se acomodan de mayor a menor.
 
