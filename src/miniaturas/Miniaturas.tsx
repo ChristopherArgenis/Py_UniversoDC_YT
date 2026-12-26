@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { ArrowDownWideNarrow, Columns3, Funnel, ListFilter, Replace } from "lucide-react";
+import { ArrowDownWideNarrow, Binary, Boxes, Calculator, CalendarDays, Clock, Columns3, Copy, Funnel, Hash, Layers3, ListFilter, PaintBucket, Replace, Search, Table2, Tags, Trash2, Type } from "lucide-react";
+import { ArbolTemas, ChipSerie, FondoTabla, FraseMarcador, PI, PieDato, TextoCalco } from "../kit/miniPandas";
 import { FondoNeon, FraseNeon, NEON, NodoCentral, NodoNeon, Orbita, Pildora, TextoGigante } from "../kit/miniNeon";
 import * as THREE from "three";
 import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
@@ -1000,9 +1001,9 @@ export const MiniI02D: React.FC = () => (
   </FondoPandas>
 );
 
-// ================================================================ Pandas intermedio · 4 · Filtrar, ordenar y crear columnas
+// ================================================================ Pandas intermedio · 3 · Filtrar, ordenar y crear columnas
 // Un solo ejemplo real (el gancho): de 6,433 viajes, el filtro tarifa > 50 y propina > 10 deja 81. Embudo 3D «pro».
-export const MiniI04: React.FC = () => (
+export const MiniI03: React.FC = () => (
   <FondoPandas>
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 260px 300px at 820px 470px, #3ddc8422, transparent 70%)" }} />
     <div style={{ position: "absolute", left: 66, top: 70, fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1.02, color: C.ink, ...CONTORNO }}>
@@ -1025,18 +1026,18 @@ export const MiniI04: React.FC = () => (
 
 // B · Estilo «neón» (referencia del dueño): los 5 temas del video como nodos en órbita alrededor del logo de pandas;
 // texto gigante «(&)» = la trampa del gancho; frase «¿por qué truena?»; dato real abajo.
-const CX4 = 905;
-const CY4 = 380;
-const R4 = 225;
-const NODOS_I04 = [
+const CX3 = 905;
+const CY3 = 380;
+const R3 = 225;
+const NODOS_I03 = [
   { ang: -90, color: NEON.cian, Icono: Funnel, etiqueta: "COMBINAR" },
   { ang: -18, color: NEON.amarillo, Icono: ListFilter, etiqueta: "LISTAS Y RANGOS" },
   { ang: 54, color: NEON.morado, Icono: ArrowDownWideNarrow, etiqueta: "ORDENAR", abajo: true },
   { ang: 126, color: NEON.rojo, Icono: Replace, etiqueta: "RECODIFICAR", abajo: true },
   { ang: 198, color: NEON.verde, Icono: Columns3, etiqueta: "COLUMNAS" },
-].map((n) => ({ ...n, x: CX4 + R4 * Math.cos((n.ang * Math.PI) / 180), y: CY4 + R4 * Math.sin((n.ang * Math.PI) / 180) }));
+].map((n) => ({ ...n, x: CX3 + R3 * Math.cos((n.ang * Math.PI) / 180), y: CY3 + R3 * Math.sin((n.ang * Math.PI) / 180) }));
 
-export const MiniI04B: React.FC = () => (
+export const MiniI03B: React.FC = () => (
   <FondoNeon>
     <div style={{ position: "absolute", left: 56, top: 40 }}>
       <Pildora color={NEON.cian} size={30} brillo>PANDAS INTERMEDIO</Pildora>
@@ -1048,12 +1049,121 @@ export const MiniI04B: React.FC = () => (
       truena?
     </FraseNeon>
     <div style={{ position: "absolute", left: 60, top: 672, fontFamily: MONO_MINI, fontSize: 20, color: "#cfe9f5", opacity: 0.85 }}>6,433 viajes reales de taxi · NYC 2019</div>
-    <Orbita cx={CX4} cy={CY4} r={R4} nodos={NODOS_I04} />
-    {NODOS_I04.map((n) => (
+    <Orbita cx={CX3} cy={CY3} r={R3} nodos={NODOS_I03} />
+    {NODOS_I03.map((n) => (
       <NodoNeon key={n.etiqueta} x={n.x} y={n.y} color={n.color} Icono={n.Icono} etiqueta={n.etiqueta} abajo={n.abajo} />
     ))}
-    <NodoCentral x={CX4} y={CY4} d={168}>
+    <NodoCentral x={CX3} y={CY3} d={168}>
       <LogoPandasSvg alto={108} />
     </NodoCentral>
   </FondoNeon>
+);
+
+// ================================================================ Pandas intermedio · 4 · Agrupar y tablas resumen (estilo neón)
+// Dato real del gancho: propina promedio por distrito, Queens 3.04 vs Bronx 0.15 (≈ 20 veces). Los 5 temas como nodos.
+const NODOS_I04 = [
+  { ang: -90, color: NEON.cian, Icono: Boxes, etiqueta: "AGRUPAR" },
+  { ang: -18, color: NEON.amarillo, Icono: Tags, etiqueta: "AGG CON NOMBRE" },
+  { ang: 54, color: NEON.morado, Icono: Layers3, etiqueta: "VARIAS COLUMNAS", abajo: true },
+  { ang: 126, color: NEON.rojo, Icono: Hash, etiqueta: "CONTAR", abajo: true },
+  { ang: 198, color: NEON.verde, Icono: Table2, etiqueta: "PIVOT TABLE" },
+].map((n) => ({ ...n, x: CX3 + R3 * Math.cos((n.ang * Math.PI) / 180), y: CY3 + R3 * Math.sin((n.ang * Math.PI) / 180) }));
+
+export const MiniI04: React.FC = () => (
+  <FondoNeon>
+    <div style={{ position: "absolute", left: 56, top: 40 }}>
+      <Pildora color={NEON.cian} size={30} brillo>PANDAS INTERMEDIO</Pildora>
+    </div>
+    <TextoGigante size={290} style={{ left: 44, top: 130 }}>×20</TextoGigante>
+    <FraseNeon size={78} style={{ left: 54, top: 452 }}>
+      ¿misma
+      <br />
+      ciudad?
+    </FraseNeon>
+    <div style={{ position: "absolute", left: 60, top: 672, fontFamily: MONO_MINI, fontSize: 20, color: "#cfe9f5", opacity: 0.85 }}>propina: Queens 3.04 vs Bronx 0.15 · NYC 2019</div>
+    <Orbita cx={CX3} cy={CY3} r={R3} nodos={NODOS_I04} />
+    {NODOS_I04.map((n) => (
+      <NodoNeon key={n.etiqueta} x={n.x} y={n.y} color={n.color} Icono={n.Icono} etiqueta={n.etiqueta} abajo={n.abajo} />
+    ))}
+    <NodoCentral x={CX3} y={CY3} d={168}>
+      <LogoPandasSvg alto={108} />
+    </NodoCentral>
+  </FondoNeon>
+);
+
+// ================================================================ PANDAS INTERMEDIO · identidad propia (no la de Big Data)
+// Fondo de hoja de cálculo índigo con horizonte magenta, texto «calcomanía» amarillo→magenta, frase sobre marcador,
+// fichas cuadradas en árbol colgando del logo. Un dato real del gancho de cada video.
+
+export const MiniPI01: React.FC = () => (
+  <FondoTabla semilla={1}>
+    <ChipSerie />
+    <TextoCalco size={250} style={{ left: 46, top: 132 }}>NaN</TextoCalco>
+    <FraseMarcador lineas={["¿dos", "promedios?"]} size={66} style={{ left: 60, top: 430 }} />
+    <PieDato>masa de 344 pingüinos: 4201.8 vs 4177.3 · Palmer Penguins</PieDato>
+    <ArbolTemas
+      fichas={[
+        { color: PI.amarillo, Icono: Search, etiqueta: "BUSCAR" },
+        { color: PI.magenta, Icono: Trash2, etiqueta: "DROPNA" },
+        { color: PI.blanco, Icono: PaintBucket, etiqueta: "FILLNA" },
+        { color: PI.lila, Icono: Copy, etiqueta: "DUPLICADOS" },
+        { color: PI.rosa, Icono: Calculator, etiqueta: "CÁLCULOS" },
+      ]}
+    />
+  </FondoTabla>
+);
+
+export const MiniPI02: React.FC = () => (
+  <FondoTabla semilla={2}>
+    <ChipSerie />
+    <TextoCalco size={210} style={{ left: 46, top: 150 }}>18:00</TextoCalco>
+    <FraseMarcador lineas={["¿texto", "o fecha?"]} size={66} style={{ left: 60, top: 430 }} />
+    <PieDato>la hora con más viajes de taxi: 417 de 6,433 · NYC 2019</PieDato>
+    <ArbolTemas
+      x0={690}
+      x1={1140}
+      fichas={[
+        { color: PI.amarillo, Icono: Binary, etiqueta: "TIPOS" },
+        { color: PI.magenta, Icono: Type, etiqueta: "TEXTO" },
+        { color: PI.blanco, Icono: CalendarDays, etiqueta: "FECHAS" },
+        { color: PI.lila, Icono: Clock, etiqueta: "HORA Y DÍA" },
+      ]}
+    />
+  </FondoTabla>
+);
+
+export const MiniPI03: React.FC = () => (
+  <FondoTabla semilla={3}>
+    <ChipSerie />
+    <TextoCalco size={250} style={{ left: 40, top: 136 }}>(&amp;)</TextoCalco>
+    <FraseMarcador lineas={["¿por qué", "truena?"]} size={66} style={{ left: 60, top: 430 }} />
+    <PieDato>tarifa &gt; 50 y propina &gt; 10 · 6,433 viajes de taxi · NYC 2019</PieDato>
+    <ArbolTemas
+      fichas={[
+        { color: PI.amarillo, Icono: Funnel, etiqueta: "COMBINAR" },
+        { color: PI.magenta, Icono: ListFilter, etiqueta: "LISTAS" },
+        { color: PI.blanco, Icono: ArrowDownWideNarrow, etiqueta: "ORDENAR" },
+        { color: PI.lila, Icono: Columns3, etiqueta: "COLUMNAS" },
+        { color: PI.rosa, Icono: Replace, etiqueta: "RECODIFICAR" },
+      ]}
+    />
+  </FondoTabla>
+);
+
+export const MiniPI04: React.FC = () => (
+  <FondoTabla semilla={5}>
+    <ChipSerie />
+    <TextoCalco size={260} style={{ left: 40, top: 130 }}>×20</TextoCalco>
+    <FraseMarcador lineas={["¿misma", "ciudad?"]} size={66} style={{ left: 60, top: 430 }} />
+    <PieDato>propina promedio: Queens 3.04 vs Bronx 0.15 · NYC 2019</PieDato>
+    <ArbolTemas
+      fichas={[
+        { color: PI.amarillo, Icono: Boxes, etiqueta: "AGRUPAR" },
+        { color: PI.magenta, Icono: Tags, etiqueta: "AGG" },
+        { color: PI.blanco, Icono: Layers3, etiqueta: "VARIAS" },
+        { color: PI.lila, Icono: Hash, etiqueta: "CONTAR" },
+        { color: PI.rosa, Icono: Table2, etiqueta: "PIVOT" },
+      ]}
+    />
+  </FondoTabla>
 );

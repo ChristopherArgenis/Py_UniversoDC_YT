@@ -515,7 +515,7 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura (gancho: mean 4201.8 vs sum/len 4177.3 → count 342 vs len 344 en ≈0:10) + Intro 3D de pandas «Curso de pandas intermedio»
 **3D:** muro de 344 × 7 bloques con los 19 huecos reales, con el look de cine (`src/kit/cine.tsx`)
 **Video:** `out/I01-Limpiar.mp4` (5:09, 1920×1080)
-**Miniatura (elegida por el dueño, opción B):** `Mini-I01-B` · ¿LOS VES? muro de bloques con los huecos + lupa. Opciones con iconos 3D (`src/kit/iconos3d.tsx`): `Mini-I01-A` (¿DOS PROMEDIOS? balanza 4201.8 vs 4177.3) · `Mini-I01-B` (¿LOS VES? muro de bloques con los huecos + lupa) · `Mini-I01-C` (¿QUÉ SE BORRÓ? 344 → 333 + bote de basura)
+**Miniatura (identidad de Pandas intermedio, pedida por el dueño):** `Mini-PI-01` · «NaN» + «¿dos promedios?» · masa 4201.8 vs 4177.3 · fichas de los temas en árbol bajo el logo de pandas, fondo de hoja de cálculo índigo con horizonte magenta (`src/kit/miniPandas.tsx`). Antes: `Mini-I01-B`; el neón queda solo para la serie Big Data del dueño.
 **Notebook:** Notebook/Pandas-Intermedio/01-faltantes-y-duplicados.ipynb (en main ✓, link de Colab funcionando)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/i01-limpiar/descripcion.txt`
@@ -563,8 +563,8 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: `.dt.hour` sobre texto → AttributeError → `pd.to_datetime` en ≈0:11 → 18:00, 417 viajes; intro del logo después del gancho)
 **3D:** skyline de 24 torres (viajes por hora, alturas reales) con el look de cine
 **Video:** `out/I02-Tipos.mp4` (4:54, 1920×1080)
-**Miniatura:** `Mini-I02-D` (pedida por el dueño: un solo ejemplo para los 3 temas · «1 COLUMNA, 3 LÍOS» · celda `str` con el primer viaje real → calendario SÁB 23 MARZO 2019 · 20:21; iconos 3D «pro»: cerámica, vidrio oscuro y metal). Opciones anteriores: A calendario, B reloj, C taxi.
-**Notebook:** Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Miniatura (identidad de Pandas intermedio, pedida por el dueño):** `Mini-PI-02` · «18:00» + «¿texto o fecha?» · 417 de 6,433 viajes · fichas de los temas en árbol bajo el logo de pandas, fondo de hoja de cálculo índigo con horizonte magenta (`src/kit/miniPandas.tsx`). Antes: `Mini-I02-D`; el neón queda solo para la serie Big Data del dueño.
+**Notebook:** Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb (en main ✅, PR #7)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i02-tipos/descripcion.txt`
 
@@ -603,23 +603,23 @@ Plantilla por video:
 **Comentario fijado:** 🚕 Reto: calcula cuánto dura cada viaje en minutos. ¿Cuántos viajes duraron más de una hora, cuánto duró el más largo y qué día de la semana fue? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video 1: 342 filas, aleta promedio 200.9 mm y 9 'unknown'.)
 **Solución (para responder comentarios):** minutos = (dropoff - pickup).dt.total_seconds() / 60 → 50 viajes de más de 60 min · el más largo 107.7 min · martes (Tuesday)
 
-## Pandas intermedio · 04 · Filtrar, ordenar y crear columnas
+## Pandas intermedio · 03 · Filtrar, ordenar y crear columnas
 **Título (elegido por el dueño):** Filtrar, ordenar y crear columnas | Pandas intermedio
 **Alternativas:** Filtros, orden y columnas nuevas | Pandas intermedio · Filtros combinados y columnas nuevas | Pandas intermedio
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: `&` sin paréntesis → TypeError → con paréntesis 81 viajes en ≈0:12; intro del logo después del gancho)
 **3D:** 16 torres (propinas reales de los primeros 16 viajes con tarjeta) que se ordenan de mayor a menor, con el look de cine
-**Video:** `out/I04-Filtrar.mp4` (4:59, 1920×1080)
-**Miniatura:** `Mini-I04` («6,433 VIAJES… SOLO 81» + embudo 3D «pro»: vidrio oscuro, aro de metal, cubos de cerámica; salen 3 verdes)
-**Notebook:** Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Video:** `out/I03-Filtrar.mp4` (4:59, 1920×1080)
+**Miniatura (identidad de Pandas intermedio, pedida por el dueño):** `Mini-PI-03` · «(&)» + «¿por qué truena?» · fichas de los temas en árbol bajo el logo de pandas, fondo de hoja de cálculo índigo con horizonte magenta (`src/kit/miniPandas.tsx`). Antes: `Mini-I03-B` (neón); el neón queda solo para la serie Big Data del dueño.
+**Notebook:** Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
-**Descripción:** `videos/i04-filtrar/descripcion.txt`
+**Descripción:** `videos/i03-filtrar/descripcion.txt`
 
 **Descripción:**
 > Aprende a filtrar, ordenar y crear columnas nuevas en pandas: combinar filtros con & | ~, isin, between, sort_values, nlargest, columnas calculadas, map, np.where y pd.cut.
 > ¿Por qué truena un filtro con dos condiciones? La solución aparece en los primeros 15 segundos.
 >
 > 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
-> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb
 >
 > Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York combinas filtros (y por qué siempre van entre paréntesis), filtras con listas y rangos, ordenas por una y por dos columnas, calculas el porcentaje de propina y la velocidad de cada viaje (y descubres un dato imposible) y recodificas valores en categorías nuevas. Plus: cómo se preparan los datos para un modelo. Todo con pandas 3.
 >
@@ -649,3 +649,50 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #filtrardatos
 **Comentario fijado:** 🚕 Reto: viajes con tarjeta, desde Manhattan o Brooklyn y con tarifa entre 10 y 20 dólares. ¿Cuántos son, cuál es su porcentaje de propina promedio y de qué zona salió el que dejó el mayor porcentaje? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: 50 viajes de más de 1 hora · el más largo duró 107.7 min · fue en martes.)
 **Solución (para responder comentarios):** 1,407 viajes · 22.3 % · Times Sq/Theatre District
+
+## Pandas intermedio · 04 · Agrupar y tablas resumen
+**Título (elegido por el dueño):** Agrupar y tablas resumen | Pandas intermedio
+**Alternativas:** groupby y tablas dinámicas | Pandas intermedio · Agrupa datos y crea tablas resumen | Pandas intermedio
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: groupby().mean() con texto → TypeError → ['tip'] → Queens 3.04 · Bronx 0.15 en ≈0:10; intro del logo después del gancho)
+**3D:** dividir → aplicar → combinar con el look de cine (641 cubos = 6,407 viajes → 4 montones → 4 torres de propina promedio)
+**Video:** `out/I04-Agrupar.mp4` (4:43, 1920×1080)
+**Miniatura (identidad de Pandas intermedio, pedida por el dueño):** `Mini-PI-04` · «×20» + «¿misma ciudad?» · Queens 3.04 vs Bronx 0.15 · fichas de los temas en árbol bajo el logo de pandas, fondo de hoja de cálculo índigo con horizonte magenta (`src/kit/miniPandas.tsx`). Antes: `Mini-I04` (neón); el neón queda solo para la serie Big Data del dueño.
+**Notebook:** Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
+**Descripción:** `videos/i04-agrupar/descripcion.txt`
+
+**Descripción:**
+> Aprende a agrupar datos y crear tablas resumen con pandas: groupby, agg con nombre, agrupar por varias columnas, size vs count, nunique, value_counts y tablas dinámicas con pivot_table.
+> ¿Por qué truena groupby().mean()? La solución aparece en los primeros 15 segundos.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb
+>
+> Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York ves en 3D cómo funciona agrupar (dividir, aplicar, combinar), armas un resumen por distrito con columnas que tú nombras, agrupas por dos columnas, cuentas por grupo sin confundir size con count y construyes tablas dinámicas con totales. Descubres por qué en Queens la propina promedio es 20 veces la del Bronx. Plus: transform para comparar cada fila con su grupo. Todo con pandas 3.
+>
+> Capítulos:
+> 00:00 ¿Dónde dejan más propina?
+> 00:34 Entender la agrupación
+> 01:10 Resúmenes con nombre
+> 01:39 Varias columnas
+> 02:10 Contar por grupo
+> 02:43 Tablas dinámicas
+> 03:21 Dónde se usa
+> 03:37 Plus: Ciencia de Datos
+> 04:00 Reto y resumen
+> 04:31 Cierre
+>
+> El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+> Reto: quédate con los viajes pagados con tarjeta y agrupa por color de taxi y distrito de origen, con viajes y propina promedio. ¿Qué combinación deja más propina, de cuánto es y cuántos viajes tiene? Escribe tus respuestas en los comentarios.
+>
+> Video anterior: Filtrar, ordenar y crear columnas | Pandas intermedio.
+>
+> Fuentes: viajes de taxi de Nueva York, marzo de 2019 (NYC Taxi and Limousine Commission, datos abiertos), copia pública de seaborn-data. En estos datos solo se registran las propinas pagadas con tarjeta. Documentación oficial de pandas (pandas.pydata.org). Tienda, laboratorio y gastos: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca. Iconos: Lucide (licencia ISC).
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #groupby
+
+**#:** #python #pandas #cienciadedatos #groupby
+**Comentario fijado:** 🚕 Reto: solo viajes con tarjeta, agrupados por color de taxi y distrito de origen. ¿Qué combinación deja más propina, de cuánto es y cuántos viajes tiene? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: 1,407 viajes · 22.3 % · Times Sq/Theatre District.)
+**Solución (para responder comentarios):** taxi amarillo desde Queens · 7.51 dólares · 242 viajes

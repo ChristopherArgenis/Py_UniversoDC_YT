@@ -232,6 +232,8 @@ casos reales). C si la serie es una secuencia estricta (cada tema necesita el an
 4. **Elemento visual claro:** el logo grande y nítido, más un gráfico simple, una tabla limpia o una flecha de
    «antes y después», sin texto minúsculo. Nada de capturas con bloques largos de código.
 5. **Zonas seguras:** margen libre en las esquinas, sobre todo abajo a la derecha (la duración del video).
+**Pandas intermedio · identidad propia (pedida por el dueño):** `src/kit/miniPandas.tsx` → `FondoTabla` (hoja de cálculo índigo en perspectiva, celdas encendidas, horizonte magenta como en los videos), `ChipSerie` (amarillo + cuadro magenta), `TextoCalco` (degradado amarillo→magenta, contorno índigo, sombra sólida, sin brillo), `FraseMarcador` (blanca, recta, sobre barras magenta), `ArbolTemas` (logo en tarjeta blanca + fichas cuadradas sólidas de los temas colgando en árbol, iconos Lucide ISC), `PieDato`. Ejemplos: `Mini-PI-01`…`Mini-PI-04`. Admite más de 3 elementos y chip de serie (excepción aprobada).
+**NO usar el estilo neón** (`src/kit/miniNeon.tsx`: ciudad nocturna, cian con brillo, nodos en órbita, frase amarilla inclinada) en este canal de Python: es la identidad de la serie **Big Data** del dueño.
 La identidad de serie queda en el fondo, la paleta, la tipografía y el encuadre (`FondoPandas` en `Miniaturas.tsx`).
 
 ## Miniaturas (criterios del dueño)

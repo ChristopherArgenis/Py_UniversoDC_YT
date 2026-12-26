@@ -2,7 +2,7 @@ Aprende a filtrar, ordenar y crear columnas nuevas en pandas: combinar filtros c
 ¿Por qué truena un filtro con dos condiciones? La solución aparece en los primeros 15 segundos.
 
 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
-https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb
+https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb
 
 Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York combinas filtros (y por qué siempre van entre paréntesis), filtras con listas y rangos, ordenas por una y por dos columnas, calculas el porcentaje de propina y la velocidad de cada viaje (y descubres un dato imposible) y recodificas valores en categorías nuevas. Plus: cómo se preparan los datos para un modelo. Todo con pandas 3.
 

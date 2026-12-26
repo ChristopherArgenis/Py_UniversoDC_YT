@@ -13,13 +13,13 @@ import { LogoPandas } from "../kit/logos";
 import { Anotacion, TeclaEjecutar, TituloCinetico } from "../kit/estilo2";
 import { ATMOSFERA, cieloYMar, crearPostCine, renderCine, SOL_DORADO, uniformsCine } from "../kit/cine";
 import { C, FONT, MONO } from "../kit/theme";
-import guion from "../guiones/i04-filtrar.json";
+import guion from "../guiones/i03-filtrar.json";
 import { IntroPandas } from "./IntroPandas";
 
 // Intro 3D del logo, justo después del gancho (regla del dueño: en todos los videos).
 const Intro: React.FC<EscenaProps> = () => <IntroPandas nivel="intermedio" />;
 
-// Pandas intermedio · Video 4 · Filtrar, ordenar y crear columnas (Plantilla A, ESTILO 2, LEY de apertura: trampa → solución < 0:15).
+// Pandas intermedio · Video 3 · Filtrar, ordenar y crear columnas (Plantilla A, ESTILO 2, LEY de apertura: trampa → solución < 0:15).
 // Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC TLC, copia de seaborn-data). Salidas reales de pandas 3.0.5.
 // Escena 3D «ordenar» con el look de cine: 16 torres (propinas reales) que se acomodan de mayor a menor.
 
@@ -665,7 +665,7 @@ const Reto: React.FC<EscenaProps> = ({ lineas }) => {
   );
 };
 
-const CierreI04: React.FC<EscenaProps> = (props) => {
+const CierreI03: React.FC<EscenaProps> = (props) => {
   const z1 = props.lineas[0];
   const cambio = en(z1, 0.55);
   return (
@@ -693,11 +693,11 @@ const CierreI04: React.FC<EscenaProps> = (props) => {
   );
 };
 
-export const I04 = leerGuion(guion);
+export const I03 = leerGuion(guion);
 
-export const I04Filtrar: React.FC = () => (
+export const I03Filtrar: React.FC = () => (
   <VideoLargo
-    guion={I04}
+    guion={I03}
     escenas={{
       gancho: Gancho,
       intro: Intro,
@@ -709,7 +709,7 @@ export const I04Filtrar: React.FC = () => (
       ejemplos: Ejemplos,
       plus: Plus,
       reto: Reto,
-      cierre: CierreI04,
+      cierre: CierreI03,
     }}
   />
 );
