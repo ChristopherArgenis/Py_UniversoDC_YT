@@ -564,7 +564,7 @@ Plantilla por video:
 **3D:** skyline de 24 torres (viajes por hora, alturas reales) con el look de cine
 **Video:** `out/I02-Tipos.mp4` (4:54, 1920×1080)
 **Miniatura:** `Mini-I02-D` (pedida por el dueño: un solo ejemplo para los 3 temas · «1 COLUMNA, 3 LÍOS» · celda `str` con el primer viaje real → calendario SÁB 23 MARZO 2019 · 20:21; iconos 3D «pro»: cerámica, vidrio oscuro y metal). Opciones anteriores: A calendario, B reloj, C taxi.
-**Notebook:** Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Intermedio/02-tipos-texto-y-fechas.ipynb (en main ✅, PR #7)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i02-tipos/descripcion.txt`
 

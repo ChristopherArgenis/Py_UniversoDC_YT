@@ -1,0 +1,261 @@
+{
+  "_nota": "Pandas intermedio · Video 4. ESTILO 2 (rejilla, karaoke, foco/anotación, Shift+Enter, sin contadores). LEY de apertura: gancho = trampa real (groupby().mean() con columnas de texto → TypeError) y la solución en pantalla antes de 0:15 → Queens 3.04 · Bronx 0.15. Intro 3D de pandas justo después del gancho. Plantilla A con los 5 subtemas del dueño en orden. Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC Taxi & Limousine Commission, copia pública de seaborn-data, taxis.csv, 6,433 viajes; 6,407 con distrito de origen); la TLC solo registra propinas pagadas con tarjeta. Escena 3D con el look de cine: dividir → aplicar → combinar (641 cubos = 6,407 viajes). Salidas verificadas con pandas 3.0.5. Reto: yellow · Queens · 7.51 · 242 viajes.",
+  "id": "i04-agrupar",
+  "titulo": "Agrupar y tablas resumen | Pandas intermedio",
+  "serie": "Pandas intermedio",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "estilo": 2,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Dónde dejan más propina?",
+      "pantalla": "Cuadro 0: celda con df.groupby('pickup_borough').mean() → TypeError en morado; al lado, grande «¿?» morado y «propina promedio por distrito». En g2 (≈0:09) entra la celda corregida (vivo + Shift+Enter) con la salida, y al lado 4 barras horizontales ya con su valor (sin contador): Queens 3.04 en verde, Manhattan 1.94, Brooklyn 0.97, Bronx 0.15. Anotación en ['tip']: «elige la columna». g3: chips de los 5 temas. Fuente abajo: NYC TLC 2019 (copia de seaborn-data).",
+      "codigo": [
+        "df.groupby('pickup_borough').mean()",
+        "# TypeError: dtype 'str' does not support operation 'mean'",
+        "---",
+        "df.groupby('pickup_borough')['tip'].mean().round(2)",
+        "# Bronx 0.15 · Brooklyn 0.97 · Manhattan 1.94 · Queens 3.04"
+      ],
+      "voz": {
+        "g1": "¿En qué distrito de Nueva York dejan más propina en taxi? Le pides a pandas el promedio por distrito, y truena.",
+        "g2": "Truena porque quiere promediar también las columnas de texto. Elige primero la columna, propina, y ya está: Queens, tres dólares con cuatro centavos; el Bronx, quince centavos.",
+        "g3": "Hoy vas a agrupar, a nombrar tus resúmenes, a agrupar por varias columnas, a contar por grupo y a armar tablas dinámicas."
+      },
+      "sub": {
+        "g1": "¿En qué distrito de Nueva York dejan más propina en taxi? Le pides a pandas el promedio por distrito, y truena.",
+        "g2": "Truena porque quiere promediar también las columnas de texto. Elige primero la columna, ['tip'], y ya está: Queens, 3.04 dólares; el Bronx, 15 centavos.",
+        "g3": "Hoy vas a agrupar, a nombrar tus resúmenes, a agrupar por varias columnas, a contar por grupo y a armar tablas dinámicas."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro-Pandas (7 s, sin voz) con el texto «Curso de pandas intermedio». La música baja durante la intro.",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
+      "id": "entender",
+      "capitulo": "Entender la agrupación",
+      "pantalla": "a1: Three.js con el look de cine: 641 cubos (1 cubo = 10 viajes, los 6,407 con distrito) revueltos; se separan en 4 montones por distrito (dividir), cada montón se funde en una sola torre cuya altura es su propina promedio (aplicar) y las 4 torres quedan en fila con su etiqueta (combinar): Queens la más alta. Rótulos que se encienden en orden: «dividir → aplicar → combinar». a2: celda (foco por línea) con groupby solo → DataFrameGroupBy, y la media de tarifa por forma de pago: cash 11.59, credit card 13.69. a3: línea con dropna=False; anotación en la fila NaN: «26 viajes sin distrito»; chip morado «groupby descarta las llaves vacías».",
+      "codigo": [
+        "g = df.groupby('payment')",
+        "type(g).__name__                       # 'DataFrameGroupBy'",
+        "g['fare'].mean().round(2)",
+        "# cash 11.59 · credit card 13.69",
+        "df.groupby('pickup_borough', dropna=False).size()",
+        "# Bronx 99 · Brooklyn 383 · Manhattan 5268 · Queens 657 · NaN 26"
+      ],
+      "voz": {
+        "a1": "Agrupar son tres pasos. Pandas divide los viajes por distrito, aplica el promedio a cada montón y combina los resultados en una sola tabla: una fila por grupo.",
+        "a2": "Groupby solo no calcula nada: te devuelve los grupos, listos. El resultado llega cuando eliges columna y función. La tarifa promedio es de once cincuenta y nueve en efectivo y de trece sesenta y nueve con tarjeta.",
+        "a3": "Ojo con los vacíos: veintiséis viajes no tienen distrito, y groupby los descarta sin avisar. Con dropna igual a False aparecen como su propio grupo."
+      },
+      "sub": {
+        "a1": "Agrupar son tres pasos. pandas divide los viajes por distrito, aplica el promedio a cada montón y combina los resultados en una sola tabla: una fila por grupo.",
+        "a2": "groupby solo no calcula nada: te devuelve los grupos, listos. El resultado llega cuando eliges columna y función. La tarifa promedio es de 11.59 en efectivo y de 13.69 con tarjeta.",
+        "a3": "Ojo con los vacíos: 26 viajes no tienen distrito, y groupby los descarta sin avisar. Con dropna=False aparecen como su propio grupo."
+      }
+    },
+    {
+      "id": "nombrar",
+      "capitulo": "Resúmenes con nombre",
+      "pantalla": "Título cinético «Ponle nombre a cada resumen» (clave: «nombre»). Celda: agg con nombre (foco en la línea viajes=('fare', 'size')); anotación «nombre = (columna, función)». Salida: tabla de 4 filas. n2: se resalta la fila Queens en verde y al lado tarjeta «45 % de sus viajes salen de JFK o LaGuardia». n3: línea con agg(['mean', 'median', 'max']) y su salida; chip «nombres genéricos: mean, median, max».",
+      "codigo": [
+        "df.groupby('pickup_borough').agg(",
+        "    viajes=('fare', 'size'),",
+        "    tarifa=('fare', 'mean'),",
+        "    propina=('tip', 'mean'),",
+        "    millas=('distance', 'median'),",
+        ").round(2)",
+        "#            viajes  tarifa  propina  millas",
+        "# Bronx          99   21.00     0.15     4.0",
+        "# Brooklyn      383   16.52     0.97     2.6",
+        "# Manhattan    5268   11.15     1.94     1.5",
+        "# Queens        657   24.93     3.04     6.1",
+        "---",
+        "df.groupby('color')['fare'].agg(['mean', 'median', 'max']).round(2)",
+        "#          mean  median    max",
+        "# green    14.04     9.5  150.0",
+        "# yellow   12.92     9.5  150.0"
+      ],
+      "voz": {
+        "n1": "Con punto agg armas un resumen completo. Cada columna nueva se escribe así: el nombre que quieres, igual, y entre paréntesis la columna y la función.",
+        "n2": "Una tabla y se entiende Queens: viajes de seis millas, tarifas de veinticinco dólares. Casi la mitad sale de los aeropuertos.",
+        "n3": "También puedes darle una lista de funciones, pero las columnas se llaman mean, median y max. Con nombres, la tabla ya está lista para un reporte."
+      },
+      "sub": {
+        "n1": "Con .agg() armas un resumen completo. Cada columna nueva se escribe así: el nombre que quieres, =, y entre paréntesis la columna y la función.",
+        "n2": "Una tabla y se entiende Queens: viajes de 6 millas, tarifas de 25 dólares. Casi la mitad sale de los aeropuertos.",
+        "n3": "También puedes darle una lista de funciones, pero las columnas se llaman mean, median y max. Con nombres, la tabla ya está lista para un reporte."
+      }
+    },
+    {
+      "id": "varias",
+      "capitulo": "Varias columnas",
+      "pantalla": "v1: celda con groupby de dos columnas (lista) → salida con índice de dos niveles (8 filas); anotación en la lista: «una lista de columnas». v2: .unstack() → tabla 4 × 2; la columna cash (todo 0.0) se marca con chip morado «la TLC solo registra propinas con tarjeta»; Queens con tarjeta 5.21 en verde grande al lado. v3: línea con as_index=False y su salida plana (4 filas, índice 0–3); chip «columnas normales, no índice».",
+      "codigo": [
+        "m = df.groupby(['pickup_borough', 'payment'])['tip'].mean().round(2)",
+        "m.unstack()",
+        "# payment      cash  credit card",
+        "# Bronx         0.0         0.20",
+        "# Brooklyn      0.0         1.42",
+        "# Manhattan     0.0         2.66",
+        "# Queens        0.0         5.21",
+        "---",
+        "df.groupby(['color', 'payment'], as_index=False)['fare'].mean().round(2)",
+        "#     color      payment   fare",
+        "# 0   green         cash   9.99",
+        "# 1   green  credit card  16.94",
+        "# 2  yellow         cash  12.05",
+        "# 3  yellow  credit card  13.23"
+      ],
+      "voz": {
+        "v1": "Para agrupar por dos cosas, pasa una lista: distrito y forma de pago. Te queda un índice de dos niveles, una fila por cada combinación.",
+        "v2": "Punto unstack sube el segundo nivel a columnas y se lee como tabla. En efectivo todo es cero: los registros solo guardan la propina con tarjeta. Con tarjeta, Queens llega a cinco veintiuno.",
+        "v3": "Y si quieres seguir trabajando con columnas normales, usa as index igual a False: el resultado sale plano, como cualquier DataFrame."
+      },
+      "sub": {
+        "v1": "Para agrupar por dos cosas, pasa una lista: distrito y forma de pago. Te queda un índice de dos niveles, una fila por cada combinación.",
+        "v2": ".unstack() sube el segundo nivel a columnas y se lee como tabla. En efectivo todo es cero: los registros solo guardan la propina con tarjeta. Con tarjeta, Queens llega a 5.21.",
+        "v3": "Y si quieres seguir trabajando con columnas normales, usa as_index=False: el resultado sale plano, como cualquier DataFrame."
+      }
+    },
+    {
+      "id": "contar",
+      "capitulo": "Contar por grupo",
+      "pantalla": "Título cinético «¿size o count?» (clave: «count»). Celda con 4 líneas (foco por línea). Al lado, comparación grande para Brooklyn: «size 383» vs «count 380» y debajo «3 sin forma de pago». t2: nunique: «Manhattan → 153 zonas de destino». t3: value_counts(normalize=True): dos barras apiladas por color (verde 59.1 % tarjeta, amarillo 73.9 % tarjeta), con el valor ya escrito.",
+      "codigo": [
+        "df.groupby('pickup_borough').size()                 # filas: Brooklyn 383",
+        "df.groupby('pickup_borough')['payment'].count()     # sin vacíos: Brooklyn 380",
+        "df.groupby('pickup_borough')['dropoff_zone'].nunique()   # Manhattan 153",
+        "df.groupby('color')['payment'].value_counts(normalize=True).round(3)",
+        "# green   credit card 0.591 · cash 0.409",
+        "# yellow  credit card 0.739 · cash 0.261"
+      ],
+      "voz": {
+        "t1": "Para contar hay dos caminos. Punto size cuenta filas: Brooklyn tiene trescientos ochenta y tres. Punto count cuenta valores no vacíos: trescientos ochenta, porque a tres les falta la forma de pago.",
+        "t2": "Punto nunique cuenta valores distintos: los viajes que salen de Manhattan terminan en ciento cincuenta y tres zonas diferentes.",
+        "t3": "Y value counts dentro de cada grupo, con normalize, da proporciones: en los taxis verdes paga con tarjeta el cincuenta y nueve por ciento; en los amarillos, el setenta y cuatro."
+      },
+      "sub": {
+        "t1": "Para contar hay dos caminos. .size() cuenta filas: Brooklyn tiene 383. .count() cuenta valores no vacíos: 380, porque a 3 les falta la forma de pago.",
+        "t2": ".nunique() cuenta valores distintos: los viajes que salen de Manhattan terminan en 153 zonas diferentes.",
+        "t3": "Y .value_counts() dentro de cada grupo, con normalize=True, da proporciones: en los taxis verdes paga con tarjeta el 59 %; en los amarillos, el 74 %."
+      }
+    },
+    {
+      "id": "pivote",
+      "capitulo": "Tablas dinámicas",
+      "pantalla": "Título cinético «Tablas dinámicas con pivot_table» (clave: «pivot_table»). Celda: pivot_table con index, columns, values, aggfunc y margins (foco por argumento: index = filas, columns = columnas, aggfunc = qué calcula). Salida: tabla 5 × 3 con All; las celdas se tiñen por intensidad (mapa de calor suave), Manhattan-yellow 4,974 la más intensa. Anotación en margins=True: «totales». p2: se resaltan Bronx 83/16 y Brooklyn 313/70 (verde gana) y Manhattan 294/4,974 (amarillo gana). p3: segunda celda con aggfunc='median' y values='fare'; Queens yellow 32.00 en verde grande al lado; AvisoNotebook al final.",
+      "codigo": [
+        "df.pivot_table(index='pickup_borough', columns='color',",
+        "               values='fare', aggfunc='count', margins=True)",
+        "# color      green  yellow   All",
+        "# Bronx         83      16    99",
+        "# Brooklyn     313      70   383",
+        "# Manhattan    294    4974  5268",
+        "# Queens       288     369   657",
+        "# All          978    5429  6407",
+        "---",
+        "df.pivot_table(index='pickup_borough', columns='color',",
+        "               values='fare', aggfunc='median')",
+        "# color      green  yellow",
+        "# Bronx      15.33   27.25",
+        "# Brooklyn   11.50   14.75",
+        "# Manhattan   8.00    8.50",
+        "# Queens      9.00   32.00"
+      ],
+      "voz": {
+        "p1": "Una tabla dinámica es un groupby de dos columnas ya acomodado. Index son las filas, columns las columnas, values qué columna miras y aggfunc qué calculas. Margins agrega los totales.",
+        "p2": "Y cuenta una historia: en Manhattan dominan los amarillos, casi cinco mil viajes; en el Bronx y en Brooklyn ganan los verdes, que se crearon para dar servicio fuera del centro.",
+        "p3": "Cambias aggfunc a la mediana y ves otra cosa: un amarillo que sale de Queens cobra treinta y dos dólares, por los aeropuertos. Todo este código está en el notebook de Colab; el link está en la descripción."
+      },
+      "sub": {
+        "p1": "Una tabla dinámica es un groupby de dos columnas ya acomodado. index son las filas, columns las columnas, values qué columna miras y aggfunc qué calculas. margins agrega los totales.",
+        "p2": "Y cuenta una historia: en Manhattan dominan los amarillos, casi 5,000 viajes; en el Bronx y en Brooklyn ganan los verdes, que se crearon para dar servicio fuera del centro.",
+        "p3": "Cambias aggfunc a la mediana y ves otra cosa: un amarillo que sale de Queens cobra 32 dólares, por los aeropuertos. Todo este código está en el notebook de Colab; el link está en la descripción."
+      }
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas (Ejemplo simplificado): Industria «Tienda · ventas por sucursal» (groupby + sum → Centro 350) · Ciencia «Laboratorio · mínimo y máximo por sensor» (agg(['min', 'max']) → A 21.5–23.1) · Día a día «Gastos · mes × categoría» (pivot_table → feb comida 370).",
+      "codigo": [
+        "ventas.groupby('sucursal')['monto'].sum()                 # Centro 350 · Norte 170 · Sur 50",
+        "lecturas.groupby('sensor')['temp'].agg(['min', 'max'])    # A 21.5–23.1 · B 18.4–19.0",
+        "gastos.pivot_table(index='mes', columns='categoria',",
+        "                   values='monto', aggfunc='sum')          # feb: comida 370 · renta 900"
+      ],
+      "voz": {
+        "x1": "En una tienda, las ventas por sucursal salen con un groupby y una suma.",
+        "x2": "En un laboratorio, el mínimo y el máximo de cada sensor, con agg.",
+        "x3": "Y en tus gastos, una tabla dinámica de meses por categoría te dice a dónde se va el dinero."
+      },
+      "sub": {
+        "x1": "En una tienda, las ventas por sucursal salen con un groupby y una suma.",
+        "x2": "En un laboratorio, el mínimo y el máximo de cada sensor, con agg.",
+        "x3": "Y en tus gastos, una tabla dinámica de meses por categoría te dice a dónde se va el dinero."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos: celda con transform (foco en transform('mean')); salida de 3 filas (tip vs prom_distrito 1.94); anotación «mismo largo que df: un valor por fila». Al lado, grande: «2,918 viajes» y «arriba del promedio de su distrito». Chip 1 «groupby resume» · chip 2 «transform devuelve una columna».",
+      "codigo": [
+        "df['prom_distrito'] = df.groupby('pickup_borough')['tip'].transform('mean')",
+        "df[['pickup_borough', 'tip', 'prom_distrito']].head(3).round(2)",
+        "#   pickup_borough   tip  prom_distrito",
+        "# 0     Manhattan   2.15           1.94",
+        "# 1     Manhattan   0.00           1.94",
+        "# 2     Manhattan   2.36           1.94",
+        "print((df['tip'] > df['prom_distrito']).sum())    # 2918"
+      ],
+      "voz": {
+        "pl1": "En ciencia de datos, el promedio de un grupo se vuelve una variable. Con transform, cada viaje recibe el promedio de su distrito, en una columna del mismo largo.",
+        "pl2": "Así comparas cada fila con su grupo: dos mil novecientos dieciocho viajes dejaron más propina que el promedio de su distrito. Esa comparación es la que un modelo aprovecha."
+      },
+      "sub": {
+        "pl1": "En ciencia de datos, el promedio de un grupo se vuelve una variable. Con transform, cada viaje recibe el promedio de su distrito, en una columna del mismo largo.",
+        "pl2": "Así comparas cada fila con su grupo: 2,918 viajes dejaron más propina que el promedio de su distrito. Esa comparación es la que un modelo aprovecha."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "RetoResumen. Reto: «Solo tarjeta · agrupa por color y distrito de origen con agg con nombre (viajes y propina promedio): 1) ¿qué combinación deja la propina promedio más alta? 2) ¿de cuánto es? 3) ¿cuántos viajes tiene?». Pista: «groupby(['color', 'pickup_borough']).agg(...) y sort_values · escribe tus respuestas en los comentarios». Resumen en 3 tarjetas: «dividir → aplicar → combinar» · «agg con nombre · size vs count» · «pivot_table = filas × columnas».",
+      "codigo": [],
+      "voz": {
+        "r1": "Tu reto: quédate con los viajes pagados con tarjeta y agrupa por color y distrito de origen, con viajes y propina promedio. ¿Qué combinación deja más propina, de cuánto es y cuántos viajes tiene? Escríbelo en los comentarios.",
+        "r2": "Resumen: agrupar es dividir, aplicar y combinar, y siempre eliges la columna antes de la función.",
+        "r3": "Agg con nombre arma tablas para reportes; size cuenta filas y count, valores. Y pivot table acomoda dos agrupaciones en filas y columnas."
+      },
+      "sub": {
+        "r1": "Tu reto: quédate con los viajes pagados con tarjeta y agrupa por color y distrito de origen, con viajes y propina promedio. ¿Qué combinación deja más propina, de cuánto es y cuántos viajes tiene? Escríbelo en los comentarios.",
+        "r2": "Resumen: agrupar es dividir, aplicar y combinar, y siempre eliges la columna antes de la función.",
+        "r3": ".agg() con nombre arma tablas para reportes; .size() cuenta filas y .count(), valores. Y pivot_table acomoda dos agrupaciones en filas y columnas."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "CierreCurso: tarjeta «SIGUIENTE · Pandas intermedio · seguimos con datos reales» con el logo de pandas en su tarjeta blanca + AvisoNotebook con la ruta del notebook. Cierre del canal; la mitad derecha libre para la pantalla final.",
+      "codigo": [],
+      "voz": {
+        "z1": "Ya sabes agrupar y resumir. En el próximo video de pandas intermedio seguimos con datos reales. El notebook está en la descripción."
+      },
+      "sub": {
+        "z1": "Ya sabes agrupar y resumir. En el próximo video de pandas intermedio seguimos con datos reales. El notebook está en la descripción."
+      }
+    }
+  ]
+}

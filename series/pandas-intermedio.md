@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** video 1 en main, listo para subir · video 2 renderizado; falta elegir miniatura y hacer merge.
+**Estado:** videos 1 y 2 en main, listos para subir · video 3 renderizado (miniatura B elegida), falta merge · video 4 en guion.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -24,8 +24,9 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
-| 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | renderizado |
+| 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | en main |
 | 3 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `03-filtrar-ordenar-columnas.ipynb` | renderizado |
+| 4 | Agrupar y tablas resumen \| Pandas intermedio (propuesto) | groupby pandas | `04-agrupar-y-tablas-resumen.ipynb` | guion para aprobar |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
@@ -75,3 +76,20 @@ Datos: los mismos `taxis.csv` del video 2 (la TLC solo registra propinas pagadas
 | (3 ejemplos) | Dónde se usa | Tienda `isin` · laboratorio `between` · gastos `sort_values` |
 | (plus) | Plus: Ciencia de Datos | Preparar para un modelo: solo tarjeta + `propina_alta` (54 % son 1) |
 | (reto) | Reto y resumen | Tarjeta + Manhattan/Brooklyn + tarifa 10–20 → 1,407 viajes · 22.3 % · Times Sq/Theatre District |
+
+## Video 4 · Grouping and Summary Tables
+Guion: `src/guiones/i04-agrupar.json` → `out/guiones/i04-agrupar.md` (~5:13 estimado; con la voz real suele bajar).
+Datos: los mismos `taxis.csv` (6,407 viajes con distrito de origen).
+
+| Contenido del dueño | Capítulo | Qué se ve |
+|---|---|---|
+| (gancho) | ¿Dónde dejan más propina? | `groupby().mean()` con texto → TypeError; `['tip']` → Queens 3.04 · Bronx 0.15, antes de 0:15 |
+| (intro) | — | Intro 3D de pandas («Curso de pandas intermedio») |
+| 1. Understanding Pandas Grouping | Entender la agrupación | **3D:** dividir → aplicar → combinar (641 cubos); `DataFrameGroupBy`; efectivo 11.59 vs tarjeta 13.69; `dropna=False` (26 sin distrito) |
+| 2. Named Aggregation Summaries | Resúmenes con nombre | `agg(viajes=…, tarifa=…, propina=…, millas=…)`; Queens: 6.1 millas, 24.93, 45 % desde aeropuertos |
+| 3. Grouping by Multiple Columns | Varias columnas | lista de columnas, `unstack` (tarjeta Queens 5.21), `as_index=False` |
+| 4. Grouped Counting Methods | Contar por grupo | `size` 383 vs `count` 380 · `nunique` 153 · `value_counts(normalize=True)` 59 % / 74 % |
+| 5. Building Pivot Tables | Tablas dinámicas | `pivot_table(..., margins=True)`: verdes ganan en Bronx y Brooklyn; mediana Queens amarillo 32.00 |
+| (3 ejemplos) | Dónde se usa | Tienda `sum` · laboratorio `agg(['min','max'])` · gastos `pivot_table` |
+| (plus) | Plus: Ciencia de Datos | `transform('mean')`: 2,918 viajes arriba del promedio de su distrito |
+| (reto) | Reto y resumen | Tarjeta · color × distrito → amarillo Queens, 7.51, 242 viajes |
