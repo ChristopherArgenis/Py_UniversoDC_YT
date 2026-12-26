@@ -25,7 +25,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 |---|---|---|---|---|
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
 | 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | renderizado |
-| 4 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `04-filtrar-ordenar-columnas.ipynb` | renderizado |
+| 3 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `03-filtrar-ordenar-columnas.ipynb` | renderizado |
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
@@ -59,8 +59,8 @@ Datos: `taxis.csv`, 6,433 viajes de taxi de NYC (marzo de 2019).
 | (plus) | Plus: Ciencia de Datos | Ingeniería de variables: `hora`, `dia`, `finde` |
 | (reto) | Reto y resumen | Duración en minutos: 50 viajes de más de 1 h · el más largo 107.7 min · martes |
 
-## Video 4 · Filtering, Sorting, and New Columns
-Guion: `src/guiones/i04-filtrar.json` → `out/guiones/i04-filtrar.md` (4:59 con la voz real, con la intro).
+## Video 3 · Filtering, Sorting, and New Columns
+Guion: `src/guiones/i03-filtrar.json` → `out/guiones/i03-filtrar.md` (4:59 con la voz real, con la intro).
 Datos: los mismos `taxis.csv` del video 2 (la TLC solo registra propinas pagadas con tarjeta).
 
 | Contenido del dueño | Capítulo | Qué se ve |

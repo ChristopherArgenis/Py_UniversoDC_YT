@@ -603,23 +603,23 @@ Plantilla por video:
 **Comentario fijado:** 🚕 Reto: calcula cuánto dura cada viaje en minutos. ¿Cuántos viajes duraron más de una hora, cuánto duró el más largo y qué día de la semana fue? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video 1: 342 filas, aleta promedio 200.9 mm y 9 'unknown'.)
 **Solución (para responder comentarios):** minutos = (dropoff - pickup).dt.total_seconds() / 60 → 50 viajes de más de 60 min · el más largo 107.7 min · martes (Tuesday)
 
-## Pandas intermedio · 04 · Filtrar, ordenar y crear columnas
+## Pandas intermedio · 03 · Filtrar, ordenar y crear columnas
 **Título (elegido por el dueño):** Filtrar, ordenar y crear columnas | Pandas intermedio
 **Alternativas:** Filtros, orden y columnas nuevas | Pandas intermedio · Filtros combinados y columnas nuevas | Pandas intermedio
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: `&` sin paréntesis → TypeError → con paréntesis 81 viajes en ≈0:12; intro del logo después del gancho)
 **3D:** 16 torres (propinas reales de los primeros 16 viajes con tarjeta) que se ordenan de mayor a menor, con el look de cine
-**Video:** `out/I04-Filtrar.mp4` (4:59, 1920×1080)
-**Miniatura (elegida por el dueño):** `Mini-I04-B` · estilo neón: «(&)» gigante + «¿por qué truena?» + los 5 temas como nodos de neón alrededor del logo de pandas, sobre ciudad nocturna 3D con bruma (alternativa: `Mini-I04`, embudo 3D)
-**Notebook:** Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Video:** `out/I03-Filtrar.mp4` (4:59, 1920×1080)
+**Miniatura (elegida por el dueño):** `Mini-I03-B` · estilo neón: «(&)» gigante + «¿por qué truena?» + los 5 temas como nodos de neón alrededor del logo de pandas, sobre ciudad nocturna 3D con bruma (alternativa: `Mini-I03`, embudo 3D)
+**Notebook:** Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
-**Descripción:** `videos/i04-filtrar/descripcion.txt`
+**Descripción:** `videos/i03-filtrar/descripcion.txt`
 
 **Descripción:**
 > Aprende a filtrar, ordenar y crear columnas nuevas en pandas: combinar filtros con & | ~, isin, between, sort_values, nlargest, columnas calculadas, map, np.where y pd.cut.
 > ¿Por qué truena un filtro con dos condiciones? La solución aparece en los primeros 15 segundos.
 >
 > 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
-> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb
 >
 > Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York combinas filtros (y por qué siempre van entre paréntesis), filtras con listas y rangos, ordenas por una y por dos columnas, calculas el porcentaje de propina y la velocidad de cada viaje (y descubres un dato imposible) y recodificas valores en categorías nuevas. Plus: cómo se preparan los datos para un modelo. Todo con pandas 3.
 >

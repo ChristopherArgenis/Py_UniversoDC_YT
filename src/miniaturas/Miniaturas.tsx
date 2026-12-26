@@ -1000,9 +1000,9 @@ export const MiniI02D: React.FC = () => (
   </FondoPandas>
 );
 
-// ================================================================ Pandas intermedio · 4 · Filtrar, ordenar y crear columnas
+// ================================================================ Pandas intermedio · 3 · Filtrar, ordenar y crear columnas
 // Un solo ejemplo real (el gancho): de 6,433 viajes, el filtro tarifa > 50 y propina > 10 deja 81. Embudo 3D «pro».
-export const MiniI04: React.FC = () => (
+export const MiniI03: React.FC = () => (
   <FondoPandas>
     <AbsoluteFill style={{ background: "radial-gradient(ellipse 260px 300px at 820px 470px, #3ddc8422, transparent 70%)" }} />
     <div style={{ position: "absolute", left: 66, top: 70, fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1.02, color: C.ink, ...CONTORNO }}>
@@ -1025,18 +1025,18 @@ export const MiniI04: React.FC = () => (
 
 // B · Estilo «neón» (referencia del dueño): los 5 temas del video como nodos en órbita alrededor del logo de pandas;
 // texto gigante «(&)» = la trampa del gancho; frase «¿por qué truena?»; dato real abajo.
-const CX4 = 905;
-const CY4 = 380;
-const R4 = 225;
-const NODOS_I04 = [
+const CX3 = 905;
+const CY3 = 380;
+const R3 = 225;
+const NODOS_I03 = [
   { ang: -90, color: NEON.cian, Icono: Funnel, etiqueta: "COMBINAR" },
   { ang: -18, color: NEON.amarillo, Icono: ListFilter, etiqueta: "LISTAS Y RANGOS" },
   { ang: 54, color: NEON.morado, Icono: ArrowDownWideNarrow, etiqueta: "ORDENAR", abajo: true },
   { ang: 126, color: NEON.rojo, Icono: Replace, etiqueta: "RECODIFICAR", abajo: true },
   { ang: 198, color: NEON.verde, Icono: Columns3, etiqueta: "COLUMNAS" },
-].map((n) => ({ ...n, x: CX4 + R4 * Math.cos((n.ang * Math.PI) / 180), y: CY4 + R4 * Math.sin((n.ang * Math.PI) / 180) }));
+].map((n) => ({ ...n, x: CX3 + R3 * Math.cos((n.ang * Math.PI) / 180), y: CY3 + R3 * Math.sin((n.ang * Math.PI) / 180) }));
 
-export const MiniI04B: React.FC = () => (
+export const MiniI03B: React.FC = () => (
   <FondoNeon>
     <div style={{ position: "absolute", left: 56, top: 40 }}>
       <Pildora color={NEON.cian} size={30} brillo>PANDAS INTERMEDIO</Pildora>
@@ -1048,11 +1048,11 @@ export const MiniI04B: React.FC = () => (
       truena?
     </FraseNeon>
     <div style={{ position: "absolute", left: 60, top: 672, fontFamily: MONO_MINI, fontSize: 20, color: "#cfe9f5", opacity: 0.85 }}>6,433 viajes reales de taxi · NYC 2019</div>
-    <Orbita cx={CX4} cy={CY4} r={R4} nodos={NODOS_I04} />
-    {NODOS_I04.map((n) => (
+    <Orbita cx={CX3} cy={CY3} r={R3} nodos={NODOS_I03} />
+    {NODOS_I03.map((n) => (
       <NodoNeon key={n.etiqueta} x={n.x} y={n.y} color={n.color} Icono={n.Icono} etiqueta={n.etiqueta} abajo={n.abajo} />
     ))}
-    <NodoCentral x={CX4} y={CY4} d={168}>
+    <NodoCentral x={CX3} y={CY3} d={168}>
       <LogoPandasSvg alto={108} />
     </NodoCentral>
   </FondoNeon>
