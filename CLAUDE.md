@@ -232,6 +232,7 @@ casos reales). C si la serie es una secuencia estricta (cada tema necesita el an
 4. **Elemento visual claro:** el logo grande y nítido, más un gráfico simple, una tabla limpia o una flecha de
    «antes y después», sin texto minúsculo. Nada de capturas con bloques largos de código.
 5. **Zonas seguras:** margen libre en las esquinas, sobre todo abajo a la derecha (la duración del video).
+**Estilo neón (elegido por el dueño para Pandas intermedio 4, a partir de su referencia):** `src/kit/miniNeon.tsx` → `FondoNeon` (ciudad 3D con bruma azul verdosa, red de datos, partículas, viñeta), `TextoGigante` (degradado blanco→cian con brillo), `FraseNeon` (amarilla, inclinada), `NodoNeon` (disco oscuro + aro de neón + icono Lucide, licencia ISC) con `Pildora`, `Orbita` y `NodoCentral` (logo a color sobre disco blanco). Ejemplo: `Mini-I04-B`. Admite más de 3 elementos y chip de serie (excepción aprobada a las reglas de arriba).
 La identidad de serie queda en el fondo, la paleta, la tipografía y el encuadre (`FondoPandas` en `Miniaturas.tsx`).
 
 ## Miniaturas (criterios del dueño)

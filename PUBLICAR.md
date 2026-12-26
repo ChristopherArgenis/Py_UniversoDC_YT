@@ -609,7 +609,7 @@ Plantilla por video:
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: `&` sin paréntesis → TypeError → con paréntesis 81 viajes en ≈0:12; intro del logo después del gancho)
 **3D:** 16 torres (propinas reales de los primeros 16 viajes con tarjeta) que se ordenan de mayor a menor, con el look de cine
 **Video:** `out/I04-Filtrar.mp4` (4:59, 1920×1080)
-**Miniatura:** `Mini-I04` («6,433 VIAJES… SOLO 81» + embudo 3D «pro»: vidrio oscuro, aro de metal, cubos de cerámica; salen 3 verdes)
+**Miniatura (elegida por el dueño):** `Mini-I04-B` · estilo neón: «(&)» gigante + «¿por qué truena?» + los 5 temas como nodos de neón alrededor del logo de pandas, sobre ciudad nocturna 3D con bruma (alternativa: `Mini-I04`, embudo 3D)
 **Notebook:** Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i04-filtrar/descripcion.txt`
