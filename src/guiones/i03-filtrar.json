@@ -1,10 +1,10 @@
 {
-  "_nota": "Pandas intermedio · Video 4 (numeración del dueño). ESTILO 2 (rejilla, karaoke, foco/anotación, Shift+Enter, sin contadores). LEY de apertura: gancho = trampa real (& sin paréntesis → TypeError) y la solución en pantalla antes de 0:15 → 81 viajes. Intro 3D de pandas justo después del gancho (regla: en todos los videos). Plantilla A con los 5 subtemas del dueño en orden. Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC Taxi & Limousine Commission, copia pública de seaborn-data, taxis.csv, 6,433 viajes); la TLC solo registra propinas pagadas con tarjeta. Escena 3D con el look de cine: 16 torres que se ordenan (propinas reales). Salidas verificadas con pandas 3.0.5. Reto: 1407 · 22.3 · Times Sq/Theatre District.",
-  "id": "i04-filtrar",
+  "_nota": "Pandas intermedio · Video 3. ESTILO 2 (rejilla, karaoke, foco/anotación, Shift+Enter, sin contadores). LEY de apertura: gancho = trampa real (& sin paréntesis → TypeError) y la solución en pantalla antes de 0:15 → 81 viajes. Intro 3D de pandas justo después del gancho (regla: en todos los videos). Plantilla A con los 5 subtemas del dueño en orden. Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC Taxi & Limousine Commission, copia pública de seaborn-data, taxis.csv, 6,433 viajes); la TLC solo registra propinas pagadas con tarjeta. Escena 3D con el look de cine: 16 torres que se ordenan (propinas reales). Salidas verificadas con pandas 3.0.5. Reto: 1407 · 22.3 · Times Sq/Theatre District.",
+  "id": "i03-filtrar",
   "titulo": "Filtrar, ordenar y crear columnas | Pandas intermedio",
   "serie": "Pandas intermedio",
   "plantilla": "A",
-  "notebook": "Notebook/Pandas-Intermedio/04-filtrar-ordenar-columnas.ipynb",
+  "notebook": "Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb",
   "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",

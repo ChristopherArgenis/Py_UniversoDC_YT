@@ -1,0 +1,263 @@
+{
+  "_nota": "Pandas intermedio · Video 5 (último de la serie). ESTILO 2 (rejilla, karaoke, foco/anotación, Shift+Enter, sin contadores). LEY de apertura: gancho = trampa real (merge por defecto es inner: 6,433 → 6,388 sin error) y la solución en pantalla antes de 0:15 (how='left', indicator=True → 6,433; left_only 45). Intro 3D de pandas justo después del gancho. Plantilla A con los 5 subtemas del dueño en orden. Datos reales: viajes de taxi de NYC, marzo de 2019 (NYC Taxi & Limousine Commission, copia pública de seaborn-data, taxis.csv, 6,433 viajes). Tabla zonas: las 213 zonas con su distrito que aparecen en esos mismos viajes (sacada del archivo; viajes = taxis sin las columnas de distrito). amarillos/verdes: el archivo separado por color (la TLC publica un archivo por tipo de taxi). zonas_mal: Ejemplo simplificado (JFK y LaGuardia repetidas). Escena 3D con el look de cine: los viajes lanzan un hilo de luz a su zona. Salidas verificadas con pandas 3.0.5. Reto: 801 viajes cambian de distrito · Queens → Manhattan · 224.",
+  "id": "i05-combinar",
+  "titulo": "Combinar tablas | Pandas intermedio",
+  "serie": "Pandas intermedio",
+  "plantilla": "A",
+  "notebook": "Notebook/Pandas-Intermedio/05-combinar-tablas.ipynb",
+  "aprobado": true,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#e70488",
+  "subtitulos": true,
+  "estilo": 2,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Dónde quedaron 45 viajes?",
+      "pantalla": "Cuadro 0: dos tablas lado a lado: «viajes 6,433 filas» (azul) y «zonas 213 filas» (azul); debajo, celda con viajes.merge(zonas, ...) → salida «6388» y, al lado, grande en morado «−45 viajes» y «sin error». En g2 (≈0:09) entra la celda corregida (vivo + Shift+Enter): how='left', indicator=True → 6,433 en verde y la cuenta both 6,388 · left_only 45. Anotación en how='left': «conserva todos los viajes». g3: chips de los 5 temas. Fuente abajo: NYC TLC 2019 (copia de seaborn-data).",
+      "codigo": [
+        "m = viajes.merge(zonas, left_on='dropoff_zone', right_on='zona')",
+        "len(m)                                   # 6388  (¡faltan 45!)",
+        "---",
+        "m = viajes.merge(zonas, left_on='dropoff_zone', right_on='zona',",
+        "                 how='left', indicator=True)",
+        "len(m)                                   # 6433",
+        "m['_merge'].value_counts()               # both 6388 · left_only 45"
+      ],
+      "voz": {
+        "g1": "Juntas seis mil cuatrocientos treinta y tres viajes de taxi con su tabla de zonas, y quedan seis mil trescientos ochenta y ocho. Cuarenta y cinco viajes desaparecieron, sin un solo error.",
+        "g2": "Merge, por defecto, solo deja las filas que encuentran pareja. Con how igual a left conservas todos los viajes, e indicator te dice cuáles no la encontraron: justo esos cuarenta y cinco.",
+        "g3": "Hoy vas a apilar tablas, a unirlas con merge, a elegir bien cómo unirlas, a validar la unión y a encontrar las filas sin pareja."
+      },
+      "sub": {
+        "g1": "Juntas 6,433 viajes de taxi con su tabla de zonas, y quedan 6,388. 45 viajes desaparecieron, sin un solo error.",
+        "g2": "merge, por defecto, solo deja las filas que encuentran pareja. Con how='left' conservas todos los viajes, e indicator te dice cuáles no la encontraron: justo esos 45.",
+        "g3": "Hoy vas a apilar tablas, a unirlas con merge, a elegir bien cómo unirlas, a validar la unión y a encontrar las filas sin pareja."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro-Pandas (7 s, sin voz) con el texto «Curso de pandas intermedio». La música baja durante la intro.",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
+      "id": "apilar",
+      "capitulo": "Apilar tablas con concat",
+      "pantalla": "c1: dos tablas, «amarillos 5,451» (amarillo) y «verdes 982» (verde), una encima de otra; celda con pd.concat → 6,433 filas. c2: anotación en el índice: los dos empiezan en 0 → df.loc[0] devuelve 2 filas (morado «índice repetido»); línea con ignore_index=True → índice 0 a 6432 en verde. c3: Cuidado: si una tabla dice 'fare' y la otra 'tarifa', concat no truena: crea dos columnas llenas de NaN (982 y 5,451 vacíos). Chip «concat junta por nombre de columna».",
+      "codigo": [
+        "amarillos.shape, verdes.shape          # (5451, 12) (982, 12)",
+        "todos = pd.concat([amarillos, verdes])",
+        "len(todos), len(todos.loc[0])          # 6433 2   ← índice repetido",
+        "todos = pd.concat([amarillos, verdes], ignore_index=True)",
+        "todos.index[-1]                         # 6432",
+        "---",
+        "verdes2 = verdes.rename(columns={'fare': 'tarifa'})",
+        "mal = pd.concat([amarillos, verdes2], ignore_index=True)",
+        "mal['fare'].isna().sum(), mal['tarifa'].isna().sum()   # 982 5451"
+      ],
+      "voz": {
+        "c1": "La forma más simple de combinar es apilar. Si los amarillos y los verdes llegan en dos tablas, pd punto concat las pone una debajo de la otra: seis mil cuatrocientos treinta y tres viajes.",
+        "c2": "Pero cada tabla traía su índice desde cero, y ahora el cero aparece dos veces. Con ignore index igual a True, pandas numera de nuevo, del cero al seis mil cuatrocientos treinta y dos.",
+        "c3": "Ojo: concat junta por nombre de columna. Si una tabla dice fare y la otra tarifa, no truena: crea dos columnas a medias, llenas de vacíos."
+      },
+      "sub": {
+        "c1": "La forma más simple de combinar es apilar. Si los amarillos y los verdes llegan en dos tablas, pd.concat() las pone una debajo de la otra: 6,433 viajes.",
+        "c2": "Pero cada tabla traía su índice desde cero, y ahora el 0 aparece dos veces. Con ignore_index=True, pandas numera de nuevo, del 0 al 6,432.",
+        "c3": "Ojo: concat junta por nombre de columna. Si una tabla dice fare y la otra tarifa, no truena: crea dos columnas a medias, llenas de vacíos."
+      }
+    },
+    {
+      "id": "unir",
+      "capitulo": "Unir tablas con merge",
+      "pantalla": "u1: Three.js con el look de cine: a la izquierda una columna de fichas de viajes (azules) con el nombre de su zona; a la derecha la tabla de zonas (213 fichas) con su distrito. Cada viaje lanza un hilo de luz hacia la ficha de su zona y recibe su distrito (verde). Las fichas sin pareja quedan apagadas en morado. u2: celda con merge (foco en left_on / right_on); anotación «la llave: misma zona, distinto nombre de columna». Salida: 3 filas pickup_zone → distrito (Manhattan). u3: value_counts del distrito nuevo: Manhattan 5,268 · Queens 657 · Brooklyn 383 · Bronx 99 · NaN 26.",
+      "codigo": [
+        "zonas.head(2)",
+        "#                       zona distrito",
+        "# 0  Allerton/Pelham Gardens    Bronx",
+        "# 1             Bedford Park    Bronx",
+        "con_distrito = viajes.merge(zonas, left_on='pickup_zone',",
+        "                            right_on='zona', how='left')",
+        "con_distrito[['pickup_zone', 'distrito']].head(3)",
+        "# 0        Lenox Hill West  Manhattan",
+        "# 1  Upper West Side South  Manhattan",
+        "# 2          Alphabet City  Manhattan",
+        "---",
+        "con_distrito['distrito'].value_counts(dropna=False)",
+        "# Manhattan 5268 · Queens 657 · Brooklyn 383 · Bronx 99 · NaN 26"
+      ],
+      "voz": {
+        "u1": "Merge no apila: une de lado. Cada viaje busca su zona en la otra tabla y se trae su distrito, como un buscarv de Excel, pero para miles de filas a la vez.",
+        "u2": "La llave es la zona. En viajes se llama pickup zone y en zonas se llama zona, así que usas left on y right on. Si se llamaran igual, bastaría con on.",
+        "u3": "Y ya tienes una columna nueva: Manhattan, cinco mil doscientos sesenta y ocho viajes. Los veintiséis sin zona de origen quedan vacíos, pero siguen ahí."
+      },
+      "sub": {
+        "u1": "merge no apila: une de lado. Cada viaje busca su zona en la otra tabla y se trae su distrito, como un BUSCARV de Excel, pero para miles de filas a la vez.",
+        "u2": "La llave es la zona. En viajes se llama pickup_zone y en zonas se llama zona, así que usas left_on y right_on. Si se llamaran igual, bastaría con on.",
+        "u3": "Y ya tienes una columna nueva: Manhattan, 5,268 viajes. Los 26 sin zona de origen quedan vacíos, pero siguen ahí."
+      }
+    },
+    {
+      "id": "elegir",
+      "capitulo": "Unir con criterio",
+      "pantalla": "e1: título cinético «¿Cuántas filas quedan?» (clave: «filas»); celda con un ciclo sobre how = inner, left, right, outer; a la derecha 4 barras con su valor ya puesto (sin contador): inner 6,407 · left 6,433 · right 6,426 · outer 6,452, cada una con su chip: «solo con pareja» · «todos los viajes» · «todas las zonas» · «todo». e2: anotación en right: «+19 zonas sin viajes»; en outer: «+26 viajes sin zona +19 zonas». e3: celda con dos merges encadenados (zona de subida y de bajada) y suffixes=('_sube', '_baja'); salida con las 4 columnas nuevas; chip «trae solo las columnas que necesitas».",
+      "codigo": [
+        "for h in ['inner', 'left', 'right', 'outer']:",
+        "    m = viajes.merge(zonas, left_on='pickup_zone', right_on='zona', how=h)",
+        "    print(h, len(m))",
+        "# inner 6407 · left 6433 · right 6426 · outer 6452",
+        "---",
+        "r = (viajes",
+        "     .merge(zonas, left_on='pickup_zone', right_on='zona', how='left')",
+        "     .merge(zonas, left_on='dropoff_zone', right_on='zona', how='left',",
+        "            suffixes=('_sube', '_baja')))",
+        "r.columns[-4:].tolist()",
+        "# ['zona_sube', 'distrito_sube', 'zona_baja', 'distrito_baja']"
+      ],
+      "voz": {
+        "e1": "El parámetro how decide qué filas sobreviven. Inner deja solo las que tienen pareja; left, todos los viajes; right, todas las zonas; y outer, todo, aunque no tenga pareja.",
+        "e2": "Por eso right da seis mil cuatrocientos veintiséis: diecinueve zonas no tienen ni un viaje de recogida. Y outer suma los dos huecos.",
+        "e3": "Si unes dos veces con la misma tabla, para la zona de subida y la de bajada, las columnas chocan. Suffixes les pone apellido: sube y baja."
+      },
+      "sub": {
+        "e1": "El parámetro how decide qué filas sobreviven. inner deja solo las que tienen pareja; left, todos los viajes; right, todas las zonas; y outer, todo, aunque no tenga pareja.",
+        "e2": "Por eso right da 6,426: 19 zonas no tienen ni un viaje de recogida. Y outer suma los dos huecos.",
+        "e3": "Si unes dos veces con la misma tabla, para la zona de subida y la de bajada, las columnas chocan. suffixes les pone apellido: _sube y _baja."
+      }
+    },
+    {
+      "id": "validar",
+      "capitulo": "Validar la unión",
+      "pantalla": "v1: Ejemplo simplificado (rótulo): alguien agregó otra vez las filas de JFK y LaGuardia a la tabla de zonas (215 filas). Celda: el merge pasa de 6,433 a 6,730 filas; grande en morado «+297 viajes fantasma» (los 297 viajes desde los aeropuertos, duplicados). v2: misma línea con validate='many_to_one' → MergeError en morado: «Merge keys are not unique in right dataset; not a many-to-one merge»; anotación «falla en voz alta». v3: con la tabla buena pasa y len sigue en 6,433 (verde); chips «many_to_one: muchos viajes, una zona» · «compara len antes y después».",
+      "codigo": [
+        "zonas_mal.shape                          # (215, 2)  JFK y LaGuardia repetidas",
+        "m = viajes.merge(zonas_mal, left_on='pickup_zone', right_on='zona', how='left')",
+        "len(m)                                   # 6730  (+297 viajes fantasma)",
+        "---",
+        "viajes.merge(zonas_mal, left_on='pickup_zone', right_on='zona', how='left',",
+        "             validate='many_to_one')",
+        "# MergeError: Merge keys are not unique in right dataset; not a many-to-one merge",
+        "---",
+        "ok = viajes.merge(zonas, left_on='pickup_zone', right_on='zona', how='left',",
+        "                  validate='many_to_one')",
+        "len(ok) == len(viajes)                   # True"
+      ],
+      "voz": {
+        "v1": "El error más peligroso de merge no truena. Si una zona aparece dos veces en la tabla de zonas, cada viaje de esa zona se duplica. Con los aeropuertos repetidos, salen doscientos noventa y siete viajes fantasma.",
+        "v2": "Validate te protege. Many to one significa muchos viajes y una sola zona por llave. Si la tabla de zonas tiene llaves repetidas, merge falla en voz alta y te dice cuáles.",
+        "v3": "Con la tabla buena, pasa. Y una costumbre que salva análisis: compara el número de filas antes y después de cada merge."
+      },
+      "sub": {
+        "v1": "El error más peligroso de merge no truena. Si una zona aparece dos veces en la tabla de zonas, cada viaje de esa zona se duplica. Con los aeropuertos repetidos, salen 297 viajes fantasma.",
+        "v2": "validate te protege. many_to_one significa muchos viajes y una sola zona por llave. Si la tabla de zonas tiene llaves repetidas, merge falla en voz alta y te dice cuáles.",
+        "v3": "Con la tabla buena, pasa. Y una costumbre que salva análisis: compara el número de filas antes y después de cada merge."
+      }
+    },
+    {
+      "id": "sinpareja",
+      "capitulo": "Filas sin pareja",
+      "pantalla": "s1: celda con indicator=True y value_counts de _merge: both 6,388 · left_only 45 · right_only 0; anotación en indicator: «una columna que dice de dónde vino cada fila». s2: filtro left_only → 3 filas con dropoff_zone NaN y tarifas 80.0, 120.0, 17.0; al lado, grande: «43.84 vs 13.09» · «tarifa promedio: sin zona de destino vs todos». s3: al revés: zonas sin ningún viaje de recogida → 19 (sin desglose por distrito: es el ejercicio 2 del notebook); chip «left_only = filas de la tabla izquierda sin pareja». AvisoNotebook al final.",
+      "codigo": [
+        "m = viajes.merge(zonas, left_on='dropoff_zone', right_on='zona',",
+        "                 how='left', indicator=True)",
+        "m['_merge'].value_counts()     # both 6388 · left_only 45 · right_only 0",
+        "sin = m[m['_merge'] == 'left_only']",
+        "sin[['dropoff_zone', 'fare']].head(3)",
+        "#      dropoff_zone   fare",
+        "# 42            NaN   80.0",
+        "# 622           NaN  120.0",
+        "# 711           NaN   17.0",
+        "---",
+        "z = zonas.merge(viajes[['pickup_zone']].drop_duplicates(),",
+        "                left_on='zona', right_on='pickup_zone', how='left', indicator=True)",
+        "(z['_merge'] == 'left_only').sum()       # 19 zonas sin viajes de recogida"
+      ],
+      "voz": {
+        "s1": "Indicator agrega la columna merge, que dice de dónde vino cada fila: de las dos tablas, solo de la izquierda o solo de la derecha.",
+        "s2": "Filtras left only y ahí están los cuarenta y cinco: viajes sin zona de destino registrada. Y no son cualquier viaje: cobran cuarenta y tres dólares en promedio, más del triple que el resto. Si los pierdes, tu análisis cambia.",
+        "s3": "También funciona al revés: diecinueve zonas de la ciudad no tienen ni un viaje de recogida en estos datos. Todo este código está en el notebook de Colab; el link está en la descripción."
+      },
+      "sub": {
+        "s1": "indicator agrega la columna _merge, que dice de dónde vino cada fila: de las dos tablas, solo de la izquierda o solo de la derecha.",
+        "s2": "Filtras left_only y ahí están los 45: viajes sin zona de destino registrada. Y no son cualquier viaje: cobran 43.84 dólares en promedio, más del triple que el resto. Si los pierdes, tu análisis cambia.",
+        "s3": "También funciona al revés: 19 zonas de la ciudad no tienen ni un viaje de recogida en estos datos. Todo este código está en el notebook de Colab; el link está en la descripción."
+      }
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas (Ejemplo simplificado): Industria «Tienda · ventas + catálogo de precios» (merge → ingreso 95) · Ciencia «Estación del clima · enero + febrero» (concat → 59 días) · Día a día «Fiesta · invitados vs confirmados» (indicator → faltan Beto y Dani).",
+      "codigo": [
+        "ventas.merge(productos, on='producto')             # ingreso total: 95",
+        "pd.concat([enero, febrero], ignore_index=True)     # 31 + 28 = 59 días",
+        "invitados.merge(confirmados, how='left', indicator=True)",
+        "# left_only: Beto, Dani"
+      ],
+      "voz": {
+        "x1": "En una tienda, las ventas dicen qué producto y cuántas piezas; el precio vive en el catálogo. Un merge y tienes el ingreso.",
+        "x2": "Una estación del clima guarda un archivo por mes: concat los apila en una sola serie de días.",
+        "x3": "Y para tu fiesta, invitados contra confirmados, con indicator: sabes a quién escribirle."
+      },
+      "sub": {
+        "x1": "En una tienda, las ventas dicen qué producto y cuántas piezas; el precio vive en el catálogo. Un merge y tienes el ingreso.",
+        "x2": "Una estación del clima guarda un archivo por mes: concat los apila en una sola serie de días.",
+        "x3": "Y para tu fiesta, invitados contra confirmados, con indicator: sabes a quién escribirle."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos: celda con groupby → Serie propina_zona y merge con right_index=True y validate (foco en esa línea); salida de 3 filas (tip vs propina_zona). Anotación «el resumen regresa a cada fila». Al lado: «las tablas reales vienen separadas · merge = JOIN de SQL». Chip 1 «groupby resume» · chip 2 «merge lo devuelve a cada viaje».",
+      "codigo": [
+        "prom = viajes.groupby('pickup_zone')['tip'].mean().round(2).rename('propina_zona')",
+        "v = viajes.merge(prom, left_on='pickup_zone', right_index=True,",
+        "                 how='left', validate='many_to_one')",
+        "v[['pickup_zone', 'tip', 'propina_zona']].head(3)",
+        "#              pickup_zone   tip  propina_zona",
+        "# 0        Lenox Hill West  2.15          1.79",
+        "# 1  Upper West Side South  0.00          2.02",
+        "# 2          Alphabet City  2.36          2.16"
+      ],
+      "voz": {
+        "pl1": "En un proyecto real, los datos casi nunca vienen en una sola tabla: clientes en una, compras en otra, productos en otra. Merge es el join de las bases de datos, y es el primer paso antes de cualquier modelo.",
+        "pl2": "Y combina con lo que ya sabes: resumes con groupby, y con merge devuelves ese resumen a cada fila, como una variable nueva: la propina típica de su zona."
+      },
+      "sub": {
+        "pl1": "En un proyecto real, los datos casi nunca vienen en una sola tabla: clientes en una, compras en otra, productos en otra. merge es el JOIN de las bases de datos, y es el primer paso antes de cualquier modelo.",
+        "pl2": "Y combina con lo que ya sabes: resumes con groupby, y con merge devuelves ese resumen a cada fila, como una variable nueva: la propina típica de su zona."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "RetoResumen. Reto: «Une los viajes con zonas dos veces (subida y bajada, con suffixes): 1) ¿cuántos viajes cambian de distrito? 2) ¿cuál es la ruta entre distritos más común? 3) ¿cuántos viajes tiene?». Pista: «quita los vacíos con dropna y compara distrito_sube con distrito_baja · escribe tus respuestas en los comentarios». Resumen en 3 tarjetas: «concat apila · ignore_index» · «merge une por llave · how decide» · «validate + indicator: sin sorpresas».",
+      "codigo": [],
+      "voz": {
+        "r1": "Tu reto: une los viajes con las zonas dos veces, la de subida y la de bajada. Sin contar los vacíos, ¿cuántos viajes cambian de distrito, cuál es la ruta más común y cuántos viajes tiene? Escríbelo en los comentarios.",
+        "r2": "Resumen: concat apila tablas por nombre de columna; usa ignore index para no repetir el índice.",
+        "r3": "Merge une de lado por una llave, y how decide qué filas sobreviven. Valida con validate, busca las filas sin pareja con indicator y compara siempre el número de filas."
+      },
+      "sub": {
+        "r1": "Tu reto: une los viajes con las zonas dos veces, la de subida y la de bajada. Sin contar los vacíos, ¿cuántos viajes cambian de distrito, cuál es la ruta más común y cuántos viajes tiene? Escríbelo en los comentarios.",
+        "r2": "Resumen: concat apila tablas por nombre de columna; usa ignore_index para no repetir el índice.",
+        "r3": "merge une de lado por una llave, y how decide qué filas sobreviven. Valida con validate, busca las filas sin pareja con indicator y compara siempre el número de filas."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "CierreCurso: tarjeta «COMPLETASTE · Pandas intermedio» con los 5 temas de la serie palomeados (faltantes · tipos y fechas · filtrar · agrupar · combinar) y el logo de pandas en su tarjeta blanca + AvisoNotebook con la ruta del notebook. Cierre del canal; la mitad derecha libre para la pantalla final.",
+      "codigo": [],
+      "voz": {
+        "z1": "Con esto terminas pandas intermedio: limpiar, corregir tipos, filtrar, agrupar y combinar tablas reales. Ya puedes preparar datos como en un proyecto de verdad. Todo el código está en el notebook de Colab, y el link, en la descripción."
+      },
+      "sub": {
+        "z1": "Con esto terminas pandas intermedio: limpiar, corregir tipos, filtrar, agrupar y combinar tablas reales. Ya puedes preparar datos como en un proyecto de verdad. Todo el código está en el notebook de Colab, y el link, en la descripción."
+      }
+    }
+  ]
+}

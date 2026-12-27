@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** video 1 en main, listo para subir · video 2 renderizado; falta elegir miniatura y hacer merge.
+**Estado:** calendario abajo (primer video el 27 de diciembre) · videos 1 y 2 en main, listos para subir · video 3 renderizado (miniatura B elegida), falta merge · video 4 renderizado, falta merge · video 5 (último) renderizado, falta merge.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -24,8 +24,24 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
-| 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | renderizado |
-| 4 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `04-filtrar-ordenar-columnas.ipynb` | renderizado |
+| 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | en main |
+| 3 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `03-filtrar-ordenar-columnas.ipynb` | renderizado |
+| 4 | Agrupar y tablas resumen \| Pandas intermedio (elegido) | groupby pandas | `04-agrupar-y-tablas-resumen.ipynb` | renderizado |
+| 5 | Combinar tablas \| Pandas intermedio (elegido) | merge pandas | `05-combinar-tablas.ipynb` | renderizado (último de la serie) |
+
+
+## Calendario de publicación (un video cada 2 días, desde el 27 de diciembre de 2026)
+| # | Fecha | Video | Qué falta antes de subir |
+|---|---|---|---|
+| 1 | dom 27 dic 2026 | Datos faltantes y duplicados | Nada: notebook en main, video, miniatura `Mini-PI-01` y descripción listos |
+| 2 | mar 29 dic | Tipos, texto y fechas | Nada (notebook en main · miniatura `Mini-PI-02`) |
+| 3 | jue 31 dic | Filtrar, ordenar y crear columnas | **Merge del PR #8** (si no, el link de Colab da 404) |
+| 4 | sáb 2 ene 2027 | Agrupar y tablas resumen | Merge del PR #8 |
+| 5 | lun 4 ene | Combinar tablas (último) | Merge del PR #8 (guion aprobado, video renderizado) |
+
+La serie termina con el video 5. Desde el 6 de enero sigue la próxima serie del canal (cada 2 días); sus temas llegan 3 días antes de cada fecha.
+**Al subir cada video:** lista de reproducción «Pandas intermedio»; pantalla final con «Video más reciente» + lista
+(el siguiente aún no existe); tarjeta en el video anterior hacia este; comentario fijado con el reto (ya trae la respuesta del reto anterior).
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
@@ -59,8 +75,8 @@ Datos: `taxis.csv`, 6,433 viajes de taxi de NYC (marzo de 2019).
 | (plus) | Plus: Ciencia de Datos | Ingeniería de variables: `hora`, `dia`, `finde` |
 | (reto) | Reto y resumen | Duración en minutos: 50 viajes de más de 1 h · el más largo 107.7 min · martes |
 
-## Video 4 · Filtering, Sorting, and New Columns
-Guion: `src/guiones/i04-filtrar.json` → `out/guiones/i04-filtrar.md` (4:59 con la voz real, con la intro).
+## Video 3 · Filtering, Sorting, and New Columns
+Guion: `src/guiones/i03-filtrar.json` → `out/guiones/i03-filtrar.md` (4:59 con la voz real, con la intro).
 Datos: los mismos `taxis.csv` del video 2 (la TLC solo registra propinas pagadas con tarjeta).
 
 | Contenido del dueño | Capítulo | Qué se ve |
@@ -75,3 +91,36 @@ Datos: los mismos `taxis.csv` del video 2 (la TLC solo registra propinas pagadas
 | (3 ejemplos) | Dónde se usa | Tienda `isin` · laboratorio `between` · gastos `sort_values` |
 | (plus) | Plus: Ciencia de Datos | Preparar para un modelo: solo tarjeta + `propina_alta` (54 % son 1) |
 | (reto) | Reto y resumen | Tarjeta + Manhattan/Brooklyn + tarifa 10–20 → 1,407 viajes · 22.3 % · Times Sq/Theatre District |
+
+## Video 4 · Grouping and Summary Tables
+Guion: `src/guiones/i04-agrupar.json` → `out/guiones/i04-agrupar.md` (4:43 con la voz real, con la intro).
+Datos: los mismos `taxis.csv` (6,407 viajes con distrito de origen).
+
+| Contenido del dueño | Capítulo | Qué se ve |
+|---|---|---|
+| (gancho) | ¿Dónde dejan más propina? | `groupby().mean()` con texto → TypeError; `['tip']` → Queens 3.04 · Bronx 0.15, antes de 0:15 |
+| (intro) | — | Intro 3D de pandas («Curso de pandas intermedio») |
+| 1. Understanding Pandas Grouping | Entender la agrupación | **3D:** dividir → aplicar → combinar (641 cubos); `DataFrameGroupBy`; efectivo 11.59 vs tarjeta 13.69; `dropna=False` (26 sin distrito) |
+| 2. Named Aggregation Summaries | Resúmenes con nombre | `agg(viajes=…, tarifa=…, propina=…, millas=…)`; Queens: 6.1 millas, 24.93, 45 % desde aeropuertos |
+| 3. Grouping by Multiple Columns | Varias columnas | lista de columnas, `unstack` (tarjeta Queens 5.21), `as_index=False` |
+| 4. Grouped Counting Methods | Contar por grupo | `size` 383 vs `count` 380 · `nunique` 153 · `value_counts(normalize=True)` 59 % / 74 % |
+| 5. Building Pivot Tables | Tablas dinámicas | `pivot_table(..., margins=True)`: verdes ganan en Bronx y Brooklyn; mediana Queens amarillo 32.00 |
+| (3 ejemplos) | Dónde se usa | Tienda `sum` · laboratorio `agg(['min','max'])` · gastos `pivot_table` |
+| (plus) | Plus: Ciencia de Datos | `transform('mean')`: 2,918 viajes arriba del promedio de su distrito |
+| (reto) | Reto y resumen | Tarjeta · color × distrito → amarillo Queens, 7.51, 242 viajes |
+
+## Video 5 · Combining Tables with pandas (último)
+Guion: `src/guiones/i05-combinar.json` → `out/guiones/i05-combinar.md` (4:58 con la voz real).
+Tablas: `viajes` (taxis sin las columnas de distrito), `zonas` (213 zonas con su distrito, sacadas de los mismos viajes), `amarillos`/`verdes` (separados por color).
+
+| Contenido del dueño | Capítulo | Qué se ve |
+|---|---|---|
+| (gancho) | ¿Dónde quedaron 45 viajes? | merge por defecto (inner) 6,433 → 6,388 sin error; solución how='left' + indicator antes de 0:15 |
+| 1. Combining Tables with Pandas | Apilar tablas con concat | 5,451 + 982 = 6,433; índice repetido → ignore_index; fare vs tarifa → 982 y 5,451 vacíos |
+| 2. Combining Tables with Merge | Unir tablas con merge | **3D con look de cine:** hilos de luz viaje → zona; left_on/right_on; Manhattan 5,268 · NaN 26 |
+| 3. Combining Tables Effectively | Unir con criterio | inner 6,407 · left 6,433 · right 6,426 · outer 6,452; suffixes _sube/_baja |
+| 4. Validating Pandas Merges | Validar la unión | Ejemplo simplificado: aeropuertos repetidos → +297 viajes fantasma; validate='many_to_one' → MergeError |
+| 5. Finding Unmatched Rows | Filas sin pareja | indicator: both 6,388 · left_only 45; sin zona cobran 43.84 vs 13.09; 19 zonas sin viajes de recogida |
+| (3 ejemplos) | Dónde se usa | Tienda (merge → 95) · clima (concat → 59 días) · fiesta (indicator → Beto, Dani) |
+| (plus) | Plus: Ciencia de Datos | merge = JOIN; groupby → merge con right_index |
+| (reto) | Reto y resumen | 801 viajes cambian de distrito · Queens → Manhattan · 224 |
