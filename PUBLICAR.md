@@ -610,7 +610,7 @@ Plantilla por video:
 **3D:** 16 torres (propinas reales de los primeros 16 viajes con tarjeta) que se ordenan de mayor a menor, con el look de cine
 **Video:** `out/I03-Filtrar.mp4` (4:59, 1920×1080)
 **Miniatura (identidad de Pandas intermedio, pedida por el dueño):** `Mini-PI-03` · «(&)» + «¿por qué truena?» · fichas de los temas en árbol bajo el logo de pandas, fondo de hoja de cálculo índigo con horizonte magenta (`src/kit/miniPandas.tsx`). Antes: `Mini-I03-B` (neón); el neón queda solo para la serie Big Data del dueño.
-**Notebook:** Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb (en main ✅, PR #8)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i03-filtrar/descripcion.txt`
 
@@ -657,7 +657,7 @@ Plantilla por video:
 **3D:** dividir → aplicar → combinar con el look de cine (641 cubos = 6,407 viajes → 4 montones → 4 torres de propina promedio)
 **Video:** `out/I04-Agrupar.mp4` (4:43, 1920×1080)
 **Miniatura (identidad de Pandas intermedio, pedida por el dueño):** `Mini-PI-04` · «×20» + «¿misma ciudad?» · Queens 3.04 vs Bronx 0.15 · fichas de los temas en árbol bajo el logo de pandas, fondo de hoja de cálculo índigo con horizonte magenta (`src/kit/miniPandas.tsx`). Antes: `Mini-I04` (neón); el neón queda solo para la serie Big Data del dueño.
-**Notebook:** Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb (en main ✅, PR #8)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i04-agrupar/descripcion.txt`
 
@@ -706,7 +706,7 @@ Plantilla por video:
 **Video:** `out/I05-Combinar.mp4` (4:58, 1920×1080)
 **Fecha de publicación (calendario):** lun 4 ene 2027
 **Miniatura (elegida por el dueño):** `Mini-PI-05` · «−45» + «¿y sin error?» · fichas CONCAT · MERGE · HOW · VALIDAR · SIN PAREJA bajo el logo de pandas (identidad de Pandas intermedio)
-**Notebook:** Notebook/Pandas-Intermedio/05-combinar-tablas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Intermedio/05-combinar-tablas.ipynb (en main ✅, PR #8)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i05-combinar/descripcion.txt`
 

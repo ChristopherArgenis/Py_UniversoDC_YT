@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** calendario abajo (primer video el 27 de diciembre) · videos 1 y 2 en main, listos para subir · video 3 renderizado (miniatura B elegida), falta merge · video 4 renderizado, falta merge · video 5 (último) renderizado, falta merge.
+**Estado:** serie completa (5 videos) y en main · calendario abajo, del 27 de diciembre al 4 de enero.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -25,9 +25,9 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 |---|---|---|---|---|
 | 1 | Datos faltantes y duplicados \| Pandas intermedio (elegido) | datos faltantes pandas | `01-faltantes-y-duplicados.ipynb` | en main |
 | 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | en main |
-| 3 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `03-filtrar-ordenar-columnas.ipynb` | renderizado |
-| 4 | Agrupar y tablas resumen \| Pandas intermedio (elegido) | groupby pandas | `04-agrupar-y-tablas-resumen.ipynb` | renderizado |
-| 5 | Combinar tablas \| Pandas intermedio (elegido) | merge pandas | `05-combinar-tablas.ipynb` | renderizado (último de la serie) |
+| 3 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `03-filtrar-ordenar-columnas.ipynb` | en main |
+| 4 | Agrupar y tablas resumen \| Pandas intermedio (elegido) | groupby pandas | `04-agrupar-y-tablas-resumen.ipynb` | en main |
+| 5 | Combinar tablas \| Pandas intermedio (elegido) | merge pandas | `05-combinar-tablas.ipynb` | en main (último de la serie) |
 
 
 ## Calendario de publicación (un video cada 2 días, desde el 27 de diciembre de 2026)
@@ -35,9 +35,9 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 |---|---|---|---|
 | 1 | dom 27 dic 2026 | Datos faltantes y duplicados | Nada: notebook en main, video, miniatura `Mini-PI-01` y descripción listos |
 | 2 | mar 29 dic | Tipos, texto y fechas | Nada (notebook en main · miniatura `Mini-PI-02`) |
-| 3 | jue 31 dic | Filtrar, ordenar y crear columnas | **Merge del PR #8** (si no, el link de Colab da 404) |
-| 4 | sáb 2 ene 2027 | Agrupar y tablas resumen | Merge del PR #8 |
-| 5 | lun 4 ene | Combinar tablas (último) | Merge del PR #8 (guion aprobado, video renderizado) |
+| 3 | jue 31 dic | Filtrar, ordenar y crear columnas | Nada (notebook en main) |
+| 4 | sáb 2 ene 2027 | Agrupar y tablas resumen | Nada (notebook en main) |
+| 5 | lun 4 ene | Combinar tablas (último) | Nada (notebook en main) |
 
 La serie termina con el video 5. Desde el 6 de enero sigue la próxima serie del canal (cada 2 días); sus temas llegan 3 días antes de cada fecha.
 **Al subir cada video:** lista de reproducción «Pandas intermedio»; pantalla final con «Video más reciente» + lista
