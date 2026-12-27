@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** videos 1 y 2 en main, listos para subir · video 3 renderizado (miniatura B elegida), falta merge · video 4 renderizado, falta merge.
+**Estado:** calendario abajo (primer video el 27 de diciembre) · videos 1 y 2 en main, listos para subir · video 3 renderizado (miniatura B elegida), falta merge · video 4 renderizado, falta merge.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -27,6 +27,23 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 | 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | en main |
 | 3 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `03-filtrar-ordenar-columnas.ipynb` | renderizado |
 | 4 | Agrupar y tablas resumen \| Pandas intermedio (elegido) | groupby pandas | `04-agrupar-y-tablas-resumen.ipynb` | renderizado |
+
+
+## Calendario de publicación (un video cada 2 días, desde el 27 de diciembre de 2026)
+| # | Fecha | Video | Qué falta antes de subir |
+|---|---|---|---|
+| 1 | dom 27 dic 2026 | Datos faltantes y duplicados | Nada: notebook en main, video, miniatura `Mini-PI-01` y descripción listos |
+| 2 | mar 29 dic | Tipos, texto y fechas | Nada (notebook en main · miniatura `Mini-PI-02`) |
+| 3 | jue 31 dic | Filtrar, ordenar y crear columnas | **Merge del PR #8** (si no, el link de Colab da 404) |
+| 4 | sáb 2 ene 2027 | Agrupar y tablas resumen | Merge del PR #8 |
+| 5 | lun 4 ene | (tema por definir) | Temas del dueño, a más tardar el 1 de enero · guion aprobado → producción → merge el 3 de enero |
+| 6 | mié 6 ene | (por definir) | Temas a más tardar el 3 de enero |
+| 7 | vie 8 ene | (por definir) | Temas a más tardar el 5 de enero |
+| 8 | dom 10 ene | (por definir) | Temas a más tardar el 7 de enero |
+
+Cada video nuevo necesita unos 2 días entre la aprobación del guion y el merge: los temas llegan 3 días antes de su fecha.
+**Al subir cada video:** lista de reproducción «Pandas intermedio»; pantalla final con «Video más reciente» + lista
+(el siguiente aún no existe); tarjeta en el video anterior hacia este; comentario fijado con el reto (ya trae la respuesta del reto anterior).
 
 ## Video 1 · Cleaning Missing and Duplicate Data
 Guion: `src/guiones/i01-limpiar.json` → `out/guiones/i01-limpiar.md` (5:09 con la voz real).
