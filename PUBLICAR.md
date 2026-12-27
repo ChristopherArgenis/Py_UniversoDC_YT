@@ -705,7 +705,7 @@ Plantilla por video:
 **3D:** cada viaje lanza un hilo de luz a su zona y se trae el distrito, con el look de cine (muestra real: 15 viajes por distrito + 4 sin zona)
 **Video:** `out/I05-Combinar.mp4` (4:58, 1920×1080)
 **Fecha de publicación (calendario):** lun 4 ene 2027
-**Miniatura:** `Mini-PI-05` · «−45» + «¿y sin error?» · fichas CONCAT · MERGE · HOW · VALIDAR · SIN PAREJA bajo el logo de pandas (identidad de Pandas intermedio)
+**Miniatura (elegida por el dueño):** `Mini-PI-05` · «−45» + «¿y sin error?» · fichas CONCAT · MERGE · HOW · VALIDAR · SIN PAREJA bajo el logo de pandas (identidad de Pandas intermedio)
 **Notebook:** Notebook/Pandas-Intermedio/05-combinar-tablas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i05-combinar/descripcion.txt`
