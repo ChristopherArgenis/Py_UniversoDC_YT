@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { ArrowDownWideNarrow, Binary, Boxes, Calculator, CalendarDays, Clock, Columns3, Copy, Funnel, Hash, Layers3, ListFilter, PaintBucket, Replace, Search, Table2, Tags, Trash2, Type } from "lucide-react";
+import { ArrowDownWideNarrow, Rows3, Merge, Combine, ShieldCheck, SearchX, Binary, Boxes, Calculator, CalendarDays, Clock, Columns3, Copy, Funnel, Hash, Layers3, ListFilter, PaintBucket, Replace, Search, Table2, Tags, Trash2, Type } from "lucide-react";
 import { ArbolTemas, ChipSerie, FondoTabla, FraseMarcador, PI, PieDato, TextoCalco } from "../kit/miniPandas";
 import { FondoNeon, FraseNeon, NEON, NodoCentral, NodoNeon, Orbita, Pildora, TextoGigante } from "../kit/miniNeon";
 import * as THREE from "three";
@@ -1163,6 +1163,24 @@ export const MiniPI04: React.FC = () => (
         { color: PI.blanco, Icono: Layers3, etiqueta: "VARIAS" },
         { color: PI.lila, Icono: Hash, etiqueta: "CONTAR" },
         { color: PI.rosa, Icono: Table2, etiqueta: "PIVOT" },
+      ]}
+    />
+  </FondoTabla>
+);
+
+export const MiniPI05: React.FC = () => (
+  <FondoTabla semilla={6}>
+    <ChipSerie />
+    <TextoCalco size={260} style={{ left: 40, top: 130 }}>−45</TextoCalco>
+    <FraseMarcador lineas={["¿y sin", "error?"]} size={66} style={{ left: 60, top: 430 }} />
+    <PieDato>un merge de 6,433 viajes devolvió 6,388 · NYC 2019</PieDato>
+    <ArbolTemas
+      fichas={[
+        { color: PI.amarillo, Icono: Rows3, etiqueta: "CONCAT" },
+        { color: PI.magenta, Icono: Merge, etiqueta: "MERGE" },
+        { color: PI.blanco, Icono: Combine, etiqueta: "HOW" },
+        { color: PI.lila, Icono: ShieldCheck, etiqueta: "VALIDAR" },
+        { color: PI.rosa, Icono: SearchX, etiqueta: "SIN PAREJA" },
       ]}
     />
   </FondoTabla>

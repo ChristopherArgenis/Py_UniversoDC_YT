@@ -696,3 +696,52 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #groupby
 **Comentario fijado:** 🚕 Reto: solo viajes con tarjeta, agrupados por color de taxi y distrito de origen. ¿Qué combinación deja más propina, de cuánto es y cuántos viajes tiene? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: 1,407 viajes · 22.3 % · Times Sq/Theatre District.)
 **Solución (para responder comentarios):** taxi amarillo desde Queens · 7.51 dólares · 242 viajes
+
+
+## Pandas intermedio · 05 · Combinar tablas (último de la serie)
+**Título (elegido por el dueño):** Combinar tablas | Pandas intermedio
+**Alternativas:** Unir tablas con merge y concat | Pandas intermedio · Merge sin perder filas | Pandas intermedio
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: merge por defecto (inner) 6,433 → 6,388 sin error → how='left' + indicator → 6,433 y 45 left_only en ≈0:13; intro del logo después del gancho)
+**3D:** cada viaje lanza un hilo de luz a su zona y se trae el distrito, con el look de cine (muestra real: 15 viajes por distrito + 4 sin zona)
+**Video:** `out/I05-Combinar.mp4` (4:58, 1920×1080)
+**Fecha de publicación (calendario):** lun 4 ene 2027
+**Miniatura:** `Mini-PI-05` · «−45» + «¿y sin error?» · fichas CONCAT · MERGE · HOW · VALIDAR · SIN PAREJA bajo el logo de pandas (identidad de Pandas intermedio)
+**Notebook:** Notebook/Pandas-Intermedio/05-combinar-tablas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
+**Descripción:** `videos/i05-combinar/descripcion.txt`
+
+**Descripción:**
+> Aprende a combinar tablas con pandas: apilar con concat e ignore_index, unir con merge (left_on, right_on, how, suffixes), validar la unión con validate y encontrar las filas sin pareja con indicator.
+> ¿Por qué un merge pierde filas sin dar error? La solución aparece en los primeros 15 segundos.
+>
+> 📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+> https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Pandas-Intermedio/05-combinar-tablas.ipynb
+>
+> Último video de Pandas intermedio, para llegar a Ciencia de Datos. Con 6,433 viajes reales de taxi de Nueva York y su tabla de zonas, apilas taxis amarillos y verdes con concat, ves en 3D cómo merge busca la pareja de cada fila, comparas inner, left, right y outer, detectas filas duplicadas con validate y encuentras los 45 viajes sin zona de destino con indicator, que cobran más del triple que el resto. Plus: merge es el JOIN de SQL y devuelve un resumen de groupby a cada fila. Todo con pandas 3.
+>
+> Capítulos:
+> 00:00 ¿Dónde quedaron 45 viajes?
+> 00:40 Apilar tablas con concat
+> 01:14 Unir tablas con merge
+> 01:46 Unir con criterio
+> 02:16 Validar la unión
+> 02:50 Filas sin pareja
+> 03:25 Dónde se usa
+> 03:46 Plus: Ciencia de Datos
+> 04:11 Reto y resumen
+> 04:43 Cierre
+>
+> El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+> Reto: une los viajes con las zonas dos veces, la de subida y la de bajada. Sin contar los vacíos, ¿cuántos viajes cambian de distrito, cuál es la ruta más común y cuántos viajes tiene? Escribe tus respuestas en los comentarios.
+>
+> Video anterior: Agrupar y tablas resumen | Pandas intermedio.
+>
+> Fuentes: viajes de taxi de Nueva York, marzo de 2019 (NYC Taxi and Limousine Commission, datos abiertos), copia pública de seaborn-data. La tabla de zonas sale de esos mismos viajes; la tabla con los aeropuertos repetidos es un ejemplo simplificado. Documentación oficial de pandas (pandas.pydata.org). Tienda, estación del clima y fiesta: ejemplos simplificados con datos inventados. Logo de pandas usado sin alterar, según su guía de marca. Iconos: Lucide (licencia ISC).
+>
+> Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+>
+> #python #pandas #cienciadedatos #merge
+
+**#:** #python #pandas #cienciadedatos #merge
+**Comentario fijado:** 🚕 Reto: une los viajes con las zonas dos veces (subida y bajada). Sin contar los vacíos, ¿cuántos viajes cambian de distrito, cuál es la ruta más común y cuántos viajes tiene? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: taxi amarillo desde Queens · 7.51 dólares · 242 viajes.)
+**Solución (para responder comentarios):** 801 viajes cambian de distrito · ruta más común Queens → Manhattan · 224 viajes

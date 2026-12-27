@@ -1,6 +1,6 @@
 # Serie: Pandas intermedio
 
-**Estado:** calendario abajo (primer video el 27 de diciembre) · videos 1 y 2 en main, listos para subir · video 3 renderizado (miniatura B elegida), falta merge · video 4 renderizado, falta merge.
+**Estado:** calendario abajo (primer video el 27 de diciembre) · videos 1 y 2 en main, listos para subir · video 3 renderizado (miniatura B elegida), falta merge · video 4 renderizado, falta merge · video 5 (último) renderizado, falta merge.
 
 ## Idea
 Continúa **Pandas básico** (Series, DataFrame, loc/iloc, resumir, máscaras): ahora, trabajar con datos reales
@@ -27,6 +27,7 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 | 2 | Tipos, texto y fechas \| Pandas intermedio (elegido) | fechas en pandas | `02-tipos-texto-y-fechas.ipynb` | en main |
 | 3 | Filtrar, ordenar y crear columnas \| Pandas intermedio (elegido) | filtrar datos pandas | `03-filtrar-ordenar-columnas.ipynb` | renderizado |
 | 4 | Agrupar y tablas resumen \| Pandas intermedio (elegido) | groupby pandas | `04-agrupar-y-tablas-resumen.ipynb` | renderizado |
+| 5 | Combinar tablas \| Pandas intermedio (elegido) | merge pandas | `05-combinar-tablas.ipynb` | renderizado (último de la serie) |
 
 
 ## Calendario de publicación (un video cada 2 días, desde el 27 de diciembre de 2026)
@@ -36,12 +37,9 @@ imperfectos. Cada video sigue el contenido y el orden que da el dueño.
 | 2 | mar 29 dic | Tipos, texto y fechas | Nada (notebook en main · miniatura `Mini-PI-02`) |
 | 3 | jue 31 dic | Filtrar, ordenar y crear columnas | **Merge del PR #8** (si no, el link de Colab da 404) |
 | 4 | sáb 2 ene 2027 | Agrupar y tablas resumen | Merge del PR #8 |
-| 5 | lun 4 ene | (tema por definir) | Temas del dueño, a más tardar el 1 de enero · guion aprobado → producción → merge el 3 de enero |
-| 6 | mié 6 ene | (por definir) | Temas a más tardar el 3 de enero |
-| 7 | vie 8 ene | (por definir) | Temas a más tardar el 5 de enero |
-| 8 | dom 10 ene | (por definir) | Temas a más tardar el 7 de enero |
+| 5 | lun 4 ene | Combinar tablas (último) | Merge del PR #8 (guion aprobado, video renderizado) |
 
-Cada video nuevo necesita unos 2 días entre la aprobación del guion y el merge: los temas llegan 3 días antes de su fecha.
+La serie termina con el video 5. Desde el 6 de enero sigue la próxima serie del canal (cada 2 días); sus temas llegan 3 días antes de cada fecha.
 **Al subir cada video:** lista de reproducción «Pandas intermedio»; pantalla final con «Video más reciente» + lista
 (el siguiente aún no existe); tarjeta en el video anterior hacia este; comentario fijado con el reto (ya trae la respuesta del reto anterior).
 
@@ -110,3 +108,19 @@ Datos: los mismos `taxis.csv` (6,407 viajes con distrito de origen).
 | (3 ejemplos) | Dónde se usa | Tienda `sum` · laboratorio `agg(['min','max'])` · gastos `pivot_table` |
 | (plus) | Plus: Ciencia de Datos | `transform('mean')`: 2,918 viajes arriba del promedio de su distrito |
 | (reto) | Reto y resumen | Tarjeta · color × distrito → amarillo Queens, 7.51, 242 viajes |
+
+## Video 5 · Combining Tables with pandas (último)
+Guion: `src/guiones/i05-combinar.json` → `out/guiones/i05-combinar.md` (4:58 con la voz real).
+Tablas: `viajes` (taxis sin las columnas de distrito), `zonas` (213 zonas con su distrito, sacadas de los mismos viajes), `amarillos`/`verdes` (separados por color).
+
+| Contenido del dueño | Capítulo | Qué se ve |
+|---|---|---|
+| (gancho) | ¿Dónde quedaron 45 viajes? | merge por defecto (inner) 6,433 → 6,388 sin error; solución how='left' + indicator antes de 0:15 |
+| 1. Combining Tables with Pandas | Apilar tablas con concat | 5,451 + 982 = 6,433; índice repetido → ignore_index; fare vs tarifa → 982 y 5,451 vacíos |
+| 2. Combining Tables with Merge | Unir tablas con merge | **3D con look de cine:** hilos de luz viaje → zona; left_on/right_on; Manhattan 5,268 · NaN 26 |
+| 3. Combining Tables Effectively | Unir con criterio | inner 6,407 · left 6,433 · right 6,426 · outer 6,452; suffixes _sube/_baja |
+| 4. Validating Pandas Merges | Validar la unión | Ejemplo simplificado: aeropuertos repetidos → +297 viajes fantasma; validate='many_to_one' → MergeError |
+| 5. Finding Unmatched Rows | Filas sin pareja | indicator: both 6,388 · left_only 45; sin zona cobran 43.84 vs 13.09; 19 zonas sin viajes de recogida |
+| (3 ejemplos) | Dónde se usa | Tienda (merge → 95) · clima (concat → 59 días) · fiesta (indicator → Beto, Dani) |
+| (plus) | Plus: Ciencia de Datos | merge = JOIN; groupby → merge con right_index |
+| (reto) | Reto y resumen | 801 viajes cambian de distrito · Queens → Manhattan · 224 |

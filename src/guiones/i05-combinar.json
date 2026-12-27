@@ -5,7 +5,7 @@
   "serie": "Pandas intermedio",
   "plantilla": "A",
   "notebook": "Notebook/Pandas-Intermedio/05-combinar-tablas.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#e70488",
@@ -160,7 +160,7 @@
     {
       "id": "sinpareja",
       "capitulo": "Filas sin pareja",
-      "pantalla": "s1: celda con indicator=True y value_counts de _merge: both 6,388 · left_only 45 · right_only 0; anotación en indicator: «una columna que dice de dónde vino cada fila». s2: filtro left_only → 3 filas con dropoff_zone NaN y tarifas 80.0, 120.0, 17.0; al lado, grande: «43.84 vs 13.09» · «tarifa promedio: sin zona de destino vs todos». s3: al revés: zonas sin ningún viaje de recogida → 19 (Queens 7 · Brooklyn 6 · Manhattan 3 · Staten Island 2 · Bronx 1); chip «left_only = filas de la tabla izquierda sin pareja». AvisoNotebook al final.",
+      "pantalla": "s1: celda con indicator=True y value_counts de _merge: both 6,388 · left_only 45 · right_only 0; anotación en indicator: «una columna que dice de dónde vino cada fila». s2: filtro left_only → 3 filas con dropoff_zone NaN y tarifas 80.0, 120.0, 17.0; al lado, grande: «43.84 vs 13.09» · «tarifa promedio: sin zona de destino vs todos». s3: al revés: zonas sin ningún viaje de recogida → 19 (sin desglose por distrito: es el ejercicio 2 del notebook); chip «left_only = filas de la tabla izquierda sin pareja». AvisoNotebook al final.",
       "codigo": [
         "m = viajes.merge(zonas, left_on='dropoff_zone', right_on='zona',",
         "                 how='left', indicator=True)",
