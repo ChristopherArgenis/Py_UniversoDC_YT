@@ -91,7 +91,7 @@ void main(){
 
 const FS_PELICULA = /* glsl */ `
 uniform sampler2D tC; uniform sampler2D tB; uniform vec2 uRes; uniform float uF24; uniform float uExp; uniform vec3 uTint;
-uniform float uNegro;
+uniform float uNegro; uniform float uLimpio;
 varying vec2 vUv;
 vec3 hable(vec3 x){ float A=0.15,B=0.50,Cc=0.10,D=0.20,E=0.02,F=0.30; return ((x*(A*x+Cc*B)+D*E)/(x*(A*x+B)+D*F))-E/F; }
 float h(float n, float s){ return fract(sin(n * 12.9898 + s * 78.233) * 43758.5453); }
@@ -99,6 +99,10 @@ float gn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   float a = h(i.x + i.y*57.0, 1.0), b = h(i.x+1.0 + i.y*57.0, 1.0), c = h(i.x + (i.y+1.0)*57.0, 1.0), d = h(i.x+1.0 + (i.y+1.0)*57.0, 1.0);
   return mix(mix(a,b,f.x), mix(c,d,f.x), f.y) * 2.0; }
 void main(){
+  if (uLimpio > 0.5) {                                                  // fondo blanco: sin grade, viñeta, bloom ni grano
+    gl_FragColor = vec4(pow(clamp(texture2D(tC, vUv).rgb, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+    return;
+  }
   vec2 p = vUv * 2.0 - 1.0;
   float r2 = p.x * p.x + p.y * p.y * 0.26;
   vec2 uv = (p * (1.0 - 0.085 * r2 * 0.25)) * 0.5 + 0.5;               // distorsión de barril suave
@@ -157,7 +161,7 @@ export const crearPostCine = (w: number, h: number, near = 0.5, far = 4000) => {
   const brillo = pase(FS_BRILLO, { tC: { value: null }, uPx: { value: new THREE.Vector2(1 / w, 1 / h) } });
   const desenf = pase(FS_DESENF, { tC: { value: null }, uDir: { value: new THREE.Vector2() } });
   const dof = pase(FS_DOF, { tC: { value: null }, tD: { value: null }, uRes: { value: new THREE.Vector2(w, h) }, uDof: { value: new THREE.Vector3(30, 400, 8) }, uNear: { value: near }, uFar: { value: far } });
-  const pel = pase(FS_PELICULA, { tC: { value: null }, tB: { value: null }, uRes: { value: new THREE.Vector2(w, h) }, uF24: { value: 0 }, uExp: { value: 1 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uNegro: { value: 0 } });
+  const pel = pase(FS_PELICULA, { tC: { value: null }, tB: { value: null }, uRes: { value: new THREE.Vector2(w, h) }, uF24: { value: 0 }, uExp: { value: 1 }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uNegro: { value: 0 }, uLimpio: { value: 0 } });
   const liberar = () => [rtEscena, rtDof, b1, b2, b3, b4].forEach((r) => r.dispose());
   return { rtEscena, rtDof, b1, b2, b3, b4, brillo, desenf, dof, pel, liberar };
 };
@@ -170,6 +174,8 @@ export type OpcionesCine = {
   exposicion?: number;
   /** 0 = imagen, 1 = negro (fundidos). */
   negro?: number;
+  /** Fondo blanco (regla del dueño desde Visualización 2): sin grade, viñeta, bloom ni grano. */
+  limpio?: boolean;
 };
 
 export const renderCine = (gl: THREE.WebGLRenderer, escena: THREE.Scene, cam: THREE.Camera, post: PostCine, o: OpcionesCine) => {
@@ -204,6 +210,7 @@ export const renderCine = (gl: THREE.WebGLRenderer, escena: THREE.Scene, cam: TH
   pm.uExp.value = o.exposicion ?? 1;
   (pm.uTint.value as THREE.Vector3).set(...(o.tint ?? [1, 1, 1]));
   pm.uNegro.value = o.negro ?? 0;
+  pm.uLimpio.value = o.limpio ? 1 : 0;
   gl.setRenderTarget(null);
   gl.render(post.pel.s, cam);
 };
@@ -250,4 +257,12 @@ export const cieloYMar = (escena: THREE.Scene, comun: ReturnType<typeof uniforms
   const mar = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ vertexShader: VS_MAR, fragmentShader: FS_MAR, uniforms: uMar }));
   escena.add(mar);
   return { cielo, mar, uMar };
+};
+
+// ---------------------------------------------------------------- Estudio blanco (fondo estándar desde Visualización en Python 2)
+
+/** Fondo completamente blanco para que resalte el contenido (regla del dueño). Usar con uniformsCine(sol, color, 0)
+ *  (sin bruma) y renderCine(..., { limpio: true }). Sustituye a cieloYMar en las escenas nuevas. */
+export const estudioBlanco = (escena: THREE.Scene) => {
+  escena.background = new THREE.Color(1, 1, 1);
 };

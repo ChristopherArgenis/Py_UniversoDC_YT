@@ -44,6 +44,11 @@ No usar la skill `video-show` (el dueño pidió no usarla).
   película: Hable, cálido en luces/frío en sombras, viñeta, grano 24 fps). Sol de hora dorada, cámara por planos con
   mano del operador; todo sale de `useCurrentFrame()`. Referencia completa: `src/videos/DemoCine.tsx` (`Demo-Cine`).
   Ojo: el render 3D cinematográfico tarda ~4× más; revisar fotogramas en movimiento, no solo fijos.
+  **FONDO BLANCO (regla del dueño, desde Visualización en Python 2):** las escenas 3D nuevas NO llevan mar, cielo ni sol de
+  fondo: fondo completamente blanco para que resalte el contenido. En `src/kit/cine.tsx`: `estudioBlanco(escena)` en vez de
+  `cieloYMar`, `uniformsCine(sol, color, 0)` (sin bruma) y `renderCine(..., { limpio: true })` (sin grade, viñeta, bloom ni
+  grano, que vuelven gris el blanco). Contenido en colores sólidos y oscuros sobre el blanco (p. ej. paneles azul noche);
+  el lienzo 3D no toca la barra de capítulos ni la fuente (`Nota`), que siguen sobre fondo oscuro. Referencia: `Layout3D` en `src/videos/V02Estilo.tsx`.
 - **`threejs-remotion` (propia):** cómo usar Three.js dentro de Remotion en este repo. Manda sobre
   `threejs-animation` en todo lo relacionado con el tiempo (todo sale de `useCurrentFrame()`).
 - **Three.js cuando se preste:** si un concepto se entiende mejor en 3D (forma de un arreglo, ejes, tensores,

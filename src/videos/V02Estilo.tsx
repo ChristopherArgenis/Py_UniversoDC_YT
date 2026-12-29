@@ -10,7 +10,7 @@ import { AvisoNotebook, Celda } from "../kit/codigo";
 import { Fase, Fijo, Mono, Tarjeta } from "../kit/escena";
 import { Stage } from "../kit/kit";
 import { Anotacion, TeclaEjecutar, TituloCinetico } from "../kit/estilo2";
-import { ATMOSFERA, cieloYMar, crearPostCine, renderCine, SOL_DORADO, uniformsCine } from "../kit/cine";
+import { ATMOSFERA, crearPostCine, estudioBlanco, renderCine, SOL_DORADO, uniformsCine } from "../kit/cine";
 import { C, FONT, MONO } from "../kit/theme";
 import guion from "../guiones/v02-estilo.json";
 import { IntroPython } from "./IntroPython";
@@ -72,7 +72,7 @@ const Lado: React.FC<{ top: number; at: number; left?: number; children: React.R
 
 const HORAS = [205, 110, 101, 67, 57, 51, 142, 221, 313, 319, 325, 295, 334, 316, 360, 330, 336, 388, 417, 406, 368, 355, 321, 296];
 const AW = 1920;
-const AH = 790;
+const AH = 735;
 const SOL_ANAT = new THREE.Vector3(SOL_DORADO.x * 0.6 + 0.8, SOL_DORADO.y + 0.1, SOL_DORADO.z + 0.4).normalize();
 
 const VS = /* glsl */ `
@@ -434,10 +434,10 @@ const Layout3D: React.FC<{ frame: number; t0: number; etiquetas: React.MutableRe
   const { gl, camera } = useThree();
   const tRef = useRef(0);
   tRef.current = frame / fps;
-  const comun = useMemo(() => uniformsCine(SOL_ANAT, undefined, 0.0016), []);
+  const comun = useMemo(() => uniformsCine(SOL_ANAT, undefined, 0), []);
   const mundo = useMemo(() => {
     const escena = new THREE.Scene();
-    const { uMar } = cieloYMar(escena, comun);
+    estudioBlanco(escena);
     const geos: THREE.BufferGeometry[] = [];
     const caja = (w: number, h: number, d: number) => {
       const g = new THREE.BoxGeometry(w, h, d);
@@ -467,7 +467,7 @@ const Layout3D: React.FC<{ frame: number; t0: number; etiquetas: React.MutableRe
       const x0 = -PANEL.w / 2 + 0.6;
       const y0 = -PANEL.h / 2 + 0.5;
       const W = PANEL.w - 1.1;
-      const H = PANEL.h - 1.1;
+      const H = PANEL.h - 1.75;
       if (i === 0) {
         const pts = HORAS.map((v, h) => new THREE.Vector3(x0 + (h / 23) * W, y0 + (v / 417) * H, 0.08));
         const tubo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.06, 6, false);
@@ -492,7 +492,7 @@ const Layout3D: React.FC<{ frame: number; t0: number; etiquetas: React.MutableRe
       escena.add(g);
       return g;
     });
-    return { escena, uMar, paneles, liberar: () => geos.forEach((g) => g.dispose()) };
+    return { escena, paneles, liberar: () => geos.forEach((g) => g.dispose()) };
   }, [comun]);
   const post = useMemo(() => crearPostCine(AW, AH), []);
   useEffect(() => () => {
@@ -512,7 +512,7 @@ const Layout3D: React.FC<{ frame: number; t0: number; etiquetas: React.MutableRe
     });
     const cam = camera as THREE.PerspectiveCamera;
     const k = interpolate(T, [t0, t0 + 6], [0, 1], { ...clamp, easing: suave });
-    const pos = new THREE.Vector3(4.5 - k * 3.2, 6.0 - k * 0.6, 26 - k * 4.5);
+    const pos = new THREE.Vector3(4.0 - k * 3.0, 5.6 - k * 0.6, 23 - k * 4.2);
     const mira = new THREE.Vector3(0.6 - k * 0.5, 4.5, 0);
     pos.x += Math.sin(T * 0.71 + 1.3) * 0.05;
     pos.y += Math.sin(T * 0.53 + 0.4) * 0.04;
@@ -524,7 +524,6 @@ const Layout3D: React.FC<{ frame: number; t0: number; etiquetas: React.MutableRe
     cam.far = 4000;
     cam.aspect = AW / AH;
     cam.updateProjectionMatrix();
-    mundo.uMar.uT.value = T;
     mundo.paneles.forEach((g, j) => {
       const etq = etiquetas.current[j];
       if (!etq) return;
@@ -533,7 +532,7 @@ const Layout3D: React.FC<{ frame: number; t0: number; etiquetas: React.MutableRe
       etq.style.left = `${((p.x + 1) / 2) * AW}px`;
       etq.style.top = `${((1 - p.y) / 2) * AH + 100}px`;
     });
-    renderCine(gl, mundo.escena, cam, post, { T, dof: [22, pos.distanceTo(mira), 6], tint: [1.03, 1, 0.96] });
+    renderCine(gl, mundo.escena, cam, post, { T, dof: [22, pos.distanceTo(mira), 3], limpio: true });
   }, 1);
   return null;
 };
@@ -550,7 +549,7 @@ const Layouts: React.FC<EscenaProps> = ({ lineas }) => {
   return (
     <>
       <Fase desde={0} hasta={l2.at}>
-        <AbsoluteFill style={{ background: "#000" }} />
+        <AbsoluteFill style={{ background: C.bg }} />
         <div style={{ position: "absolute", left: 0, top: 100, width: AW, height: AH }}>
           <ThreeCanvas width={AW} height={AH} gl={{ antialias: false, alpha: false }} dpr={1} camera={{ fov: 40, near: 0.3, far: 4000 }}>
             <Layout3D frame={frame} t0={l1.at / fps} etiquetas={etiquetas} />
