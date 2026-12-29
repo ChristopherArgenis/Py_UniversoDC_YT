@@ -1,0 +1,234 @@
+{
+  "_nota": "Visualización en Python · Video 2. ESTILO 2, LEY de apertura: gancho antes/después (gráfica por defecto → 5 líneas de estilo, en pantalla ≈0:08). Intro 3D del logo de Python tras el gancho. Plantilla A con los 5 subtemas del dueño en orden (colores, rejillas, temas, marcadores, varias gráficas). Gráficas = salidas REALES de Matplotlib 3.11.2 (public/graficas/v02/). 28 temas en plt.style.available con Matplotlib 3.11.2 (varía según la versión). Datos reales: Palmer Penguins (CC0) y taxis NYC marzo 2019 (NYC TLC). 3D de cine: cuatro ejes se acomodan en una figura de 2×2. Reto: Gentoo · mediana 216 mm · Adelie y Chinstrap se traslapan.",
+  "id": "v02-estilo",
+  "titulo": "Colores, temas y estilo | Visualización en Python",
+  "serie": "Visualización en Python",
+  "plantilla": "A",
+  "notebook": "Notebook/Visualizacion-Python/02-personalizar-graficas.ipynb",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#ffd43b",
+  "subtitulos": true,
+  "estilo": 2,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Qué cambió?",
+      "pantalla": "Cuadro 0: a la izquierda la gráfica por defecto de viajes por hora (real, sin título ni etiquetas), en morado «¿se entiende?». g2 (≈0:08): celda con 5 líneas de estilo (vivo + Shift+Enter) y a la derecha la misma gráfica con tema whitegrid, línea gruesa, marcadores y el pico en rojo; en verde: «mismos datos · 5 líneas». g3: chips de los 5 temas: colores · rejillas · temas · marcadores · varias gráficas. Fuente abajo: NYC TLC.",
+      "codigo": [
+        "with plt.style.context('seaborn-v0_8-whitegrid'):",
+        "    fig, ax = plt.subplots(figsize=(8, 4))",
+        "    ax.plot(horas.index, horas.values, linewidth=2.5, marker='o')",
+        "    ax.plot(18, horas[18], marker='o', markersize=14, color='crimson')",
+        "    ax.set_title('Viajes de taxi por hora · NYC, marzo de 2019')"
+      ],
+      "voz": {
+        "g1": "Los mismos seis mil cuatrocientos treinta y tres viajes de taxi, dos veces. La primera gráfica es la que Matplotlib te da por defecto. ¿Qué dice?",
+        "g2": "Con cinco líneas de estilo, un tema, una línea más gruesa, marcadores y un punto rojo, se lee sola: la hora pico es a las seis de la tarde.",
+        "g3": "Hoy aprendes a personalizar tus gráficas: colores, rejillas, temas, marcadores y varias gráficas en una sola figura."
+      },
+      "sub": {
+        "g1": "Los mismos 6,433 viajes de taxi, dos veces. La primera gráfica es la que Matplotlib te da por defecto. ¿Qué dice?",
+        "g2": "Con cinco líneas de estilo, un tema, una línea más gruesa, marcadores y un punto rojo, se lee sola: la hora pico es a las 18:00.",
+        "g3": "Hoy aprendes a personalizar tus gráficas: colores, rejillas, temas, marcadores y varias gráficas en una sola figura."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro 3D del logo de Python (7 s, sin voz) con el texto «Visualización en Python». La música baja durante la intro.",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
+      "id": "colores",
+      "capitulo": "Colores",
+      "pantalla": "c1: celda (foco en color=colores) con value_counts + bar con lista de colores; salida real: barras grises con Gentoo en naranja. Anotación en colores: «gris + 1 color = el foco». Al lado: «resalta solo lo que importa». c2: segunda celda: scatter con c= y cmap='viridis' + colorbar; salida real: nube coloreada por la profundidad del pico (13.1 a 21.5 mm). c3: chips «nombre: 'darkorange'» · «hex: '#ff8c00'» · «cmap: un número → un color».",
+      "codigo": [
+        "conteo = df['species'].value_counts()",
+        "colores = ['lightgray', 'darkorange', 'lightgray']",
+        "fig, ax = plt.subplots()",
+        "ax.bar(conteo.index, conteo.values, color=colores)",
+        "ax.set_title('Gentoo: 124 pingüinos')",
+        "---",
+        "puntos = ax.scatter(df['flipper_length_mm'], df['body_mass_g'],",
+        "                    c=df['bill_depth_mm'], cmap='viridis')",
+        "fig.colorbar(puntos, label='Profundidad del pico (mm)')"
+      ],
+      "voz": {
+        "c1": "El color es la herramienta más fuerte para dirigir la mirada. Pasa una lista a color: todo en gris y solo Gentoo en naranja. El ojo va directo a lo que quieres contar.",
+        "c2": "Y el color también puede ser un dato. En scatter, c recibe una columna y cmap la convierte en colores; colorbar pone la escala al lado.",
+        "c3": "Puedes nombrar los colores con palabras, como darkorange, o con código hexadecimal, como en el diseño web."
+      },
+      "sub": {
+        "c1": "El color es la herramienta más fuerte para dirigir la mirada. Pasa una lista a color: todo en gris y solo Gentoo en naranja. El ojo va directo a lo que quieres contar.",
+        "c2": "Y el color también puede ser un dato. En .scatter(), c recibe una columna y cmap la convierte en colores; .colorbar() pone la escala al lado.",
+        "c3": "Puedes nombrar los colores con palabras, como 'darkorange', o con código hexadecimal, como en el diseño web."
+      }
+    },
+    {
+      "id": "rejillas",
+      "capitulo": "Rejillas",
+      "pantalla": "r1: celda (foco en ax.grid) con bar + grid(axis='y', linestyle='--', alpha=0.6) + set_axisbelow; salida real: barras con rejilla horizontal punteada detrás. Anotación en axis='y': «solo líneas horizontales». r2: comparación lado a lado (reales): ax.grid(True) por defecto, con líneas que cruzan las barras · vs la versión limpia; rótulos «encima: estorba» (morado) · «detrás: ayuda» (verde). r3: chip «rejilla = regla para leer valores».",
+      "codigo": [
+        "fig, ax = plt.subplots()",
+        "ax.bar(conteo.index, conteo.values, color='steelblue')",
+        "ax.grid(axis='y', linestyle='--', alpha=0.6)",
+        "ax.set_axisbelow(True)"
+      ],
+      "voz": {
+        "r1": "Una rejilla es una regla para leer valores. Con ax punto grid, axis igual a y dibuja solo las líneas horizontales; linestyle las hace punteadas y alpha las aclara.",
+        "r2": "Fíjate en la diferencia: por defecto las líneas cruzan encima de las barras. Set axisbelow las manda detrás.",
+        "r3": "La regla es simple: la rejilla ayuda a leer, pero nunca debe competir con los datos."
+      },
+      "sub": {
+        "r1": "Una rejilla es una regla para leer valores. Con ax.grid(), axis='y' dibuja solo las líneas horizontales; linestyle las hace punteadas y alpha las aclara.",
+        "r2": "Fíjate en la diferencia: por defecto las líneas cruzan encima de las barras. .set_axisbelow(True) las manda detrás.",
+        "r3": "La regla es simple: la rejilla ayuda a leer, pero nunca debe competir con los datos."
+      }
+    },
+    {
+      "id": "temas",
+      "capitulo": "Temas de estilo",
+      "pantalla": "t1: celda: print(len(plt.style.available)) → salida «28» (Matplotlib 3.11.2; varía según la versión). t2: cuatro miniaturas reales de la misma línea con ggplot · fivethirtyeight · dark_background · seaborn-v0_8-whitegrid, cada una con su rótulo. t3: Cuidado (morado): plt.style.use cambia TODAS las gráficas que siguen · mejor `with plt.style.context(...)` solo para un bloque; celda de 3 líneas.",
+      "codigo": [
+        "print(len(plt.style.available))",
+        "# salida: 28",
+        "---",
+        "with plt.style.context('ggplot'):",
+        "    fig, ax = plt.subplots()",
+        "    ax.plot(horas.index, horas.values, marker='o')"
+      ],
+      "voz": {
+        "t1": "Elegir cada color a mano cansa. Un tema cambia todo de un golpe: fondo, colores, rejilla y letras. Plt punto style punto available los lista: con esta versión hay veintiocho.",
+        "t2": "La misma línea con cuatro temas: ggplot, fivethirtyeight, fondo oscuro y whitegrid. Mismos datos, cuatro personalidades.",
+        "t3": "Cuidado: plt punto style punto use cambia todas las gráficas que vienen después. Si solo quieres un tema para una gráfica, usa with plt punto style punto context."
+      },
+      "sub": {
+        "t1": "Elegir cada color a mano cansa. Un tema cambia todo de un golpe: fondo, colores, rejilla y letras. plt.style.available los lista: con esta versión hay 28.",
+        "t2": "La misma línea con cuatro temas: ggplot, fivethirtyeight, fondo oscuro y whitegrid. Mismos datos, cuatro personalidades.",
+        "t3": "Cuidado: plt.style.use() cambia todas las gráficas que vienen después. Si solo quieres un tema para una gráfica, usa with plt.style.context()."
+      }
+    },
+    {
+      "id": "marcadores",
+      "capitulo": "Marcadores",
+      "pantalla": "m1: celda (foco en marker=m) con el ciclo por especie y zip con ['o', 's', '^'], s=40, edgecolor='black'; salida real: círculos, cuadros y triángulos. Anotación en marker: «la forma de cada punto». Al lado: «se distinguen aunque se imprima en gris». m2: segunda celda: plot con marker='D', markerfacecolor='white', markeredgecolor='crimson'; salida real: rombos blancos con borde rojo. m3: chips «'o' círculo · 's' cuadro · '^' triángulo · 'D' rombo».",
+      "codigo": [
+        "fig, ax = plt.subplots()",
+        "for (especie, grupo), m in zip(df.groupby('species'), ['o', 's', '^']):",
+        "    ax.scatter(grupo['flipper_length_mm'], grupo['body_mass_g'],",
+        "               marker=m, s=40, edgecolor='black', label=especie)",
+        "ax.legend()",
+        "---",
+        "ax.plot(horas.index, horas.values, marker='D', markersize=8,",
+        "        markerfacecolor='white', markeredgecolor='crimson')"
+      ],
+      "voz": {
+        "m1": "El marcador es la forma de cada punto. Con zip le das a cada especie la suya: círculo, cuadro y triángulo; s es el tamaño y edgecolor, el borde.",
+        "m2": "Así se distinguen aunque alguien no vea bien los colores o imprima en blanco y negro.",
+        "m3": "En una línea también funciona: marker, markersize, y los colores de relleno y de borde por separado."
+      },
+      "sub": {
+        "m1": "El marcador es la forma de cada punto. Con zip le das a cada especie la suya: círculo, cuadro y triángulo; s es el tamaño y edgecolor, el borde.",
+        "m2": "Así se distinguen aunque alguien no vea bien los colores o imprima en blanco y negro.",
+        "m3": "En una línea también funciona: marker, markersize, y los colores de relleno y de borde por separado."
+      }
+    },
+    {
+      "id": "layouts",
+      "capitulo": "Varias gráficas en una figura",
+      "pantalla": "l1: Three.js con el look de cine: cuatro paneles (ejes) vuelan y se acomodan en una cuadrícula de 2×2 dentro de la figura; rótulos amarillos axs[0, 0] · axs[0, 1] · axs[1, 0] · axs[1, 1]. l2: celda (foco en plt.subplots(2, 2)) con las 4 gráficas y suptitle; salida real: la figura de 2×2. Anotación en layout='constrained': «nada se encima». l3: chips «axs[fila, columna]» · «sharex=True: mismo eje x».",
+      "codigo": [
+        "fig, axs = plt.subplots(2, 2, figsize=(10, 7), layout='constrained')",
+        "axs[0, 0].plot(horas.index, horas.values)",
+        "axs[0, 1].scatter(df['flipper_length_mm'], df['body_mass_g'], s=10)",
+        "axs[1, 0].hist(df['body_mass_g'].dropna(), bins=20)",
+        "axs[1, 1].bar(conteo.index, conteo.values)",
+        "fig.suptitle('Cuatro gráficas, una figura')"
+      ],
+      "voz": {
+        "l1": "Plt punto subplots de dos por dos crea cuatro ejes en una sola figura. Llegan en una tabla, axs, y cada uno se pide con su fila y su columna.",
+        "l2": "Arriba a la izquierda, la línea; a la derecha, la dispersión; abajo, el histograma y las barras. Layout constrained acomoda los espacios para que nada se encime, y suptitle pone un título a toda la figura.",
+        "l3": "Y si comparas gráficas del mismo tipo, sharex igual a true les da el mismo eje x, para que la comparación sea justa. Todo este código está en el notebook de Colab; el link está en la descripción."
+      },
+      "sub": {
+        "l1": "plt.subplots(2, 2) crea cuatro ejes en una sola figura. Llegan en una tabla, axs, y cada uno se pide con su fila y su columna.",
+        "l2": "Arriba a la izquierda, la línea; a la derecha, la dispersión; abajo, el histograma y las barras. layout='constrained' acomoda los espacios para que nada se encime, y .suptitle() pone un título a toda la figura.",
+        "l3": "Y si comparas gráficas del mismo tipo, sharex=True les da el mismo eje x, para que la comparación sea justa. Todo este código está en el notebook de Colab; el link está en la descripción."
+      }
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas (Ejemplo simplificado), cada una con su línea de código: Industria «Reporte mensual: el mismo tema en todas las gráficas» (plt.style.use) · Ciencia «Artículo: figuras en gris con marcadores distintos» (marker) · Día a día «Tus gastos: resalta el que más pesa» (color=).",
+      "codigo": [
+        "plt.style.use('seaborn-v0_8-whitegrid')   # reporte: todo con el mismo estilo",
+        "ax.plot(x, y, marker='s', color='black')   # artículo: se lee impreso",
+        "ax.bar(rubros, gastos, color=colores)      # gastos: un solo color fuerte"
+      ],
+      "voz": {
+        "x1": "En una empresa, el reporte mensual usa el mismo tema en todas las gráficas, para que parezcan de la misma familia.",
+        "x2": "En un artículo científico, las figuras se imprimen en gris: los marcadores distintos hacen el trabajo del color.",
+        "x3": "Y en tus gastos, un solo color fuerte señala el gasto que más pesa."
+      },
+      "sub": {
+        "x1": "En una empresa, el reporte mensual usa el mismo tema en todas las gráficas, para que parezcan de la misma familia.",
+        "x2": "En un artículo científico, las figuras se imprimen en gris: los marcadores distintos hacen el trabajo del color.",
+        "x3": "Y en tus gastos, un solo color fuerte señala el gasto que más pesa."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos: celda con subplot_mosaic([['linea', 'linea'], ['hist', 'barras']]) (foco en el mosaico); salida real: tablero con la línea arriba a lo ancho y dos gráficas abajo. Al lado: «un tablero de análisis en una imagen» y chip «subplot_mosaic: dibujas la forma con nombres».",
+      "codigo": [
+        "fig, axs = plt.subplot_mosaic([['linea', 'linea'],",
+        "                               ['hist', 'barras']],",
+        "                              figsize=(10, 7), layout='constrained')",
+        "axs['linea'].plot(horas.index, horas.values)",
+        "axs['hist'].hist(df['body_mass_g'].dropna(), bins=20)",
+        "axs['barras'].bar(conteo.index, conteo.values)"
+      ],
+      "voz": {
+        "pl1": "En ciencia de datos, un análisis se presenta como un tablero: varias gráficas que cuentan una sola historia.",
+        "pl2": "Subplot mosaic te deja dibujar la forma con nombres: la línea ocupa todo el ancho de arriba, y abajo van el histograma y las barras."
+      },
+      "sub": {
+        "pl1": "En ciencia de datos, un análisis se presenta como un tablero: varias gráficas que cuentan una sola historia.",
+        "pl2": "subplot_mosaic te deja dibujar la forma con nombres: la línea ocupa todo el ancho de arriba, y abajo van el histograma y las barras."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "RetoResumen. Reto: «Una figura de 1×3 con sharex=True: el histograma del largo de la aleta de cada especie (10 bins), con su nombre de título. 1) ¿Qué especie tiene las aletas más largas? 2) ¿Cuál es su mediana? 3) ¿Qué dos especies se traslapan?». Pista: «zip(axs, df.groupby('species')) · respuestas en los comentarios». Resumen en 3 tarjetas: «color: resalta lo importante» · «tema: style.context para un bloque» · «subplots(filas, columnas) → axs[f, c]».",
+      "codigo": [],
+      "voz": {
+        "r1": "Tu reto: una figura de uno por tres con sharex, con el histograma de la aleta de cada especie. ¿Cuál tiene las aletas más largas, cuál es su mediana y qué dos especies se traslapan? Escríbelo en los comentarios.",
+        "r2": "Resumen: el color sirve para resaltar lo importante, no para decorar.",
+        "r3": "Un tema cambia todo de un golpe, mejor con style context. Y subplots de filas por columnas te da axs, una tabla de gráficas."
+      },
+      "sub": {
+        "r1": "Tu reto: una figura de 1×3 con sharex, con el histograma de la aleta de cada especie. ¿Cuál tiene las aletas más largas, cuál es su mediana y qué dos especies se traslapan? Escríbelo en los comentarios.",
+        "r2": "Resumen: el color sirve para resaltar lo importante, no para decorar.",
+        "r3": "Un tema cambia todo de un golpe, mejor con style.context(). Y subplots(filas, columnas) te da axs, una tabla de gráficas."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "CierreCurso: tarjeta «SIGUIENTE · Visualización en Python» con las miniaturas reales de las gráficas del video + AvisoNotebook con la ruta del notebook. Cierre del canal; la mitad derecha libre para la pantalla final.",
+      "codigo": [],
+      "voz": {
+        "z1": "Ya sabes darle estilo a tus gráficas. En el próximo video de visualización en Python seguimos con más. Todo el código está en el notebook de Colab, y el link, en la descripción."
+      },
+      "sub": {
+        "z1": "Ya sabes darle estilo a tus gráficas. En el próximo video de visualización en Python seguimos con más. Todo el código está en el notebook de Colab, y el link, en la descripción."
+      }
+    }
+  ]
+}

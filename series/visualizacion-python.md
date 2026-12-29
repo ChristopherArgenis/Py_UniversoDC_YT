@@ -17,8 +17,10 @@ lo que dé la fuente del dueño. Se publica como **lista de reproducción** «Vi
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
 | 1 | Gráficas básicas con Matplotlib \| Visualización en Python (elegido) | matplotlib | `01-graficas-basicas.ipynb` | listo |
+| 2 | Personaliza tus gráficas \| Visualización en Python (propuesto) | personalizar gráficas matplotlib | `02-personalizar-graficas.ipynb` | guion |
 
 ## Calendario
 | # | Fecha | Video |
 |---|---|---|
 | 1 | mié 6 ene 2027 | Gráficas básicas con Matplotlib |
+| 2 | vie 8 ene 2027 | Personaliza tus gráficas |
