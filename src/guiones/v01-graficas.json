@@ -1,0 +1,227 @@
+{
+  "_nota": "Visualización en Python · Video 1. ESTILO 2 (rejilla, karaoke, foco/anotación, Shift+Enter, sin contadores). LEY de apertura: gancho = trampa real (plt.plot sobre datos sin ordenar → garabato) y la solución en pantalla antes de 0:15 (plt.scatter → tendencia). Intro 3D del logo de Python justo después del gancho, con «Visualización en Python». Plantilla A con los 5 subtemas del dueño en orden. Las gráficas que se ven son las salidas REALES de Matplotlib 3.11.2 con el mismo código (PNG en public/graficas/v01/). Datos reales: Palmer Penguins (Gorman, Williams y Fraser, 2014 · Palmer Station LTER, CC0, 344 pingüinos) y viajes de taxi de NYC, marzo de 2019 (NYC TLC, copia de seaborn-data). Escena 3D con el look de cine: anatomía de una gráfica (Figure → Axes → elementos). Reto: 2 picos · 189.7–195.6 mm · 79 pingüinos.",
+  "id": "v01-graficas",
+  "titulo": "Gráficas básicas con Matplotlib | Visualización en Python",
+  "serie": "Visualización en Python",
+  "plantilla": "A",
+  "notebook": "Notebook/Visualizacion-Python/01-graficas-basicas.ipynb",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#ffd43b",
+  "subtitulos": true,
+  "estilo": 2,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Garabato o tendencia?",
+      "pantalla": "Cuadro 0: celda con plt.plot(aleta, masa) y debajo su salida real: un garabato de líneas azules (imagen real de Matplotlib). Al lado, grande en morado «¿?» y «342 pingüinos». En g2 (≈0:09) entra la celda corregida (vivo + Shift+Enter): plt.scatter → la nube de puntos real; anotación en scatter: «solo dibuja los puntos». Al lado, en verde: «más aleta → más peso». g3: chips de los 5 temas. Fuente abajo: Palmer Penguins (CC0).",
+      "codigo": [
+        "plt.plot(df['flipper_length_mm'], df['body_mass_g'])      # un garabato",
+        "---",
+        "plt.scatter(df['flipper_length_mm'], df['body_mass_g'])   # una tendencia"
+      ],
+      "voz": {
+        "g1": "Trescientos cuarenta y dos pingüinos: largo de la aleta contra su peso. Le pides la gráfica a Matplotlib y sale esto: un garabato.",
+        "g2": "Plot une los puntos en el orden de la tabla, como un dibujo de unir puntos. Cambia una palabra, scatter, y aparece la respuesta: más aleta, más peso.",
+        "g3": "Hoy empiezas con Matplotlib y haces las cuatro gráficas básicas: dispersión, histograma, barras y pastel."
+      },
+      "sub": {
+        "g1": "342 pingüinos: largo de la aleta contra su peso. Le pides la gráfica a Matplotlib y sale esto: un garabato.",
+        "g2": "plot une los puntos en el orden de la tabla, como un dibujo de unir puntos. Cambia una palabra, scatter, y aparece la respuesta: más aleta, más peso.",
+        "g3": "Hoy empiezas con Matplotlib y haces las cuatro gráficas básicas: dispersión, histograma, barras y pastel."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro 3D del logo de Python (7 s, sin voz) con el texto «Visualización en Python». La música baja durante la intro.",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
+      "id": "empezar",
+      "capitulo": "Empezar con Matplotlib",
+      "pantalla": "e1: Three.js con el look de cine: la anatomía de una gráfica en capas que se separan en el aire: el lienzo (Figure, azul) → el área con ejes (Axes, amarillo) → la línea, el título y las etiquetas (coral); rótulos fig, ax, ax.plot, ax.set_title. e2: celda de 7 líneas (foco en fig, ax = plt.subplots) con la salida real: la línea de viajes de taxi por hora. e3: anotación en el pico: «18:00 · 417 viajes»; chips «fig = el lienzo» · «ax = la gráfica».",
+      "codigo": [
+        "import matplotlib.pyplot as plt",
+        "fig, ax = plt.subplots(figsize=(8, 4))",
+        "ax.plot(horas.index, horas.values, marker='o')",
+        "ax.set_title('Viajes de taxi por hora · NYC, marzo de 2019')",
+        "ax.set_xlabel('Hora del día')",
+        "ax.set_ylabel('Viajes')",
+        "plt.show()",
+        "# salida: línea con el pico a las 18:00 (417 viajes)"
+      ],
+      "voz": {
+        "e1": "Toda gráfica de Matplotlib tiene dos piezas. La figura es el lienzo; los ejes, ax, son la gráfica que dibujas encima, con su línea, su título y sus etiquetas.",
+        "e2": "Importas pyplot como plt, y plt punto subplots te da las dos: fig y ax. Después todo se le pide a ax: plot para la línea, set title para el título y set xlabel y set ylabel para los ejes.",
+        "e3": "Una línea sirve cuando el eje x tiene orden, como las horas del día. Y se lee de un vistazo: los taxis tienen su hora pico a las seis de la tarde, con cuatrocientos diecisiete viajes."
+      },
+      "sub": {
+        "e1": "Toda gráfica de Matplotlib tiene dos piezas. La figura es el lienzo; los ejes, ax, son la gráfica que dibujas encima, con su línea, su título y sus etiquetas.",
+        "e2": "Importas pyplot como plt, y plt.subplots() te da las dos: fig y ax. Después todo se le pide a ax: .plot() para la línea, .set_title() para el título y .set_xlabel() y .set_ylabel() para los ejes.",
+        "e3": "Una línea sirve cuando el eje x tiene orden, como las horas del día. Y se lee de un vistazo: los taxis tienen su hora pico a las 18:00, con 417 viajes."
+      }
+    },
+    {
+      "id": "dispersion",
+      "capitulo": "Gráficas de dispersión",
+      "pantalla": "d1: celda (foco en ax.scatter) con el ciclo por especie; salida real: la nube de puntos con 3 colores y leyenda. Anotación en label=especie: «el nombre para la leyenda». d2: al lado, el grupo Gentoo marcado con un óvalo verde: «Gentoo: 217.2 mm · 5076 g en promedio». d3: chips «alpha = transparencia» · «una nube = una relación entre dos números».",
+      "codigo": [
+        "fig, ax = plt.subplots()",
+        "for especie, grupo in df.groupby('species'):",
+        "    ax.scatter(grupo['flipper_length_mm'], grupo['body_mass_g'],",
+        "               label=especie, alpha=0.7)",
+        "ax.set_xlabel('Aleta (mm)')",
+        "ax.set_ylabel('Masa (g)')",
+        "ax.legend()",
+        "# salida: 3 nubes de colores; Gentoo arriba a la derecha"
+      ],
+      "voz": {
+        "d1": "La dispersión pone un punto por fila: un número en x y otro en y. Con un ciclo sobre groupby, cada especie sale de su color, y label le da su nombre en la leyenda.",
+        "d2": "Ahora la nube cuenta más: los Gentoo forman su propio grupo, con aletas de doscientos diecisiete milímetros y cinco kilos en promedio.",
+        "d3": "Alpha hace los puntos transparentes, para ver dónde se amontonan. Usa dispersión siempre que quieras ver la relación entre dos columnas numéricas."
+      },
+      "sub": {
+        "d1": "La dispersión pone un punto por fila: un número en x y otro en y. Con un ciclo sobre groupby, cada especie sale de su color, y label le da su nombre en la leyenda.",
+        "d2": "Ahora la nube cuenta más: los Gentoo forman su propio grupo, con aletas de 217 milímetros y 5 kilos en promedio.",
+        "d3": "alpha hace los puntos transparentes, para ver dónde se amontonan. Usa dispersión siempre que quieras ver la relación entre dos columnas numéricas."
+      }
+    },
+    {
+      "id": "histograma",
+      "capitulo": "Histogramas",
+      "pantalla": "h1: celda (foco en bins=20) con hist + axvline; salida real: 20 barras con la línea roja punteada del promedio. Anotación en bins: «cuántas cajas». Al lado: «4201.8 g · promedio» y «la barra más alta: 3600–3780 g · 39 pingüinos». h2: tres miniaturas reales lado a lado: bins=5 · bins=20 · bins=50, con su rótulo («muy pocas» · «bien» · «demasiadas»). h3: chip «histograma = cómo se reparte UNA columna».",
+      "codigo": [
+        "fig, ax = plt.subplots()",
+        "ax.hist(df['body_mass_g'].dropna(), bins=20, edgecolor='white')",
+        "ax.axvline(df['body_mass_g'].mean(), color='red', linestyle='--')",
+        "# salida: 20 barras; la más alta, de 3600 a 3780 g (39 pingüinos)"
+      ],
+      "voz": {
+        "h1": "El histograma reparte una sola columna en cajas y cuenta cuántos caen en cada una. Bins es el número de cajas, y axvline traza el promedio: cuatro mil doscientos gramos.",
+        "h2": "Los bins cambian la historia: con cinco cajas no ves nada; con cincuenta, todo es ruido. Prueba varios hasta que la forma se lea clara.",
+        "h3": "Aquí se ve que la mayoría pesa entre tres y cuatro kilos, y que hay una cola de pingüinos pesados: otra vez, los Gentoo."
+      },
+      "sub": {
+        "h1": "El histograma reparte una sola columna en cajas y cuenta cuántos caen en cada una. bins es el número de cajas, y axvline traza el promedio: 4201.8 gramos.",
+        "h2": "Los bins cambian la historia: con 5 cajas no ves nada; con 50, todo es ruido. Prueba varios hasta que la forma se lea clara.",
+        "h3": "Aquí se ve que la mayoría pesa entre 3 y 4 kilos, y que hay una cola de pingüinos pesados: otra vez, los Gentoo."
+      }
+    },
+    {
+      "id": "barras",
+      "capitulo": "Gráficas de barras",
+      "pantalla": "b1: celda (foco en ax.bar) con value_counts + bar + bar_label; salida real: 3 barras con su número encima: Adelie 152 · Gentoo 124 · Chinstrap 68. Anotación en bar_label: «el número sobre cada barra». b2: al lado, chip «categorías → barras · números → histograma». b3: línea extra ax.barh y su miniatura: barras horizontales, «para nombres largos».",
+      "codigo": [
+        "conteo = df['species'].value_counts()",
+        "fig, ax = plt.subplots()",
+        "barras = ax.bar(conteo.index, conteo.values,",
+        "                color=['#4c72b0', '#dd8452', '#55a868'])",
+        "ax.bar_label(barras)",
+        "# salida: Adelie 152 · Gentoo 124 · Chinstrap 68"
+      ],
+      "voz": {
+        "b1": "Las barras comparan categorías. Primero cuentas con value counts, y bar dibuja una barra por especie. Bar label escribe el número encima: ciento cincuenta y dos, ciento veinticuatro y sesenta y ocho.",
+        "b2": "No la confundas con el histograma: las barras son para categorías, como especies o islas; el histograma, para una columna de números.",
+        "b3": "Y si los nombres son largos, usa barh: las mismas barras, acostadas, y las etiquetas se leen sin girar la cabeza."
+      },
+      "sub": {
+        "b1": "Las barras comparan categorías. Primero cuentas con .value_counts(), y .bar() dibuja una barra por especie. .bar_label() escribe el número encima: 152, 124 y 68.",
+        "b2": "No la confundas con el histograma: las barras son para categorías, como especies o islas; el histograma, para una columna de números.",
+        "b3": "Y si los nombres son largos, usa barh: las mismas barras, acostadas, y las etiquetas se leen sin girar la cabeza."
+      }
+    },
+    {
+      "id": "pastel",
+      "capitulo": "Gráficas de pastel",
+      "pantalla": "p1: celda (foco en autopct) con value_counts + pie; salida real: pastel de islas con porcentajes: Biscoe 48.8 % · Dream 36.0 % · Torgersen 15.1 %. Anotación en autopct: «el porcentaje con 1 decimal». p2: Cuidado (morado): el mismo dato en pastel y en barras lado a lado; «el ojo compara largos mejor que ángulos». p3: chip «pastel: pocas partes de un todo» + AvisoNotebook.",
+      "codigo": [
+        "islas = df['island'].value_counts()",
+        "fig, ax = plt.subplots()",
+        "ax.pie(islas.values, labels=islas.index, autopct='%1.1f%%', startangle=90)",
+        "# salida: Biscoe 48.8 % · Dream 36.0 % · Torgersen 15.1 %"
+      ],
+      "voz": {
+        "p1": "El pastel muestra partes de un todo. Pie recibe los valores y las etiquetas, y autopct escribe el porcentaje: casi la mitad de los pingüinos vive en Biscoe.",
+        "p2": "Pero cuidado: el ojo compara largos mucho mejor que ángulos. Con muchas rebanadas, o con valores parecidos, unas barras se leen mejor.",
+        "p3": "Úsalo con pocas partes que suman un total. Todo este código está en el notebook de Colab; el link está en la descripción."
+      },
+      "sub": {
+        "p1": "El pastel muestra partes de un todo. .pie() recibe los valores y las etiquetas, y autopct escribe el porcentaje: casi la mitad de los pingüinos vive en Biscoe.",
+        "p2": "Pero cuidado: el ojo compara largos mucho mejor que ángulos. Con muchas rebanadas, o con valores parecidos, unas barras se leen mejor.",
+        "p3": "Úsalo con pocas partes que suman un total. Todo este código está en el notebook de Colab; el link está en la descripción."
+      }
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas (Ejemplo simplificado), cada una con su miniatura de gráfica: Industria «Tienda · ventas por mes» (ax.plot) · Ciencia «Laboratorio · temperatura vs presión» (ax.scatter) · Día a día «Tus gastos del mes» (ax.pie).",
+      "codigo": [
+        "ax.plot(meses, ventas)          # tienda: ¿en qué mes se vende más?",
+        "ax.scatter(temperatura, presion) # laboratorio: ¿se relacionan?",
+        "ax.pie(gastos, labels=rubros)    # tus gastos: ¿a dónde se va el dinero?"
+      ],
+      "voz": {
+        "x1": "En una tienda, una línea de ventas por mes muestra la temporada alta.",
+        "x2": "En un laboratorio, una dispersión dice si dos mediciones se mueven juntas.",
+        "x3": "Y en tus gastos, un pastel con pocas rebanadas te dice a dónde se va el dinero."
+      },
+      "sub": {
+        "x1": "En una tienda, una línea de ventas por mes muestra la temporada alta.",
+        "x2": "En un laboratorio, una dispersión dice si dos mediciones se mueven juntas.",
+        "x3": "Y en tus gastos, un pastel con pocas rebanadas te dice a dónde se va el dinero."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos: celda con subplots(1, 2) + hist + scatter + savefig (foco en savefig); salida real: la figura de dos paneles. Al lado: «análisis exploratorio = mirar antes de modelar» y chip «savefig → la imagen para tu reporte».",
+      "codigo": [
+        "fig, axs = plt.subplots(1, 2, figsize=(10, 4))",
+        "axs[0].hist(df['body_mass_g'].dropna(), bins=20)",
+        "axs[1].scatter(df['flipper_length_mm'], df['body_mass_g'])",
+        "fig.savefig('grafica.png', dpi=200)"
+      ],
+      "voz": {
+        "pl1": "En ciencia de datos, el primer paso es mirar: el análisis exploratorio. Antes de cualquier modelo, un histograma y una dispersión te dicen si hay grupos, colas o datos raros.",
+        "pl2": "Con subplots de uno por dos pones las dos gráficas juntas, y savefig las guarda como imagen, lista para tu reporte."
+      },
+      "sub": {
+        "pl1": "En ciencia de datos, el primer paso es mirar: el análisis exploratorio. Antes de cualquier modelo, un histograma y una dispersión te dicen si hay grupos, colas o datos raros.",
+        "pl2": "Con subplots(1, 2) pones las dos gráficas juntas, y savefig las guarda como imagen, lista para tu reporte."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "RetoResumen. Reto: «Histograma del largo de la aleta (flipper_length_mm) con 10 bins: 1) ¿cuántos picos (jorobas) tiene? 2) ¿en qué rango está la barra más alta? 3) ¿cuántos pingüinos tiene?». Pista: «ax.hist devuelve los conteos y los bordes · escribe tus respuestas en los comentarios». Resumen en 3 tarjetas: «fig = lienzo · ax = gráfica» · «dispersión: 2 números · histograma: 1 número» · «barras: categorías · pastel: pocas partes».",
+      "codigo": [],
+      "voz": {
+        "r1": "Tu reto: haz el histograma del largo de la aleta con diez bins. ¿Cuántos picos tiene, en qué rango está la barra más alta y cuántos pingüinos tiene? Escríbelo en los comentarios.",
+        "r2": "Resumen: fig es el lienzo y ax es la gráfica; todo se le pide a ax.",
+        "r3": "La dispersión relaciona dos números y el histograma reparte uno. Las barras comparan categorías, y el pastel, pocas partes de un todo."
+      },
+      "sub": {
+        "r1": "Tu reto: haz el histograma del largo de la aleta con 10 bins. ¿Cuántos picos tiene, en qué rango está la barra más alta y cuántos pingüinos tiene? Escríbelo en los comentarios.",
+        "r2": "Resumen: fig es el lienzo y ax es la gráfica; todo se le pide a ax.",
+        "r3": "La dispersión relaciona dos números y el histograma reparte uno. Las barras comparan categorías, y el pastel, pocas partes de un todo."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "CierreCurso: tarjeta «SIGUIENTE · Visualización en Python · más gráficas» con el logo de Python a color + AvisoNotebook con la ruta del notebook. Cierre del canal; la mitad derecha libre para la pantalla final.",
+      "codigo": [],
+      "voz": {
+        "z1": "Ya haces las cuatro gráficas básicas de Matplotlib. En el próximo video de visualización en Python seguimos con más gráficas. Todo el código está en el notebook de Colab, y el link, en la descripción."
+      },
+      "sub": {
+        "z1": "Ya haces las cuatro gráficas básicas de Matplotlib. En el próximo video de visualización en Python seguimos con más gráficas. Todo el código está en el notebook de Colab, y el link, en la descripción."
+      }
+    }
+  ]
+}
