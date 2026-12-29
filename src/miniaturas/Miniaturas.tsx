@@ -1204,3 +1204,20 @@ export const MiniV01: React.FC = () => (
     </div>
   </FondoLienzo>
 );
+
+export const MiniV02: React.FC = () => (
+  <FondoLienzo foco={[900, 330]}>
+    <TarjetaGrafica src="graficas/v02/tema_ggplot.png" ancho={360} giro={-12} style={{ left: 620, top: 90 }} />
+    <TarjetaGrafica src="graficas/v02/tema_dark_background.png" ancho={360} giro={-4} style={{ left: 760, top: 60 }} />
+    <TarjetaGrafica src="graficas/v02/tema_fivethirtyeight.png" ancho={360} giro={6} style={{ left: 860, top: 95 }} />
+    <TarjetaGrafica src="graficas/v02/gancho_despues.png" ancho={560} marca="bien" giro={-2} style={{ left: 640, top: 290 }} />
+    <div style={{ position: "absolute", left: 100, top: 90, display: "flex", flexDirection: "column" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>MISMOS</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>DATOS,</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.amarillo, ...CONTORNO_VZ }}>OTRO NIVEL</div>
+    </div>
+    <div style={{ position: "absolute", left: 110, top: 470 }}>
+      <LogoPy alto={170} />
+    </div>
+  </FondoLienzo>
+);

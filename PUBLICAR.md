@@ -761,3 +761,19 @@ Plantilla por video:
 **#:** #python #matplotlib #cienciadedatos #visualizaciondedatos
 **Comentario fijado:** 🐧 Reto: haz el histograma del largo de la aleta con 10 bins. ¿Cuántos picos tiene, en qué rango está la barra más alta y cuántos pingüinos tiene? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook.
 **Solución (para responder comentarios):** 2 picos (el segundo son los Gentoo) · barra más alta de 189.7 a 195.6 mm · 79 pingüinos
+
+## Visualización en Python · 02 · Personaliza tus gráficas
+**Título (elegido por el dueño):** Personaliza tus gráficas | Visualización en Python
+**Alternativas:** Colores, temas y estilo | Visualización en Python · Gráficas con estilo en Matplotlib | Visualización en Python
+**Publicación:** lista de reproducción «Visualización en Python»
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: gráfica por defecto → 5 líneas de estilo, en pantalla ≈0:08; intro del logo de Python después del gancho)
+**3D:** cuatro ejes vuelan y se acomodan en una figura de 2×2 con su etiqueta axs[f, c], look de cine
+**Video:** `out/V02-Estilo.mp4`
+**Fecha de publicación (calendario):** vie 8 ene 2027
+**Miniatura:** `Mini-V02` · «MISMOS DATOS, OTRO NIVEL» + abanico de la misma gráfica con 3 temas y la versión final ✓ + logo de Python (identidad lienzo de gráfica)
+**Notebook:** Notebook/Visualizacion-Python/02-personalizar-graficas.ipynb (falta merge a main)
+**Datos:** Palmer Penguins (CC0) · taxis NYC TLC marzo 2019 (copias de seaborn-data)
+**Descripción:** `videos/v02-estilo/descripcion.txt`
+**#:** #python #matplotlib #cienciadedatos #visualizaciondedatos
+**Comentario fijado:** 🎨 Reto: figura de 1×3 con sharex=True y el histograma de la aleta de cada especie. ¿Qué especie tiene las aletas más largas, cuál es su mediana y qué dos especies se traslapan? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: 2 picos · barra más alta de 189.7 a 195.6 mm · 79 pingüinos.)
+**Solución (para responder comentarios):** Gentoo · mediana 216 mm · Adelie y Chinstrap se traslapan (medianas 190 y 196 mm)
