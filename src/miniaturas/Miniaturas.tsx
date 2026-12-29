@@ -6,6 +6,7 @@ import { FondoNeon, FraseNeon, NEON, NodoCentral, NodoNeon, Orbita, Pildora, Tex
 import * as THREE from "three";
 import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
 import { LogoPandas, LogoPandasSvg } from "../kit/logos";
+import { CONTORNO_VZ, FondoLienzo, LogoPy, TarjetaGrafica, VZ } from "../kit/miniViz";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
 import { BalanzaIcono, CalendarioIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono, RelojIcono, TaxiIcono, CalendarioPro, CeldaPro, FlechaPro, EmbudoPro } from "../kit/iconos3d";
@@ -1184,4 +1185,22 @@ export const MiniPI05: React.FC = () => (
       ]}
     />
   </FondoTabla>
+);
+
+// ---------- Visualización en Python ----------
+// Identidad: lienzo de gráfica (src/kit/miniViz.tsx). 3 elementos: texto, logo de Python, gráficas reales.
+
+export const MiniV01: React.FC = () => (
+  <FondoLienzo foco={[860, 320]}>
+    <TarjetaGrafica src="graficas/v01/gancho_plot.png" ancho={430} marca="mal" giro={-5} style={{ left: 560, top: 70 }} />
+    <TarjetaGrafica src="graficas/v01/gancho_scatter.png" ancho={470} marca="bien" giro={3} style={{ left: 715, top: 225 }} />
+    <div style={{ position: "absolute", left: 100, top: 90, display: "flex", flexDirection: "column", gap: 0 }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 118, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>1 PALABRA</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 118, lineHeight: 1, color: VZ.amarillo, ...CONTORNO_VZ }}>LO</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 118, lineHeight: 1, color: VZ.amarillo, ...CONTORNO_VZ }}>ARREGLA</div>
+    </div>
+    <div style={{ position: "absolute", left: 110, top: 470 }}>
+      <LogoPy alto={170} />
+    </div>
+  </FondoLienzo>
 );
