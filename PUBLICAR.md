@@ -752,7 +752,7 @@ Plantilla por video:
 **Publicación:** lista de reproducción «Visualización en Python» (decisión del dueño: no como curso de YouTube)
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: plt.plot sobre los pingüinos → garabato; plt.scatter → tendencia en ≈0:09; intro del logo de Python con «Visualización en Python» después del gancho)
 **3D:** anatomía de una gráfica (figura → ejes → línea real de viajes por hora), capas que se separan, look de cine
-**Video:** `out/V01-Graficas.mp4`
+**Video:** `out/V01-Graficas.mp4` (4:22, 1920×1080)
 **Fecha de publicación (calendario):** mié 6 ene 2027
 **Miniatura:** `Mini-V01` · «1 PALABRA LO ARREGLA» + garabato ✗ → dispersión ✓ + logo de Python (identidad nueva: lienzo de gráfica, `src/kit/miniViz.tsx`)
 **Notebook:** Notebook/Visualizacion-Python/01-graficas-basicas.ipynb (falta merge a main)
