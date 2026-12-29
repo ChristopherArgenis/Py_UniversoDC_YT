@@ -1,0 +1,28 @@
+Aprende Matplotlib desde cero: gráficas de dispersión (scatter), histogramas (hist y bins), gráficas de barras (bar, bar_label, barh) y de pastel (pie, autopct), con fig, ax = plt.subplots() y datos reales.
+¿Por qué tu gráfica sale como un garabato? Una sola palabra lo arregla en los primeros 15 segundos.
+
+📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Visualizacion-Python/01-graficas-basicas.ipynb
+
+Primer video de Visualización en Python, el paso que sigue después de pandas en el camino a Ciencia de Datos. Con 344 pingüinos reales de la Antártida y 6,433 viajes de taxi de Nueva York, ves en 3D las dos piezas de toda gráfica (la figura y los ejes), haces una línea de viajes por hora, una dispersión con una nube por especie, un histograma con la línea del promedio, barras con su número encima y un pastel con porcentajes. Además: cuándo NO usar el pastel, y cómo juntar dos gráficas y guardarlas como imagen para un reporte. Todas las gráficas que se ven son las salidas reales de Matplotlib.
+
+Capítulos:
+00:00 ¿Garabato o tendencia?
+00:33 Empezar con Matplotlib
+01:09 Gráficas de dispersión
+01:39 Histogramas
+02:08 Gráficas de barras
+02:38 Gráficas de pastel
+03:06 Dónde se usa
+03:22 Plus: Ciencia de Datos
+03:42 Reto y resumen
+04:08 Cierre
+
+El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+Reto: haz el histograma del largo de la aleta con 10 bins. ¿Cuántos picos tiene, en qué rango está la barra más alta y cuántos pingüinos tiene? Escribe tus respuestas en los comentarios.
+
+Fuentes: Palmer Penguins (Gorman, Williams y Fraser, 2014 · Palmer Station LTER), licencia CC0. Viajes de taxi de Nueva York, marzo de 2019 (NYC Taxi and Limousine Commission, datos abiertos), copia pública de seaborn-data. Documentación oficial de Matplotlib (matplotlib.org). Tienda, laboratorio y gastos: ejemplos simplificados con datos inventados. Logo de Python usado sin alterar.
+
+Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+
+#python #matplotlib #cienciadedatos #visualizaciondedatos

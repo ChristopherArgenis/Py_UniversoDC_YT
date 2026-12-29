@@ -745,3 +745,19 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #merge
 **Comentario fijado:** 🚕 Reto: une los viajes con las zonas dos veces (subida y bajada). Sin contar los vacíos, ¿cuántos viajes cambian de distrito, cuál es la ruta más común y cuántos viajes tiene? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: taxi amarillo desde Queens · 7.51 dólares · 242 viajes.)
 **Solución (para responder comentarios):** 801 viajes cambian de distrito · ruta más común Queens → Manhattan · 224 viajes
+
+## Visualización en Python · 01 · Gráficas básicas con Matplotlib (primer video de la serie)
+**Título (elegido por el dueño):** Gráficas básicas con Matplotlib | Visualización en Python
+**Alternativas:** Matplotlib desde cero | Visualización en Python · Tus primeras gráficas | Visualización en Python
+**Publicación:** lista de reproducción «Visualización en Python» (decisión del dueño: no como curso de YouTube)
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: plt.plot sobre los pingüinos → garabato; plt.scatter → tendencia en ≈0:09; intro del logo de Python con «Visualización en Python» después del gancho)
+**3D:** anatomía de una gráfica (figura → ejes → línea real de viajes por hora), capas que se separan, look de cine
+**Video:** `out/V01-Graficas.mp4`
+**Fecha de publicación (calendario):** mié 6 ene 2027
+**Miniatura:** `Mini-V01` · «1 PALABRA LO ARREGLA» + garabato ✗ → dispersión ✓ + logo de Python (identidad nueva: lienzo de gráfica, `src/kit/miniViz.tsx`)
+**Notebook:** Notebook/Visualizacion-Python/01-graficas-basicas.ipynb (falta merge a main)
+**Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv · taxis NYC TLC marzo 2019 · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
+**Descripción:** `videos/v01-graficas/descripcion.txt`
+**#:** #python #matplotlib #cienciadedatos #visualizaciondedatos
+**Comentario fijado:** 🐧 Reto: haz el histograma del largo de la aleta con 10 bins. ¿Cuántos picos tiene, en qué rango está la barra más alta y cuántos pingüinos tiene? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook.
+**Solución (para responder comentarios):** 2 picos (el segundo son los Gentoo) · barra más alta de 189.7 a 195.6 mm · 79 pingüinos

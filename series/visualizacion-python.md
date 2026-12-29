@@ -1,6 +1,6 @@
 # Serie: Visualización en Python (curso «Deep Dive into Visualization in Python»)
 
-**Estado:** video 1 aprobado, en producción.
+**Estado:** video 1 listo (render, miniatura, descripción); falta merge a main.
 
 ## Idea
 Sigue después de pandas: graficar los datos que ya sabes limpiar y resumir. Empieza con Matplotlib y sigue con
@@ -16,7 +16,7 @@ lo que dé la fuente del dueño. Se publica como **lista de reproducción** «Vi
 ## Videos
 | # | Título | Palabra clave | Notebook | Estado |
 |---|---|---|---|---|
-| 1 | Gráficas básicas con Matplotlib \| Visualización en Python (elegido) | matplotlib | `01-graficas-basicas.ipynb` | guion aprobado |
+| 1 | Gráficas básicas con Matplotlib \| Visualización en Python (elegido) | matplotlib | `01-graficas-basicas.ipynb` | listo |
 
 ## Calendario
 | # | Fecha | Video |
