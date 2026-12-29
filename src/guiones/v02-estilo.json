@@ -1,11 +1,11 @@
 {
   "_nota": "Visualización en Python · Video 2. ESTILO 2, LEY de apertura: gancho antes/después (gráfica por defecto → 5 líneas de estilo, en pantalla ≈0:08). Intro 3D del logo de Python tras el gancho. Plantilla A con los 5 subtemas del dueño en orden (colores, rejillas, temas, marcadores, varias gráficas). Gráficas = salidas REALES de Matplotlib 3.11.2 (public/graficas/v02/). 28 temas en plt.style.available con Matplotlib 3.11.2 (varía según la versión). Datos reales: Palmer Penguins (CC0) y taxis NYC marzo 2019 (NYC TLC). 3D de cine: cuatro ejes se acomodan en una figura de 2×2. Reto: Gentoo · mediana 216 mm · Adelie y Chinstrap se traslapan.",
   "id": "v02-estilo",
-  "titulo": "Colores, temas y estilo | Visualización en Python",
+  "titulo": "Personaliza tus gráficas | Visualización en Python",
   "serie": "Visualización en Python",
   "plantilla": "A",
   "notebook": "Notebook/Visualizacion-Python/02-personalizar-graficas.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#ffd43b",
@@ -80,14 +80,14 @@
         "ax.set_axisbelow(True)"
       ],
       "voz": {
-        "r1": "Una rejilla es una regla para leer valores. Con ax punto grid, axis igual a y dibuja solo las líneas horizontales; linestyle las hace punteadas y alpha las aclara.",
-        "r2": "Fíjate en la diferencia: por defecto las líneas cruzan encima de las barras. Set axisbelow las manda detrás.",
-        "r3": "La regla es simple: la rejilla ayuda a leer, pero nunca debe competir con los datos."
+        "j1": "Una rejilla es una regla para leer valores. Con ax punto grid, axis igual a y dibuja solo las líneas horizontales; linestyle las hace punteadas y alpha las aclara.",
+        "j2": "Fíjate en la diferencia: por defecto las líneas cruzan encima de las barras. Set axisbelow las manda detrás.",
+        "j3": "La regla es simple: la rejilla ayuda a leer, pero nunca debe competir con los datos."
       },
       "sub": {
-        "r1": "Una rejilla es una regla para leer valores. Con ax.grid(), axis='y' dibuja solo las líneas horizontales; linestyle las hace punteadas y alpha las aclara.",
-        "r2": "Fíjate en la diferencia: por defecto las líneas cruzan encima de las barras. .set_axisbelow(True) las manda detrás.",
-        "r3": "La regla es simple: la rejilla ayuda a leer, pero nunca debe competir con los datos."
+        "j1": "Una rejilla es una regla para leer valores. Con ax.grid(), axis='y' dibuja solo las líneas horizontales; linestyle las hace punteadas y alpha las aclara.",
+        "j2": "Fíjate en la diferencia: por defecto las líneas cruzan encima de las barras. .set_axisbelow(True) las manda detrás.",
+        "j3": "La regla es simple: la rejilla ayuda a leer, pero nunca debe competir con los datos."
       }
     },
     {
