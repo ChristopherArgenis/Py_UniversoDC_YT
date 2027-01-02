@@ -752,7 +752,7 @@ Plantilla por video:
 **Publicación:** lista de reproducción «Visualización en Python» (decisión del dueño: no como curso de YouTube)
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: plt.plot sobre los pingüinos → garabato; plt.scatter → tendencia en ≈0:09; intro del logo de Python con «Visualización en Python» después del gancho)
 **3D:** anatomía de una gráfica (figura → ejes → línea real de viajes por hora), capas que se separan, look de cine
-**Video:** `out/V01-Graficas.mp4` (4:31, 1920×1080, con la pantalla final de 10 s)
+**Video:** `out/V01-Graficas.mp4` (subido y programado por el dueño en su versión original de 4:22, sin la pantalla final de 10 s)
 **Fecha de publicación (calendario):** mié 6 ene 2027
 **Miniatura:** `Mini-V01` · «1 PALABRA LO ARREGLA» + garabato ✗ → dispersión ✓ + logo de Python (identidad nueva: lienzo de gráfica, `src/kit/miniViz.tsx`)
 **Notebook:** Notebook/Visualizacion-Python/01-graficas-basicas.ipynb (falta merge a main)
@@ -768,7 +768,7 @@ Plantilla por video:
 **Publicación:** lista de reproducción «Visualización en Python»
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: gráfica por defecto → 5 líneas de estilo, en pantalla ≈0:08; intro del logo de Python después del gancho)
 **3D:** cuatro ejes vuelan y se acomodan en una figura de 2×2 con su etiqueta axs[f, c], look de cine
-**Video:** `out/V02-Estilo.mp4` (4:24, 1920×1080, con la pantalla final de 10 s)
+**Video:** `out/V02-Estilo.mp4` (subido y programado por el dueño en su versión original de 4:14, sin la pantalla final de 10 s)
 **Fecha de publicación (calendario):** vie 8 ene 2027
 **Miniatura:** `Mini-V02` · «MISMOS DATOS, OTRO NIVEL» + abanico de la misma gráfica con 3 temas y la versión final ✓ + logo de Python (identidad lienzo de gráfica)
 **Notebook:** Notebook/Visualizacion-Python/02-personalizar-graficas.ipynb (falta merge a main)
