@@ -786,7 +786,7 @@ Plantilla por video:
 **3D (fondo blanco):** los 123 pesos reales de los Gentoo caen y forman la caja de un boxplot (Q1 4700 · mediana 5000 · Q3 5500 · bigotes 3950–6300 g)
 **Video:** `out/V03-Seaborn.mp4` (3:58, 1920×1080, con la pantalla final de 10 s)
 **Fecha de publicación (calendario):** dom 10 ene 2027
-**Miniatura:** `Mini-V03` · «16 EN 1 LÍNEA» + pairplot real ✓ + logo de Python (identidad lienzo de gráfica)
+**Miniatura:** `Mini-V03` · «16 EN 1 LÍNEA» (logo de Python en tarjeta junto al 16, subrayado verde) + pairplot real ✓ con borde verde; bloque de texto y tarjeta con el mismo alto, sin los ejes amarillos del lienzo (pedido del dueño)
 **Notebook:** Notebook/Visualizacion-Python/03-seaborn.ipynb (falta merge a main)
 **Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
 **Descripción:** `videos/v03-seaborn/descripcion.txt`

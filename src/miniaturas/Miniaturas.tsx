@@ -1224,15 +1224,21 @@ export const MiniV02: React.FC = () => (
 
 // Visualización en Python 3 · seaborn: una línea llena una cuadrícula de 16 gráficas (el gancho del video).
 export const MiniV03: React.FC = () => (
-  <FondoLienzo foco={[920, 360]}>
-    <TarjetaGrafica src="graficas/v03/gancho_pairplot.png" ancho={560} marca="bien" giro={-3} style={{ left: 650, top: 70 }} />
-    <div style={{ position: "absolute", left: 100, top: 100, display: "flex", flexDirection: "column" }}>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 1, color: VZ.amarillo, ...CONTORNO_VZ }}>16</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>EN 1</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>LÍNEA</div>
+  <FondoLienzo foco={[930, 360]} ejes={false}>
+    {/* bloque de texto: misma altura que la tarjeta (arriba 112 · abajo 608), alineado a la izquierda */}
+    <div style={{ position: "absolute", left: 96, top: 112, height: 496, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 210, lineHeight: 0.86, color: VZ.amarillo, ...CONTORNO_VZ }}>16</div>
+        <div style={{ background: "#0b1a33", borderRadius: 28, padding: 16, border: `4px solid ${VZ.rejilla}66`, boxShadow: "0 16px 40px #000a", display: "flex" }}>
+          <LogoPy alto={118} />
+        </div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 124, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>EN 1</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 124, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>LÍNEA</div>
+        <div style={{ marginTop: 14, width: 250, height: 12, borderRadius: 6, background: VZ.verde }} />
+      </div>
     </div>
-    <div style={{ position: "absolute", left: 110, top: 480 }}>
-      <LogoPy alto={170} />
-    </div>
+    <TarjetaGrafica src="graficas/v03/gancho_pairplot.png" ancho={520} marca="bien" style={{ left: 668, top: 112 }} />
   </FondoLienzo>
 );

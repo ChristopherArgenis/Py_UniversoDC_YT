@@ -15,7 +15,7 @@ export const CONTORNO_VZ: React.CSSProperties = {
 };
 
 /** Fondo: papel milimetrado oscuro con dos ejes y un resplandor azul detrás del foco. */
-export const FondoLienzo: React.FC<{ children: React.ReactNode; foco?: [number, number] }> = ({ children, foco = [900, 330] }) => (
+export const FondoLienzo: React.FC<{ children: React.ReactNode; foco?: [number, number]; ejes?: boolean }> = ({ children, foco = [900, 330], ejes = true }) => (
   <AbsoluteFill style={{ background: `radial-gradient(circle at ${foco[0]}px ${foco[1]}px, #1d3a66 0%, ${VZ.fondo} 60%)`, overflow: "hidden" }}>
     <AbsoluteFill
       style={{
@@ -23,8 +23,8 @@ export const FondoLienzo: React.FC<{ children: React.ReactNode; foco?: [number, 
         backgroundSize: "24px 24px, 24px 24px, 120px 120px, 120px 120px",
       }}
     />
-    <div style={{ position: "absolute", left: 60, top: 0, bottom: 60, width: 5, background: `${VZ.amarillo}aa` }} />
-    <div style={{ position: "absolute", left: 60, right: 0, bottom: 60, height: 5, background: `${VZ.amarillo}aa` }} />
+    {ejes ? <div style={{ position: "absolute", left: 60, top: 0, bottom: 60, width: 5, background: `${VZ.amarillo}aa` }} /> : null}
+    {ejes ? <div style={{ position: "absolute", left: 60, right: 0, bottom: 60, height: 5, background: `${VZ.amarillo}aa` }} /> : null}
     {children}
   </AbsoluteFill>
 );
