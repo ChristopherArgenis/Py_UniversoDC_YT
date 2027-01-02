@@ -330,9 +330,10 @@ export const CierreCurso: React.FC<EscenaProps & { titulo: string; sub: string; 
   ...props
 }) => {
   const [, z2] = props.lineas;
+  const desde = props.final ?? z2.at;
   return (
     <>
-      <Sequence durationInFrames={z2.at} layout="none">
+      <Sequence durationInFrames={desde} layout="none">
         <AbsoluteFill style={{ padding: "150px 120px 230px 120px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 24 }}>
           <Aparece at={0}>
             <Chip bg={color} color={C.ink}>
@@ -343,7 +344,7 @@ export const CierreCurso: React.FC<EscenaProps & { titulo: string; sub: string; 
           <Words text={sub} size={52} weight={700} color={C.dim} align="left" delay={20} />
         </AbsoluteFill>
       </Sequence>
-      <Sequence from={z2.at} layout="none">
+      <Sequence from={desde} layout="none">
         <Cierre {...props} />
       </Sequence>
     </>

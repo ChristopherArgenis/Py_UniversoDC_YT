@@ -1,0 +1,30 @@
+Aprende a graficar series de tiempo en Python con seaborn: tendencia con lineplot y fechas, estacionalidad con hue, extremos con boxenplot, heatmap de años contra meses y un panel por año con relplot.
+¿La línea sube porque crece o solo por el verano? Un heatmap responde las dos cosas en los primeros 10 segundos.
+
+📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Visualizacion-Python/04-series-de-tiempo.ipynb
+
+Cuarto y último video de Visualización en Python, en el camino a Ciencia de Datos. Con 144 meses reales de pasajeros de avión (1949 a 1960): conviertes año y mes en una fecha con pd.to_datetime, ves la tendencia de 1,520 mil a 5,714 mil pasajeros al año, descubres que julio es el pico todos los años, comparas boxplot contra boxenplot para ver los extremos, armas un heatmap con pivot (y evitas la trampa del orden alfabético de los meses) y lo ves en 3D como 144 torres. Plus: la media móvil de 12 meses que separa la tendencia de la temporada antes de pronosticar. Todas las gráficas que se ven son las salidas reales de seaborn.
+
+Capítulos:
+00:00 ¿Crece o es el verano?
+00:27 Tendencia: la línea larga
+00:54 Temporada: el mismo patrón cada año
+01:15 Boxen: los extremos
+01:44 Heatmap: años contra meses
+02:12 Un panel por año
+02:35 Dónde se usa
+02:50 Plus: Ciencia de Datos
+03:07 Reto y resumen
+03:34 Cierre
+
+El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+Reto: suma los pasajeros de cada año y usa pct_change. ¿Qué año creció más respecto al anterior y en qué porcentaje? ¿Qué mes fue el más bajo de 1960? Escribe tus respuestas en los comentarios.
+
+Video anterior: Gráficas rápidas con Seaborn | Visualización en Python. Con este video termina la serie: la lista de reproducción completa tiene los cuatro.
+
+Fuentes: pasajeros de aerolíneas internacionales por mes, 1949 a 1960, en miles (Box y Jenkins, 1976, Time Series Analysis), copia pública de seaborn-data. Documentación oficial de seaborn (seaborn.pydata.org), versión 0.13.2. Tienda, clima y recibo de luz: ejemplos simplificados. Logo de Python usado sin alterar.
+
+Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+
+#python #seaborn #cienciadedatos #seriesdetiempo

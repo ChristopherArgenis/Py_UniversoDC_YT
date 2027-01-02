@@ -610,7 +610,7 @@ Plantilla por video:
 **3D:** 16 torres (propinas reales de los primeros 16 viajes con tarjeta) que se ordenan de mayor a menor, con el look de cine
 **Video:** `out/I03-Filtrar.mp4` (4:59, 1920×1080)
 **Miniatura (identidad de Pandas intermedio, pedida por el dueño):** `Mini-PI-03` · «(&)» + «¿por qué truena?» · fichas de los temas en árbol bajo el logo de pandas, fondo de hoja de cálculo índigo con horizonte magenta (`src/kit/miniPandas.tsx`). Antes: `Mini-I03-B` (neón); el neón queda solo para la serie Big Data del dueño.
-**Notebook:** Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Intermedio/03-filtrar-ordenar-columnas.ipynb (en main ✅, PR #8)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i03-filtrar/descripcion.txt`
 
@@ -657,7 +657,7 @@ Plantilla por video:
 **3D:** dividir → aplicar → combinar con el look de cine (641 cubos = 6,407 viajes → 4 montones → 4 torres de propina promedio)
 **Video:** `out/I04-Agrupar.mp4` (4:43, 1920×1080)
 **Miniatura (identidad de Pandas intermedio, pedida por el dueño):** `Mini-PI-04` · «×20» + «¿misma ciudad?» · Queens 3.04 vs Bronx 0.15 · fichas de los temas en árbol bajo el logo de pandas, fondo de hoja de cálculo índigo con horizonte magenta (`src/kit/miniPandas.tsx`). Antes: `Mini-I04` (neón); el neón queda solo para la serie Big Data del dueño.
-**Notebook:** Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Notebook:** Notebook/Pandas-Intermedio/04-agrupar-y-tablas-resumen.ipynb (en main ✅, PR #8)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i04-agrupar/descripcion.txt`
 
@@ -705,8 +705,8 @@ Plantilla por video:
 **3D:** cada viaje lanza un hilo de luz a su zona y se trae el distrito, con el look de cine (muestra real: 15 viajes por distrito + 4 sin zona)
 **Video:** `out/I05-Combinar.mp4` (4:58, 1920×1080)
 **Fecha de publicación (calendario):** lun 4 ene 2027
-**Miniatura:** `Mini-PI-05` · «−45» + «¿y sin error?» · fichas CONCAT · MERGE · HOW · VALIDAR · SIN PAREJA bajo el logo de pandas (identidad de Pandas intermedio)
-**Notebook:** Notebook/Pandas-Intermedio/05-combinar-tablas.ipynb (¿en main? **NO todavía**: hacer merge antes de subir el video)
+**Miniatura (elegida por el dueño):** `Mini-PI-05` · «−45» + «¿y sin error?» · fichas CONCAT · MERGE · HOW · VALIDAR · SIN PAREJA bajo el logo de pandas (identidad de Pandas intermedio)
+**Notebook:** Notebook/Pandas-Intermedio/05-combinar-tablas.ipynb (en main ✅, PR #8)
 **Datos:** viajes de taxi de NYC, marzo de 2019 (NYC TLC) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
 **Descripción:** `videos/i05-combinar/descripcion.txt`
 
@@ -745,3 +745,67 @@ Plantilla por video:
 **#:** #python #pandas #cienciadedatos #merge
 **Comentario fijado:** 🚕 Reto: une los viajes con las zonas dos veces (subida y bajada). Sin contar los vacíos, ¿cuántos viajes cambian de distrito, cuál es la ruta más común y cuántos viajes tiene? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: taxi amarillo desde Queens · 7.51 dólares · 242 viajes.)
 **Solución (para responder comentarios):** 801 viajes cambian de distrito · ruta más común Queens → Manhattan · 224 viajes
+
+## Visualización en Python · 01 · Gráficas básicas con Matplotlib (primer video de la serie)
+**Título (elegido por el dueño):** Gráficas básicas con Matplotlib | Visualización en Python
+**Alternativas:** Matplotlib desde cero | Visualización en Python · Tus primeras gráficas | Visualización en Python
+**Publicación:** lista de reproducción «Visualización en Python» (decisión del dueño: no como curso de YouTube)
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: plt.plot sobre los pingüinos → garabato; plt.scatter → tendencia en ≈0:09; intro del logo de Python con «Visualización en Python» después del gancho)
+**3D:** anatomía de una gráfica (figura → ejes → línea real de viajes por hora), capas que se separan, look de cine
+**Video:** `out/V01-Graficas.mp4` (subido y programado por el dueño en su versión original de 4:22, sin la pantalla final de 10 s)
+**Fecha de publicación (calendario):** mié 6 ene 2027
+**Miniatura:** `Mini-V01` · «1 PALABRA LO ARREGLA» + garabato ✗ → dispersión ✓ + logo de Python (identidad nueva: lienzo de gráfica, `src/kit/miniViz.tsx`)
+**Notebook:** Notebook/Visualizacion-Python/01-graficas-basicas.ipynb (falta merge a main)
+**Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv · taxis NYC TLC marzo 2019 · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv
+**Descripción:** `videos/v01-graficas/descripcion.txt`
+**#:** #python #matplotlib #cienciadedatos #visualizaciondedatos
+**Comentario fijado:** 🐧 Reto: haz el histograma del largo de la aleta con 10 bins. ¿Cuántos picos tiene, en qué rango está la barra más alta y cuántos pingüinos tiene? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook.
+**Solución (para responder comentarios):** 2 picos (el segundo son los Gentoo) · barra más alta de 189.7 a 195.6 mm · 79 pingüinos
+
+## Visualización en Python · 02 · Personaliza tus gráficas
+**Título (elegido por el dueño):** Personaliza tus gráficas | Visualización en Python
+**Alternativas:** Colores, temas y estilo | Visualización en Python · Gráficas con estilo en Matplotlib | Visualización en Python
+**Publicación:** lista de reproducción «Visualización en Python»
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: gráfica por defecto → 5 líneas de estilo, en pantalla ≈0:08; intro del logo de Python después del gancho)
+**3D:** cuatro ejes vuelan y se acomodan en una figura de 2×2 con su etiqueta axs[f, c], look de cine
+**Video:** `out/V02-Estilo.mp4` (subido y programado por el dueño en su versión original de 4:14, sin la pantalla final de 10 s)
+**Fecha de publicación (calendario):** vie 8 ene 2027
+**Miniatura:** `Mini-V02` · «MISMOS DATOS, OTRO NIVEL» + abanico de la misma gráfica con 3 temas y la versión final ✓ + logo de Python (identidad lienzo de gráfica)
+**Notebook:** Notebook/Visualizacion-Python/02-personalizar-graficas.ipynb (falta merge a main)
+**Datos:** Palmer Penguins (CC0) · taxis NYC TLC marzo 2019 (copias de seaborn-data)
+**Descripción:** `videos/v02-estilo/descripcion.txt`
+**#:** #python #matplotlib #cienciadedatos #visualizaciondedatos
+**Comentario fijado:** 🎨 Reto: figura de 1×3 con sharex=True y el histograma de la aleta de cada especie. ¿Qué especie tiene las aletas más largas, cuál es su mediana y qué dos especies se traslapan? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: 2 picos · barra más alta de 189.7 a 195.6 mm · 79 pingüinos.)
+**Solución (para responder comentarios):** Gentoo · mediana 216 mm · Adelie y Chinstrap se traslapan (medianas 190 y 196 mm)
+
+## Visualización en Python · 03 · Gráficas rápidas con Seaborn
+**Título (elegido por el dueño):** Gráficas rápidas con Seaborn | Visualización en Python
+**Alternativas:** Seaborn a fondo | Visualización en Python · Seaborn: gráficas en una línea | Visualización en Python
+**Publicación:** lista de reproducción «Visualización en Python»
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: cuadrícula vacía de 16 → sns.pairplot en 1 línea, en pantalla ≈0:11; intro del logo de Python después del gancho)
+**3D (fondo blanco):** los 123 pesos reales de los Gentoo caen y forman la caja de un boxplot (Q1 4700 · mediana 5000 · Q3 5500 · bigotes 3950–6300 g)
+**Video:** `out/V03-Seaborn.mp4` (3:58, 1920×1080, con la pantalla final de 10 s)
+**Fecha de publicación (calendario):** dom 10 ene 2027
+**Miniatura:** `Mini-V03` · «16 EN 1 LÍNEA» (logo de Python en tarjeta junto al 16, subrayado verde) + pairplot real ✓ con borde verde; bloque de texto y tarjeta con el mismo alto, sin los ejes amarillos del lienzo (pedido del dueño)
+**Notebook:** Notebook/Visualizacion-Python/03-seaborn.ipynb (falta merge a main)
+**Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
+**Descripción:** `videos/v03-seaborn/descripcion.txt`
+**#:** #python #seaborn #cienciadedatos #visualizaciondedatos
+**Comentario fijado:** 📦 Reto: boxplot del largo de la aleta por especie con hue='sex'. ¿Qué grupo tiene la mediana más alta y en qué especie es mayor la diferencia entre machos y hembras? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: Gentoo · mediana 216 mm · Adelie y Chinstrap se traslapan.)
+**Solución (para responder comentarios):** Gentoo macho, 221 mm · mayor diferencia en Gentoo: 9 mm (221 − 212); Chinstrap 8.5 mm, Adelie 5 mm
+
+## Visualización en Python · 04 · Gráficas de series de tiempo (último de la serie)
+**Título (elegido por el dueño):** Gráficas de series de tiempo | Visualización en Python
+**Alternativas:** Series de tiempo con Seaborn | Visualización en Python · Tendencias y temporadas | Visualización en Python
+**Publicación:** lista de reproducción «Visualización en Python» (cierra la serie)
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: línea en zigzag → sns.heatmap en 1 línea, en pantalla ≈0:09; intro del logo de Python después del gancho)
+**3D (fondo blanco):** la tabla 12 × 12 como torres con color viridis; julio de 1960 es la cresta (622 mil)
+**Video:** `out/V04-Tiempo.mp4` (3:58, 1920×1080, con la pantalla final de 10 s)
+**Fecha de publicación (calendario):** mar 12 ene 2027
+**Miniatura:** `Mini-V04` · «JULIO SIEMPRE GANA» (logo junto a JULIO, subrayado verde) + heatmap real ✓; mismo acomodo aprobado en Mini-V03
+**Notebook:** Notebook/Visualizacion-Python/04-series-de-tiempo.ipynb (falta merge a main)
+**Datos:** pasajeros aéreos internacionales por mes 1949–1960, en miles (Box y Jenkins, 1976) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/flights.csv
+**Descripción:** `videos/v04-tiempo/descripcion.txt`
+**#:** #python #seaborn #cienciadedatos #seriesdetiempo
+**Comentario fijado:** ✈️ Reto: suma los pasajeros de cada año y usa pct_change(). ¿Qué año creció más respecto al anterior y en qué porcentaje? ¿Qué mes fue el más bajo de 1960? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: Gentoo macho, 221 mm · la mayor diferencia entre sexos también es en Gentoo, 9 mm.)
+**Solución (para responder comentarios):** 1951, +21.8 % respecto a 1950 · el mes más bajo de 1960 fue noviembre, con 390 mil

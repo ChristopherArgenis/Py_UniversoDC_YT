@@ -1,0 +1,30 @@
+Aprende a personalizar tus gráficas de Matplotlib: colores y colormaps, rejillas (grid), temas de estilo (plt.style), marcadores (marker) y varias gráficas en una figura con subplots y subplot_mosaic.
+¿Por qué tu gráfica por defecto no dice nada? Con cinco líneas de estilo la respuesta se ve sola en los primeros 10 segundos.
+
+📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Visualizacion-Python/02-personalizar-graficas.ipynb
+
+Segundo video de Visualización en Python, en el camino a Ciencia de Datos. Con 344 pingüinos reales y 6,433 viajes de taxi de Nueva York: resaltas una barra con un solo color, coloreas una dispersión con un colormap, pones la rejilla detrás de las barras, pruebas cuatro temas sobre la misma gráfica (y por qué conviene style.context en vez de style.use), cambias la forma de los puntos con marcadores y ves en 3D cómo cuatro gráficas se acomodan en una figura de 2×2. Plus: un tablero de análisis con subplot_mosaic. Todas las gráficas que se ven son las salidas reales de Matplotlib.
+
+Capítulos:
+00:00 ¿Qué cambió?
+00:34 Colores
+01:01 Rejillas
+01:26 Temas de estilo
+01:58 Marcadores
+02:21 Varias gráficas en una figura
+02:58 Dónde se usa
+03:18 Plus: Ciencia de Datos
+03:35 Reto y resumen
+04:02 Cierre
+
+El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+Reto: haz una figura de 1×3 con sharex=True y el histograma del largo de la aleta de cada especie. ¿Qué especie tiene las aletas más largas, cuál es su mediana y qué dos especies se traslapan? Escribe tus respuestas en los comentarios.
+
+Video anterior: Gráficas básicas con Matplotlib | Visualización en Python.
+
+Fuentes: Palmer Penguins (Gorman, Williams y Fraser, 2014 · Palmer Station LTER), licencia CC0. Viajes de taxi de Nueva York, marzo de 2019 (NYC Taxi and Limousine Commission, datos abiertos), copia pública de seaborn-data. Documentación oficial de Matplotlib (matplotlib.org). El número de temas (28) es el de Matplotlib 3.11.2 y varía según la versión. Reporte, artículo y gastos: ejemplos simplificados. Logo de Python usado sin alterar.
+
+Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+
+#python #matplotlib #cienciadedatos #visualizaciondedatos

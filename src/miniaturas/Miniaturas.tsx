@@ -6,6 +6,7 @@ import { FondoNeon, FraseNeon, NEON, NodoCentral, NodoNeon, Orbita, Pildora, Tex
 import * as THREE from "three";
 import { C, FONT, MONO as MONO_MINI } from "../kit/theme";
 import { LogoPandas, LogoPandasSvg } from "../kit/logos";
+import { CONTORNO_VZ, FondoLienzo, LogoPy, TarjetaGrafica, VZ } from "../kit/miniViz";
 import { ChipMini, FondoMini, Grande, MiniSplit } from "../kit/miniatura";
 import { Arreglo3D, Escena3D, semilla } from "../kit/tres";
 import { BalanzaIcono, CalendarioIcono, Icono3D, LupaIcono, MuroIcono, PapeleraIcono, RelojIcono, TaxiIcono, CalendarioPro, CeldaPro, FlechaPro, EmbudoPro } from "../kit/iconos3d";
@@ -1184,4 +1185,81 @@ export const MiniPI05: React.FC = () => (
       ]}
     />
   </FondoTabla>
+);
+
+// ---------- Visualización en Python ----------
+// Identidad: lienzo de gráfica (src/kit/miniViz.tsx). 3 elementos: texto, logo de Python, gráficas reales.
+
+export const MiniV01: React.FC = () => (
+  <FondoLienzo foco={[860, 320]}>
+    <TarjetaGrafica src="graficas/v01/gancho_plot.png" ancho={430} marca="mal" giro={-5} style={{ left: 560, top: 70 }} />
+    <TarjetaGrafica src="graficas/v01/gancho_scatter.png" ancho={470} marca="bien" giro={3} style={{ left: 715, top: 225 }} />
+    <div style={{ position: "absolute", left: 100, top: 90, display: "flex", flexDirection: "column", gap: 0 }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 118, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>1 PALABRA</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 118, lineHeight: 1, color: VZ.amarillo, ...CONTORNO_VZ }}>LO</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 118, lineHeight: 1, color: VZ.amarillo, ...CONTORNO_VZ }}>ARREGLA</div>
+    </div>
+    <div style={{ position: "absolute", left: 110, top: 470 }}>
+      <LogoPy alto={170} />
+    </div>
+  </FondoLienzo>
+);
+
+export const MiniV02: React.FC = () => (
+  <FondoLienzo foco={[900, 330]}>
+    <TarjetaGrafica src="graficas/v02/tema_ggplot.png" ancho={360} giro={-12} style={{ left: 620, top: 90 }} />
+    <TarjetaGrafica src="graficas/v02/tema_dark_background.png" ancho={360} giro={-4} style={{ left: 760, top: 60 }} />
+    <TarjetaGrafica src="graficas/v02/tema_fivethirtyeight.png" ancho={360} giro={6} style={{ left: 860, top: 95 }} />
+    <TarjetaGrafica src="graficas/v02/gancho_despues.png" ancho={560} marca="bien" giro={-2} style={{ left: 640, top: 290 }} />
+    <div style={{ position: "absolute", left: 100, top: 90, display: "flex", flexDirection: "column" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>MISMOS</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>DATOS,</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.amarillo, ...CONTORNO_VZ }}>OTRO NIVEL</div>
+    </div>
+    <div style={{ position: "absolute", left: 110, top: 470 }}>
+      <LogoPy alto={170} />
+    </div>
+  </FondoLienzo>
+);
+
+// Visualización en Python 3 · seaborn: una línea llena una cuadrícula de 16 gráficas (el gancho del video).
+export const MiniV03: React.FC = () => (
+  <FondoLienzo foco={[930, 360]} ejes={false}>
+    {/* bloque de texto: misma altura que la tarjeta (arriba 112 · abajo 608), alineado a la izquierda */}
+    <div style={{ position: "absolute", left: 96, top: 112, height: 496, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 26 }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 210, lineHeight: 0.86, color: VZ.amarillo, ...CONTORNO_VZ }}>16</div>
+        <div style={{ background: "#0b1a33", borderRadius: 28, padding: 16, border: `4px solid ${VZ.rejilla}66`, boxShadow: "0 16px 40px #000a", display: "flex" }}>
+          <LogoPy alto={118} />
+        </div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 124, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>EN 1</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 124, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>LÍNEA</div>
+        <div style={{ marginTop: 14, width: 250, height: 12, borderRadius: 6, background: VZ.verde }} />
+      </div>
+    </div>
+    <TarjetaGrafica src="graficas/v03/gancho_pairplot.png" ancho={520} marca="bien" style={{ left: 668, top: 112 }} />
+  </FondoLienzo>
+);
+
+// Visualización en Python 4 · series de tiempo: el heatmap real muestra que julio es la cresta cada año.
+// Mismo acomodo aprobado en Mini-V03: bloque de texto y tarjeta con el mismo alto, logo junto a la palabra clave.
+export const MiniV04: React.FC = () => (
+  <FondoLienzo foco={[930, 360]} ejes={false}>
+    <div style={{ position: "absolute", left: 96, top: 150, height: 424, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 124, lineHeight: 0.9, color: VZ.amarillo, ...CONTORNO_VZ }}>JULIO</div>
+        <div style={{ background: "#0b1a33", borderRadius: 26, padding: 12, border: `4px solid ${VZ.rejilla}66`, boxShadow: "0 16px 40px #000a", display: "flex" }}>
+          <LogoPy alto={86} />
+        </div>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>SIEMPRE</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>GANA</div>
+        <div style={{ marginTop: 14, width: 250, height: 12, borderRadius: 6, background: VZ.verde }} />
+      </div>
+    </div>
+    <TarjetaGrafica src="graficas/v04/heatmap.png" ancho={560} marca="bien" style={{ left: 636, top: 150 }} />
+  </FondoLienzo>
 );

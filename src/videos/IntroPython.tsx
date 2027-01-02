@@ -193,7 +193,8 @@ const Camara: React.FC = () => {
   return null;
 };
 
-export const IntroPython: React.FC = () => {
+/** `antes`: texto antes de «Python» (por defecto «Cursos de», p. ej. «Visualización en» para esa serie). */
+export const IntroPython: React.FC<{ antes?: string }> = ({ antes = "Cursos de" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const rutaAzul = useMemo(() => construirRuta(datos.azul, 0), []);
@@ -247,7 +248,7 @@ export const IntroPython: React.FC = () => {
             transform: `translateY(${(1 - texto) * 30}px)`,
           }}
         >
-          Cursos de <span style={{ color: AMARILLO }}>Python</span>
+          {antes} <span style={{ color: AMARILLO }}>Python</span>
         </div>
         <div
           style={{

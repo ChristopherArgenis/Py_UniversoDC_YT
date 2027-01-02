@@ -44,6 +44,11 @@ No usar la skill `video-show` (el dueño pidió no usarla).
   película: Hable, cálido en luces/frío en sombras, viñeta, grano 24 fps). Sol de hora dorada, cámara por planos con
   mano del operador; todo sale de `useCurrentFrame()`. Referencia completa: `src/videos/DemoCine.tsx` (`Demo-Cine`).
   Ojo: el render 3D cinematográfico tarda ~4× más; revisar fotogramas en movimiento, no solo fijos.
+  **FONDO BLANCO (regla del dueño, desde Visualización en Python 2):** las escenas 3D nuevas NO llevan mar, cielo ni sol de
+  fondo: fondo completamente blanco para que resalte el contenido. En `src/kit/cine.tsx`: `estudioBlanco(escena)` en vez de
+  `cieloYMar`, `uniformsCine(sol, color, 0)` (sin bruma) y `renderCine(..., { limpio: true })` (sin grade, viñeta, bloom ni
+  grano, que vuelven gris el blanco). Contenido en colores sólidos y oscuros sobre el blanco (p. ej. paneles azul noche);
+  el lienzo 3D no toca la barra de capítulos ni la fuente (`Nota`), que siguen sobre fondo oscuro. Referencia: `Layout3D` en `src/videos/V02Estilo.tsx`.
 - **`threejs-remotion` (propia):** cómo usar Three.js dentro de Remotion en este repo. Manda sobre
   `threejs-animation` en todo lo relacionado con el tiempo (todo sale de `useCurrentFrame()`).
 - **Three.js cuando se preste:** si un concepto se entiende mejor en 3D (forma de un arreglo, ejes, tensores,
@@ -82,6 +87,12 @@ Allá «el código solo en pantalla, 3–5 líneas, no son tutoriales, nunca dec
   definición**. Cuadro 0 lleno (la primera escena entra sin fundido; el dato ya se ve en el frame 0).
 - Cierre: «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo»
   (componente `Cierre`, dentro de `CierreCurso`). La mitad derecha queda libre para la pantalla final.
+  **Pantalla final de 10 s (regla del dueño, todas las series, desde enero 2027):** la pantalla «¿Te sirvió?…» se queda
+  igual, pero dura **10 segundos exactos** al final del video, para que quepan los elementos de la pantalla final de YouTube
+  (video sugerido + logo del canal). Lo hace el motor: en la escena `cierre`, `planificar` agrega `PANTALLA_FINAL_SEG` (10 s)
+  después de la voz y pasa `final` (el frame en que aparece) a la escena; el componente de cierre debe mostrar `Cierre`
+  desde `props.final` (así lo hacen `CierreCurso` y los cierres de Visualización). `capitulos.py` y `revisar_fotogramas.py`
+  usan la misma cuenta.
 - **Sin destellos entre secciones (regla del dueño):** nada de tarjetas "CAPÍTULO N" ni nada que aparezca menos
   de ~1.5 s y desaparezca: solo mete ruido. El capítulo se ve en la barra de arriba; cada escena empieza
   directo con su contenido desde su frame 0 (no esperar a `lineas[0].at` para mostrar algo).

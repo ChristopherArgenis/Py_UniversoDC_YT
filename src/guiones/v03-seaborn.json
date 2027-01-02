@@ -1,0 +1,209 @@
+{
+  "_nota": "Visualización en Python · Video 3 · seaborn 0.13.2 sobre Matplotlib 3.11.2. ESTILO 2, LEY de apertura: gancho = cuadrícula vacía de 16 cuadros → sns.pairplot en 1 línea (≈0:08). Intro 3D del logo de Python tras el gancho. Plantilla A con los 5 subtemas del dueño en orden. Gráficas = salidas REALES (public/graficas/v03/). 3D con FONDO BLANCO: anatomía del boxplot con los 123 pesos reales de los Gentoo (Q1 4700 · mediana 5000 · Q3 5500 · bigotes 3950–6300 g). Datos: Palmer Penguins (CC0). Conteos: Biscoe 44 Adelie + 124 Gentoo · Dream 56 Adelie + 68 Chinstrap · Torgersen 52 Adelie. Medianas de masa: 3700 · 3700 · 5000; atípicos Chinstrap 2700 y 4800 g. Reto: Gentoo macho 221 mm · mayor diferencia Gentoo (9 mm; Chinstrap 8.5, Adelie 5). Pantalla final de 10 s.",
+  "id": "v03-seaborn",
+  "titulo": "Gráficas rápidas con Seaborn | Visualización en Python",
+  "serie": "Visualización en Python",
+  "plantilla": "A",
+  "notebook": "Notebook/Visualizacion-Python/03-seaborn.ipynb",
+  "aprobado": true,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#ffd43b",
+  "subtitulos": true,
+  "estilo": 2,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "16 gráficas, 1 línea",
+      "pantalla": "Cuadro 0: cuadrícula vacía de 4×4 (16 cuadros) y en morado «¿cuántas líneas de Matplotlib?» con «4 medidas · 344 pingüinos · todas contra todas». g2 (≈0:08): celda de 1 línea (vivo + Shift+Enter): sns.pairplot(df, hue='species') y la salida real llena los 16 cuadros: el pairplot a color. En verde: «1 línea · 16 gráficas». g3: chips de los 5 temas: countplot · histplot · pairplot · boxplot · FacetGrid. Fuente: Palmer Penguins (CC0).",
+      "codigo": [
+        "import seaborn as sns",
+        "sns.pairplot(df, hue='species')"
+      ],
+      "voz": {
+        "g1": "Cuatro medidas de trescientos cuarenta y cuatro pingüinos, todas contra todas: dieciséis gráficas. ¿Cuántas líneas de Matplotlib te tomaría?",
+        "g2": "Con seaborn, una sola: pairplot. Y con hue, cada especie sale de su color.",
+        "g3": "Seaborn está construido sobre Matplotlib y habla pandas. Hoy ves sus cinco gráficas estrella."
+      },
+      "sub": {
+        "g1": "4 medidas de 344 pingüinos, todas contra todas: 16 gráficas. ¿Cuántas líneas de Matplotlib te tomaría?",
+        "g2": "Con seaborn, una sola: pairplot. Y con hue, cada especie sale de su color.",
+        "g3": "Seaborn está construido sobre Matplotlib y habla pandas. Hoy ves sus cinco gráficas estrella."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro 3D del logo de Python (7 s, sin voz) con el texto «Visualización en Python».",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
+      "id": "countplot",
+      "capitulo": "Countplot: contar categorías",
+      "pantalla": "c1: celda (foco en hue='species') con import + countplot; salida real: barras por isla con un color por especie. Anotación en data=df: «le das la tabla y el nombre de las columnas». Al lado: «sin value_counts». c2: números grandes sobre la gráfica: Biscoe: 124 Gentoo · Dream: 68 Chinstrap · Torgersen: solo Adelie (52). c3: chip «countplot = value_counts + barras».",
+      "codigo": [
+        "import seaborn as sns",
+        "sns.countplot(data=df, x='island', hue='species')"
+      ],
+      "voz": {
+        "c1": "Countplot cuenta por ti. Le das la tabla con data, la columna en x, y con hue separa cada barra por especie. Sin value counts y sin bucles.",
+        "c2": "Y se lee de inmediato: los Gentoo solo viven en Biscoe, los Chinstrap solo en Dream, y en Torgersen solo hay Adelie.",
+        "c3": "Es la misma gráfica de barras del primer video, en una línea."
+      },
+      "sub": {
+        "c1": "countplot cuenta por ti. Le das la tabla con data, la columna en x, y con hue separa cada barra por especie. Sin .value_counts() y sin bucles.",
+        "c2": "Y se lee de inmediato: los Gentoo solo viven en Biscoe, los Chinstrap solo en Dream, y en Torgersen solo hay Adelie.",
+        "c3": "Es la misma gráfica de barras del primer video, en una línea."
+      }
+    },
+    {
+      "id": "histplot",
+      "capitulo": "Histogramas mejorados",
+      "pantalla": "h1: celda (foco en kde=True) con histplot hue + kde; salida real: tres histogramas superpuestos con su curva suave. Anotación en kde=True: «la curva suave de la forma». h2: segunda celda: element='step', stat='density', common_norm=False; salida real: contornos comparables. Chips «step = solo el contorno» · «density = comparables aunque sean grupos de distinto tamaño». h3: «Gentoo, a la derecha: los más pesados».",
+      "codigo": [
+        "sns.histplot(data=df, x='body_mass_g', hue='species', kde=True)",
+        "---",
+        "sns.histplot(data=df, x='body_mass_g', hue='species',",
+        "             element='step', stat='density', common_norm=False)"
+      ],
+      "voz": {
+        "h1": "El histograma de seaborn separa por especie con hue, y kde igual a true le dibuja encima una curva suave que muestra la forma.",
+        "h2": "Cuando los grupos se enciman, element step deja solo el contorno; y stat density con common norm en falso los hace comparables aunque tengan distinto tamaño.",
+        "h3": "Así se ve lo que en el primer video era una cola: los Gentoo forman su propio grupo, a la derecha."
+      },
+      "sub": {
+        "h1": "El histograma de seaborn separa por especie con hue, y kde=True le dibuja encima una curva suave que muestra la forma.",
+        "h2": "Cuando los grupos se enciman, element='step' deja solo el contorno; y stat='density' con common_norm=False los hace comparables aunque tengan distinto tamaño.",
+        "h3": "Así se ve lo que en el primer video era una cola: los Gentoo forman su propio grupo, a la derecha."
+      }
+    },
+    {
+      "id": "pairplot",
+      "capitulo": "Pairplot: todas contra todas",
+      "pantalla": "p1: el pairplot real grande con rótulos: «diagonal: la distribución de cada medida» (amarillo) · «fuera: dispersión de cada par» (coral). p2: celda con vars=[...] y corner=True; salida real: la versión de 3×3 sin repetidos. Anotación en corner=True: «solo la mitad: sin repetir». p3: al lado: «pico + aleta separan las 3 especies».",
+      "codigo": [
+        "sns.pairplot(df, hue='species',",
+        "             vars=['bill_length_mm', 'flipper_length_mm', 'body_mass_g'],",
+        "             corner=True)"
+      ],
+      "voz": {
+        "p1": "Lee el pairplot así: en la diagonal, la distribución de cada medida; fuera de ella, una dispersión por cada par.",
+        "p2": "Con vars eliges las columnas, y corner igual a true deja solo la mitad, porque la otra mitad es el espejo.",
+        "p3": "Y mira: con el largo del pico y la aleta, las tres especies casi no se mezclan."
+      },
+      "sub": {
+        "p1": "Lee el pairplot así: en la diagonal, la distribución de cada medida; fuera de ella, una dispersión por cada par.",
+        "p2": "Con vars eliges las columnas, y corner=True deja solo la mitad, porque la otra mitad es el espejo.",
+        "p3": "Y mira: con el largo del pico y la aleta, las tres especies casi no se mezclan."
+      }
+    },
+    {
+      "id": "boxplot",
+      "capitulo": "Boxplot: cómo se reparten",
+      "pantalla": "b1: Three.js, fondo blanco: los 123 pesos reales de los Gentoo como esferas sobre un eje vertical; se ordenan y se forma la caja: Q1 4700 g · mediana 5000 g · Q3 5500 g · bigotes de 3950 a 6300 g; rótulos amarillos. b2: celda (foco en hue) con boxplot; salida real: tres cajas; números: medianas Adelie 3700 · Chinstrap 3700 · Gentoo 5000. b3: los 2 puntos sueltos de Chinstrap (2700 y 4800 g) marcados en morado: «atípicos».",
+      "codigo": [
+        "sns.boxplot(data=df, x='species', y='body_mass_g', hue='species')"
+      ],
+      "voz": {
+        "b1": "Un boxplot resume cientos de datos en una caja. La línea del centro es la mediana; la caja guarda a la mitad de los pingüinos, del cuartil uno al tres; y los bigotes llegan hasta los datos normales.",
+        "b2": "En seaborn es una línea: x la especie, y el peso. Adelie y Chinstrap tienen la misma mediana, tres mil setecientos gramos; Gentoo, cinco mil.",
+        "b3": "Y los puntos sueltos son atípicos: dos Chinstrap fuera de lo normal, uno muy ligero y otro muy pesado."
+      },
+      "sub": {
+        "b1": "Un boxplot resume cientos de datos en una caja. La línea del centro es la mediana; la caja guarda a la mitad de los pingüinos, del cuartil 1 al 3; y los bigotes llegan hasta los datos normales.",
+        "b2": "En seaborn es una línea: x la especie, y el peso. Adelie y Chinstrap tienen la misma mediana, 3700 gramos; Gentoo, 5000.",
+        "b3": "Y los puntos sueltos son atípicos: dos Chinstrap fuera de lo normal, uno muy ligero y otro muy pesado."
+      }
+    },
+    {
+      "id": "facetgrid",
+      "capitulo": "FacetGrid: una gráfica por grupo",
+      "pantalla": "f1: celda (foco en col='island') con FacetGrid + map_dataframe + add_legend; salida real: tres dispersiones, una por isla. Anotación en col='island': «una columna por isla». f2: segunda celda con row='sex', col='species' y histplot; salida real: cuadrícula de 2×3. f3: chips «col = columnas» · «row = filas» · «map_dataframe = qué gráfica va en cada una» + AvisoNotebook.",
+      "codigo": [
+        "g = sns.FacetGrid(df, col='island', hue='species')",
+        "g.map_dataframe(sns.scatterplot, x='flipper_length_mm', y='body_mass_g')",
+        "g.add_legend()",
+        "---",
+        "g = sns.FacetGrid(df, row='sex', col='species')",
+        "g.map_dataframe(sns.histplot, x='flipper_length_mm')"
+      ],
+      "voz": {
+        "f1": "FacetGrid reparte los datos en una cuadrícula: col igual a island pone una gráfica por isla, y map dataframe dice qué gráfica va en cada una.",
+        "f2": "Con row agregas filas: sexo por especie, seis histogramas con los mismos ejes, listos para comparar.",
+        "f3": "Es el subplots del video anterior, pero seaborn hace el reparto por ti. Todo este código está en el notebook de Colab; el link está en la descripción."
+      },
+      "sub": {
+        "f1": "FacetGrid reparte los datos en una cuadrícula: col='island' pone una gráfica por isla, y .map_dataframe() dice qué gráfica va en cada una.",
+        "f2": "Con row agregas filas: sexo por especie, seis histogramas con los mismos ejes, listos para comparar.",
+        "f3": "Es el subplots del video anterior, pero seaborn hace el reparto por ti. Todo este código está en el notebook de Colab; el link está en la descripción."
+      }
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas (Ejemplo simplificado) con su línea de código: Industria «Tienda: quejas por sucursal» (countplot) · Ciencia «Ensayo: tiempos de recuperación por tratamiento» (boxplot) · Día a día «Tus gastos por mes y categoría» (FacetGrid).",
+      "codigo": [
+        "sns.countplot(data=quejas, x='sucursal')          # tienda",
+        "sns.boxplot(data=ensayo, x='tratamiento', y='dias') # ensayo clínico",
+        "sns.FacetGrid(gastos, col='categoria')             # tus gastos"
+      ],
+      "voz": {
+        "x1": "En una tienda, un countplot de quejas por sucursal señala dónde hay problemas.",
+        "x2": "En un ensayo médico, un boxplot compara los días de recuperación de cada tratamiento.",
+        "x3": "Y con tus gastos, un FacetGrid te da una gráfica por categoría."
+      },
+      "sub": {
+        "x1": "En una tienda, un countplot de quejas por sucursal señala dónde hay problemas.",
+        "x2": "En un ensayo médico, un boxplot compara los días de recuperación de cada tratamiento.",
+        "x3": "Y con tus gastos, un FacetGrid te da una gráfica por categoría."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos: el pairplot real con corner=True y, encima, un óvalo verde sobre la dispersión pico–aleta: «aquí un modelo ya puede separar especies». Al lado: «el pairplot es lo primero que haces con datos nuevos» y chip «siguiente paso: un modelo de clasificación (scikit-learn)».",
+      "codigo": [
+        "sns.pairplot(df, hue='species', corner=True)   # primer vistazo a datos nuevos"
+      ],
+      "voz": {
+        "pl1": "En ciencia de datos, el pairplot es lo primero que haces con datos nuevos: de un vistazo ves qué columnas separan los grupos.",
+        "pl2": "Si el pico y la aleta separan a las especies, un modelo de clasificación también podrá hacerlo. Ese es el puente hacia scikit learn."
+      },
+      "sub": {
+        "pl1": "En ciencia de datos, el pairplot es lo primero que haces con datos nuevos: de un vistazo ves qué columnas separan los grupos.",
+        "pl2": "Si el pico y la aleta separan a las especies, un modelo de clasificación también podrá hacerlo. Ese es el puente hacia scikit-learn."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "RetoResumen. Reto: «Boxplot del largo de la aleta por especie, con hue='sex': 1) ¿Qué grupo tiene la mediana más alta y cuánto mide? 2) ¿En qué especie es mayor la diferencia entre machos y hembras?». Pista: «groupby(['species', 'sex']).median() lo confirma · respuestas en los comentarios». Resumen: «data=df + nombres de columnas» · «hue = un color por grupo» · «countplot · histplot · pairplot · boxplot · FacetGrid».",
+      "codigo": [],
+      "voz": {
+        "r1": "Tu reto: un boxplot del largo de la aleta por especie, con hue igual a sex. ¿Qué grupo tiene la mediana más alta, y en qué especie es mayor la diferencia entre machos y hembras? Escríbelo en los comentarios.",
+        "r2": "Resumen: a seaborn le das la tabla y los nombres de las columnas; hue pone un color por grupo.",
+        "r3": "Countplot cuenta, histplot reparte, pairplot compara todo, boxplot resume y FacetGrid divide en grupos."
+      },
+      "sub": {
+        "r1": "Tu reto: un boxplot del largo de la aleta por especie, con hue='sex'. ¿Qué grupo tiene la mediana más alta, y en qué especie es mayor la diferencia entre machos y hembras? Escríbelo en los comentarios.",
+        "r2": "Resumen: a seaborn le das la tabla y los nombres de las columnas; hue pone un color por grupo.",
+        "r3": "countplot cuenta, histplot reparte, pairplot compara todo, boxplot resume y FacetGrid divide en grupos."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "Tarjeta «SIGUIENTE · Visualización en Python» con miniaturas reales del video + AvisoNotebook. Después, la pantalla final «¿Te sirvió?» de 10 s (mitad derecha libre).",
+      "codigo": [],
+      "voz": {
+        "z1": "Ya haces en una línea lo que antes te tomaba diez. En el próximo video de visualización en Python seguimos. Todo el código está en el notebook de Colab, y el link, en la descripción."
+      },
+      "sub": {
+        "z1": "Ya haces en una línea lo que antes te tomaba diez. En el próximo video de visualización en Python seguimos. Todo el código está en el notebook de Colab, y el link, en la descripción."
+      }
+    }
+  ]
+}
