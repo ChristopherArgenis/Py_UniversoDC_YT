@@ -1,11 +1,11 @@
 {
   "_nota": "Visualización en Python · Video 4 (último de la serie) · series de tiempo con seaborn 0.13.2. ESTILO 2, LEY de apertura: gancho = línea en zigzag → sns.heatmap en 1 línea (≈0:08). Intro 3D del logo de Python tras el gancho. Plantilla A con los 5 subtemas del dueño. Gráficas = salidas REALES (public/graficas/v04/). 3D con FONDO BLANCO: la tabla 12×12 como torres. Datos: pasajeros aéreos internacionales mensuales 1949–1960, en miles (Box y Jenkins, 1976; copia de seaborn-data). Totales 1949 1520 → 1960 5714 (×3.76). Promedios: julio 351.3, noviembre 232.8. Máx 622 (jul 1960), mín 104 (nov 1949). Trampa: pivot ordena los meses alfabéticamente. Reto: 1951, +21.8 % · nov 1960 = 390. Pantalla final de 10 s.",
   "id": "v04-tiempo",
-  "titulo": "Series de tiempo con Seaborn | Visualización en Python",
+  "titulo": "Gráficas de series de tiempo | Visualización en Python",
   "serie": "Visualización en Python",
   "plantilla": "A",
   "notebook": "Notebook/Visualizacion-Python/04-series-de-tiempo.ipynb",
-  "aprobado": false,
+  "aprobado": true,
   "musica": "musica/explica.wav",
   "voz": "alex_nicola",
   "acento": "#ffd43b",

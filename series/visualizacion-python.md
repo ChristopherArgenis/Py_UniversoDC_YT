@@ -19,7 +19,7 @@ lo que dé la fuente del dueño. Se publica como **lista de reproducción** «Vi
 | 1 | Gráficas básicas con Matplotlib \| Visualización en Python (elegido) | matplotlib | `01-graficas-basicas.ipynb` | listo |
 | 2 | Personaliza tus gráficas \| Visualización en Python (elegido) | personalizar gráficas matplotlib | `02-personalizar-graficas.ipynb` | listo |
 | 3 | Gráficas rápidas con Seaborn \| Visualización en Python (elegido) | seaborn | `03-seaborn.ipynb` | listo |
-| 4 | Series de tiempo con Seaborn \| Visualización en Python (propuesto) | series de tiempo | `04-series-de-tiempo.ipynb` | guion |
+| 4 | Gráficas de series de tiempo \| Visualización en Python (elegido) | series de tiempo | `04-series-de-tiempo.ipynb` | guion aprobado |
 
 ## Calendario
 | # | Fecha | Video |
@@ -27,4 +27,4 @@ lo que dé la fuente del dueño. Se publica como **lista de reproducción** «Vi
 | 1 | mié 6 ene 2027 | Gráficas básicas con Matplotlib |
 | 2 | vie 8 ene 2027 | Personaliza tus gráficas |
 | 3 | dom 10 ene 2027 | Gráficas rápidas con Seaborn |
-| 4 | mar 12 ene 2027 | Series de tiempo con Seaborn (último de la serie) |
+| 4 | mar 12 ene 2027 | Gráficas de series de tiempo (último de la serie) |
