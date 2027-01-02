@@ -648,7 +648,7 @@ const Reto: React.FC<EscenaProps> = ({ lineas }) => {
 
 const CierreV01: React.FC<EscenaProps> = (props) => {
   const z1 = props.lineas[0];
-  const cambio = en(z1, 0.5);
+  const cambio = props.final ?? en(z1, 0.5);
   return (
     <>
       <Sequence durationInFrames={cambio} layout="none">

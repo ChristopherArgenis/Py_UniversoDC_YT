@@ -32,6 +32,10 @@ def marcas(vid, solo):
             x += f(d.get(k, len(e["voz"][k].split()) / t["palabrasPorSegundo"])) + (f(t["entre"]) if i < len(ids) - 1 else 0)
         x += f(e.get("pausa", t["pausa"]))
         x = max(x, f(e.get("min", 0)))
+        if e["id"] == "cierre":
+            if sel:
+                m.append([desde + x + 2, "cierre-final"])  # aparece la pantalla final de 10 s
+            x += f(10)
         if sel:
             m.append([desde + x - 2, f"{e['id']}-fin"])
         desde += x

@@ -87,6 +87,12 @@ Allá «el código solo en pantalla, 3–5 líneas, no son tutoriales, nunca dec
   definición**. Cuadro 0 lleno (la primera escena entra sin fundido; el dato ya se ve en el frame 0).
 - Cierre: «¿Te sirvió? Ve más videos en @UniversoCienciaDatos» + «Suscríbete y sigue aprendiendo»
   (componente `Cierre`, dentro de `CierreCurso`). La mitad derecha queda libre para la pantalla final.
+  **Pantalla final de 10 s (regla del dueño, todas las series, desde enero 2027):** la pantalla «¿Te sirvió?…» se queda
+  igual, pero dura **10 segundos exactos** al final del video, para que quepan los elementos de la pantalla final de YouTube
+  (video sugerido + logo del canal). Lo hace el motor: en la escena `cierre`, `planificar` agrega `PANTALLA_FINAL_SEG` (10 s)
+  después de la voz y pasa `final` (el frame en que aparece) a la escena; el componente de cierre debe mostrar `Cierre`
+  desde `props.final` (así lo hacen `CierreCurso` y los cierres de Visualización). `capitulos.py` y `revisar_fotogramas.py`
+  usan la misma cuenta.
 - **Sin destellos entre secciones (regla del dueño):** nada de tarjetas "CAPÍTULO N" ni nada que aparezca menos
   de ~1.5 s y desaparezca: solo mete ruido. El capítulo se ve en la barra de arriba; cada escena empieza
   directo con su contenido desde su frame 0 (no esperar a `lineas[0].at` para mostrar algo).

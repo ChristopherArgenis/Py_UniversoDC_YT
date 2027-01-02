@@ -8,6 +8,7 @@ Reglas de YouTube para capítulos: el primero en 00:00, al menos 3, cada uno de 
 """
 import json, math, os, sys
 
+PANTALLA_FINAL_SEG = 10
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 
@@ -34,6 +35,8 @@ def planificar(g, t, d):
             x += f(s) + (f(t["entre"]) if i < len(ids) - 1 else 0)
         x += f(e.get("pausa", t["pausa"]))
         x = max(x, f(e.get("min", 0)))
+        if e["id"] == "cierre":
+            x += f(PANTALLA_FINAL_SEG)  # regla del dueño: pantalla final «¿Te sirvió?» de 10 s (igual que largo.tsx)
         escenas.append((e, desde))
         desde += x
     return escenas, desde, fps, estimadas

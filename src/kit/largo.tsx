@@ -68,6 +68,8 @@ export type EscenaPlan = {
   frames: number;
   lineas: LineaPlan[];
   limpia?: boolean;
+  /** Solo en la escena `cierre`: frame (relativo a la escena) en que aparece la pantalla final «¿Te sirvió?». */
+  final?: number;
 };
 
 export type Plan = { escenas: EscenaPlan[]; total: number; vozCompleta: boolean };
@@ -75,6 +77,10 @@ export type Plan = { escenas: EscenaPlan[]; total: number; vozCompleta: boolean 
 const duraciones = duracionesJson as Record<string, Record<string, number>>;
 
 const segAFrames = (s: number) => Math.ceil(s * tiempos.fps);
+
+/** Regla del dueño (todas las series): la pantalla final «¿Te sirvió?» dura 10 s exactos, al final del video,
+ *  para que quepan la pantalla final de YouTube (video sugerido + logo del canal). Aparece al terminar la voz del cierre. */
+export const PANTALLA_FINAL_SEG = 10;
 
 const estimar = (texto: string) =>
   Math.max(1, texto.split(/\s+/).filter(Boolean).length / tiempos.palabrasPorSegundo);
@@ -99,8 +105,10 @@ export const planificar = (g: Guion): Plan => {
       return l;
     });
     t += segAFrames(e.pausa ?? tiempos.pausa);
-    const frames = Math.max(t, segAFrames(e.min ?? 0));
-    const plan: EscenaPlan = { id: e.id, capitulo: e.capitulo, from, frames, lineas, limpia: e.limpia };
+    const esCierre = e.id === "cierre";
+    const final = esCierre ? Math.max(t, segAFrames(e.min ?? 0)) : undefined;
+    const frames = final !== undefined ? final + segAFrames(PANTALLA_FINAL_SEG) : Math.max(t, segAFrames(e.min ?? 0));
+    const plan: EscenaPlan = { id: e.id, capitulo: e.capitulo, from, frames, lineas, limpia: e.limpia, final };
     from += frames;
     return plan;
   });
@@ -108,7 +116,7 @@ export const planificar = (g: Guion): Plan => {
 };
 
 /** Lo que recibe cada componente de escena. */
-export type EscenaProps = { lineas: LineaPlan[]; frames: number };
+export type EscenaProps = { lineas: LineaPlan[]; frames: number; /** Escena `cierre`: cuándo aparece la pantalla final (dura PANTALLA_FINAL_SEG). */ final?: number };
 export type Escenas = Record<string, React.FC<EscenaProps>>;
 
 // ---------- Audio ----------
@@ -390,7 +398,7 @@ export const VideoLargo: React.FC<{
         return (
           <Sequence key={e.id} from={e.from} durationInFrames={e.frames} name={e.id}>
             <Entrada sinFundido={e.from === 0}>
-              <Comp lineas={e.lineas} frames={e.frames} />
+              <Comp lineas={e.lineas} frames={e.frames} final={e.final} />
             </Entrada>
           </Sequence>
         );
