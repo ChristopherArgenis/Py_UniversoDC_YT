@@ -18,7 +18,7 @@ lo que dé la fuente del dueño. Se publica como **lista de reproducción** «Vi
 |---|---|---|---|---|
 | 1 | Gráficas básicas con Matplotlib \| Visualización en Python (elegido) | matplotlib | `01-graficas-basicas.ipynb` | listo |
 | 2 | Personaliza tus gráficas \| Visualización en Python (elegido) | personalizar gráficas matplotlib | `02-personalizar-graficas.ipynb` | listo |
-| 3 | Gráficas rápidas con Seaborn \| Visualización en Python (elegido) | seaborn | `03-seaborn.ipynb` | guion aprobado |
+| 3 | Gráficas rápidas con Seaborn \| Visualización en Python (elegido) | seaborn | `03-seaborn.ipynb` | listo |
 
 ## Calendario
 | # | Fecha | Video |

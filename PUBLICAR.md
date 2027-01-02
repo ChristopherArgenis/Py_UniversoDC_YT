@@ -752,7 +752,7 @@ Plantilla por video:
 **Publicación:** lista de reproducción «Visualización en Python» (decisión del dueño: no como curso de YouTube)
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: plt.plot sobre los pingüinos → garabato; plt.scatter → tendencia en ≈0:09; intro del logo de Python con «Visualización en Python» después del gancho)
 **3D:** anatomía de una gráfica (figura → ejes → línea real de viajes por hora), capas que se separan, look de cine
-**Video:** `out/V01-Graficas.mp4` (4:22, 1920×1080)
+**Video:** `out/V01-Graficas.mp4` (4:31, 1920×1080, con la pantalla final de 10 s)
 **Fecha de publicación (calendario):** mié 6 ene 2027
 **Miniatura:** `Mini-V01` · «1 PALABRA LO ARREGLA» + garabato ✗ → dispersión ✓ + logo de Python (identidad nueva: lienzo de gráfica, `src/kit/miniViz.tsx`)
 **Notebook:** Notebook/Visualizacion-Python/01-graficas-basicas.ipynb (falta merge a main)
@@ -768,7 +768,7 @@ Plantilla por video:
 **Publicación:** lista de reproducción «Visualización en Python»
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: gráfica por defecto → 5 líneas de estilo, en pantalla ≈0:08; intro del logo de Python después del gancho)
 **3D:** cuatro ejes vuelan y se acomodan en una figura de 2×2 con su etiqueta axs[f, c], look de cine
-**Video:** `out/V02-Estilo.mp4` (4:14, 1920×1080)
+**Video:** `out/V02-Estilo.mp4` (4:24, 1920×1080, con la pantalla final de 10 s)
 **Fecha de publicación (calendario):** vie 8 ene 2027
 **Miniatura:** `Mini-V02` · «MISMOS DATOS, OTRO NIVEL» + abanico de la misma gráfica con 3 temas y la versión final ✓ + logo de Python (identidad lienzo de gráfica)
 **Notebook:** Notebook/Visualizacion-Python/02-personalizar-graficas.ipynb (falta merge a main)
@@ -777,3 +777,19 @@ Plantilla por video:
 **#:** #python #matplotlib #cienciadedatos #visualizaciondedatos
 **Comentario fijado:** 🎨 Reto: figura de 1×3 con sharex=True y el histograma de la aleta de cada especie. ¿Qué especie tiene las aletas más largas, cuál es su mediana y qué dos especies se traslapan? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: 2 picos · barra más alta de 189.7 a 195.6 mm · 79 pingüinos.)
 **Solución (para responder comentarios):** Gentoo · mediana 216 mm · Adelie y Chinstrap se traslapan (medianas 190 y 196 mm)
+
+## Visualización en Python · 03 · Gráficas rápidas con Seaborn
+**Título (elegido por el dueño):** Gráficas rápidas con Seaborn | Visualización en Python
+**Alternativas:** Seaborn a fondo | Visualización en Python · Seaborn: gráficas en una línea | Visualización en Python
+**Publicación:** lista de reproducción «Visualización en Python»
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: cuadrícula vacía de 16 → sns.pairplot en 1 línea, en pantalla ≈0:11; intro del logo de Python después del gancho)
+**3D (fondo blanco):** los 123 pesos reales de los Gentoo caen y forman la caja de un boxplot (Q1 4700 · mediana 5000 · Q3 5500 · bigotes 3950–6300 g)
+**Video:** `out/V03-Seaborn.mp4` (3:58, 1920×1080, con la pantalla final de 10 s)
+**Fecha de publicación (calendario):** dom 10 ene 2027
+**Miniatura:** `Mini-V03` · «16 EN 1 LÍNEA» + pairplot real ✓ + logo de Python (identidad lienzo de gráfica)
+**Notebook:** Notebook/Visualizacion-Python/03-seaborn.ipynb (falta merge a main)
+**Datos:** Palmer Penguins (CC0) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv
+**Descripción:** `videos/v03-seaborn/descripcion.txt`
+**#:** #python #seaborn #cienciadedatos #visualizaciondedatos
+**Comentario fijado:** 📦 Reto: boxplot del largo de la aleta por especie con hue='sex'. ¿Qué grupo tiene la mediana más alta y en qué especie es mayor la diferencia entre machos y hembras? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: Gentoo · mediana 216 mm · Adelie y Chinstrap se traslapan.)
+**Solución (para responder comentarios):** Gentoo macho, 221 mm · mayor diferencia en Gentoo: 9 mm (221 − 212); Chinstrap 8.5 mm, Adelie 5 mm

@@ -1,0 +1,30 @@
+Aprende seaborn en Python: countplot, histplot con kde, pairplot, boxplot y FacetGrid, las cinco gráficas estrella de la librería, cada una en una sola línea de código.
+¿Cuántas líneas de Matplotlib necesitas para 16 gráficas? Con seaborn, una: la respuesta se ve en los primeros 10 segundos.
+
+📓 Practica con el notebook en Google Colab (gratis, sin instalar nada):
+https://colab.research.google.com/github/ChristopherArgenis/Py_UniversoDC_YT/blob/main/Notebook/Visualizacion-Python/03-seaborn.ipynb
+
+Tercer video de Visualización en Python, en el camino a Ciencia de Datos. Con 344 pingüinos reales: cuentas especies por isla con countplot, comparas distribuciones con histplot (kde, element step y stat density), lees un pairplot y lo recortas con vars y corner, entiendes en 3D cómo se arma la caja de un boxplot con los 123 pesos reales de los pingüinos Gentoo (mediana, cuartiles, bigotes y atípicos) y repartes los datos en una cuadrícula con FacetGrid. Plus: por qué el pairplot es lo primero que haces con datos nuevos antes de un modelo de scikit-learn. Todas las gráficas que se ven son las salidas reales de seaborn.
+
+Capítulos:
+00:00 16 gráficas, 1 línea
+00:28 Countplot: contar categorías
+00:50 Histogramas mejorados
+01:16 Pairplot: todas contra todas
+01:37 Boxplot: cómo se reparten
+02:07 FacetGrid: una gráfica por grupo
+02:34 Dónde se usa
+02:51 Plus: Ciencia de Datos
+03:08 Reto y resumen
+03:35 Cierre
+
+El código está en pantalla desde el inicio (00:00), y completo en el notebook.
+Reto: haz un boxplot del largo de la aleta por especie, con hue igual a sex. ¿Qué grupo tiene la mediana más alta y en qué especie es mayor la diferencia entre machos y hembras? Escribe tus respuestas en los comentarios.
+
+Video anterior: Personaliza tus gráficas | Visualización en Python.
+
+Fuentes: Palmer Penguins (Gorman, Williams y Fraser, 2014 · Palmer Station LTER), licencia CC0. Documentación oficial de seaborn (seaborn.pydata.org), versión 0.13.2. Tienda, ensayo médico y gastos: ejemplos simplificados. Logo de Python usado sin alterar.
+
+Suscríbete a @UniversoCienciaDatos · TikTok @argenis2125 · Instagram @kriz2125
+
+#python #seaborn #cienciadedatos #visualizaciondedatos

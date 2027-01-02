@@ -1221,3 +1221,18 @@ export const MiniV02: React.FC = () => (
     </div>
   </FondoLienzo>
 );
+
+// Visualización en Python 3 · seaborn: una línea llena una cuadrícula de 16 gráficas (el gancho del video).
+export const MiniV03: React.FC = () => (
+  <FondoLienzo foco={[920, 360]}>
+    <TarjetaGrafica src="graficas/v03/gancho_pairplot.png" ancho={560} marca="bien" giro={-3} style={{ left: 650, top: 70 }} />
+    <div style={{ position: "absolute", left: 100, top: 100, display: "flex", flexDirection: "column" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 1, color: VZ.amarillo, ...CONTORNO_VZ }}>16</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>EN 1</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>LÍNEA</div>
+    </div>
+    <div style={{ position: "absolute", left: 110, top: 480 }}>
+      <LogoPy alto={170} />
+    </div>
+  </FondoLienzo>
+);
