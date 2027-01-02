@@ -1,0 +1,206 @@
+{
+  "_nota": "Visualización en Python · Video 4 (último de la serie) · series de tiempo con seaborn 0.13.2. ESTILO 2, LEY de apertura: gancho = línea en zigzag → sns.heatmap en 1 línea (≈0:08). Intro 3D del logo de Python tras el gancho. Plantilla A con los 5 subtemas del dueño. Gráficas = salidas REALES (public/graficas/v04/). 3D con FONDO BLANCO: la tabla 12×12 como torres. Datos: pasajeros aéreos internacionales mensuales 1949–1960, en miles (Box y Jenkins, 1976; copia de seaborn-data). Totales 1949 1520 → 1960 5714 (×3.76). Promedios: julio 351.3, noviembre 232.8. Máx 622 (jul 1960), mín 104 (nov 1949). Trampa: pivot ordena los meses alfabéticamente. Reto: 1951, +21.8 % · nov 1960 = 390. Pantalla final de 10 s.",
+  "id": "v04-tiempo",
+  "titulo": "Series de tiempo con Seaborn | Visualización en Python",
+  "serie": "Visualización en Python",
+  "plantilla": "A",
+  "notebook": "Notebook/Visualizacion-Python/04-series-de-tiempo.ipynb",
+  "aprobado": false,
+  "musica": "musica/explica.wav",
+  "voz": "alex_nicola",
+  "acento": "#ffd43b",
+  "subtitulos": true,
+  "estilo": 2,
+  "escenas": [
+    {
+      "id": "gancho",
+      "capitulo": "¿Crece o es el verano?",
+      "pantalla": "Cuadro 0: la línea real de 144 meses de pasajeros (1949–1960) en zigzag, y en morado «¿crece… o solo es el verano?» con «144 meses · pasajeros de avión». g2 (≈0:08): celda de 1 línea (vivo + Shift+Enter): sns.heatmap(tabla, cmap='viridis'); sale el heatmap real 12×12. Dos rótulos: «→ cada año más claro: crece ×3.76» (verde) y «julio y agosto, los más claros cada año» (amarillo). g3: chips de los 5 temas: tendencia · temporada · extremos · heatmap · un panel por año. Fuente: Box y Jenkins (1976), pasajeros aéreos internacionales.",
+      "codigo": [
+        "sns.heatmap(tabla, cmap='viridis')"
+      ],
+      "voz": {
+        "g1": "Ciento cuarenta y cuatro meses de pasajeros de avión. La línea sube, pero en zigzag. ¿Está creciendo, o solo es el verano?",
+        "g2": "Las dos cosas, y un heatmap lo muestra en una línea: cada año es más claro, y julio y agosto brillan siempre.",
+        "g3": "Hoy, en el último video de la serie, aprendes a leer el tiempo en cinco gráficas."
+      },
+      "sub": {
+        "g1": "144 meses de pasajeros de avión. La línea sube, pero en zigzag. ¿Está creciendo, o solo es el verano?",
+        "g2": "Las dos cosas, y un heatmap lo muestra en una línea: cada año es más claro, y julio y agosto brillan siempre.",
+        "g3": "Hoy, en el último video de la serie, aprendes a leer el tiempo en cinco gráficas."
+      },
+      "pausa": 0.4
+    },
+    {
+      "id": "intro",
+      "pantalla": "Intro 3D del logo de Python (7 s, sin voz) con el texto «Visualización en Python».",
+      "voz": {},
+      "min": 7.0,
+      "pausa": 0,
+      "limpia": true
+    },
+    {
+      "id": "tendencia",
+      "capitulo": "Tendencia: la línea larga",
+      "pantalla": "t1: celda: read_csv + la columna fecha con pd.to_datetime(... format='%Y-%B'); foco en format. Anotación: «año + nombre del mes → fecha». Salida: df.head(3) real con la columna fecha. t2: segunda línea sns.lineplot(data=df, x='fecha', y='passengers'); salida real: la línea de 1949 a 1960. t3: números grandes: 1949: 1,520 miles · 1960: 5,714 miles → ×3.76 (verde).",
+      "codigo": [
+        "df = pd.read_csv('flights.csv')",
+        "df['fecha'] = pd.to_datetime(df['year'].astype(str) + '-' + df['month'], format='%Y-%B')",
+        "sns.lineplot(data=df, x='fecha', y='passengers')"
+      ],
+      "voz": {
+        "t1": "Primero, una fecha de verdad: juntas el año y el nombre del mes, y to datetime con el formato año, mes los convierte en fechas.",
+        "t2": "Con la fecha en el eje x, un lineplot dibuja la tendencia de doce años.",
+        "t3": "Y la tendencia es clara: de mil quinientos veinte mil pasajeros en mil novecientos cuarenta y nueve, a cinco mil setecientos catorce mil en mil novecientos sesenta. Casi cuatro veces más."
+      },
+      "sub": {
+        "t1": "Primero, una fecha de verdad: juntas el año y el nombre del mes, y pd.to_datetime() con format='%Y-%B' los convierte en fechas.",
+        "t2": "Con la fecha en el eje x, un lineplot dibuja la tendencia de 12 años.",
+        "t3": "Y la tendencia es clara: de 1,520 mil pasajeros en 1949, a 5,714 mil en 1960. Casi 4 veces más."
+      }
+    },
+    {
+      "id": "temporada",
+      "capitulo": "Temporada: el mismo patrón cada año",
+      "pantalla": "s1: celda (foco en hue='year'): sns.lineplot(data=df, x='month', y='passengers', hue='year', palette='viridis'); salida real: 12 líneas, una por año, todas con pico en julio. Anotación en hue='year': «una línea por año». s2: segunda celda sin hue: la media por mes con su banda; salida real. Números: julio 351 · noviembre 233 (promedio, miles). s3: chip «la temporada se repite: sube en verano, baja en noviembre».",
+      "codigo": [
+        "sns.lineplot(data=df, x='month', y='passengers', hue='year', palette='viridis')",
+        "---",
+        "sns.lineplot(data=df, x='month', y='passengers')"
+      ],
+      "voz": {
+        "s1": "Ahora pon el mes en el eje x y un color por año con hue. Doce líneas, y todas tienen la misma forma.",
+        "s2": "Sin hue, seaborn calcula el promedio de cada mes y su banda: julio lleva trescientos cincuenta y un mil; noviembre, doscientos treinta y tres mil.",
+        "s3": "Eso es la estacionalidad: un patrón que se repite cada año."
+      },
+      "sub": {
+        "s1": "Ahora pon el mes en el eje x y un color por año con hue. 12 líneas, y todas tienen la misma forma.",
+        "s2": "Sin hue, seaborn calcula el promedio de cada mes y su banda: julio lleva 351 mil; noviembre, 233 mil.",
+        "s3": "Eso es la estacionalidad: un patrón que se repite cada año."
+      }
+    },
+    {
+      "id": "boxen",
+      "capitulo": "Boxen: los extremos",
+      "pantalla": "x1: dos salidas reales lado a lado: boxplot (con muchos puntos sueltos) vs boxenplot (más cajas escalonadas). Rótulo: «más cajas = más detalle en las colas». x2: celda con sns.boxenplot(data=df, x='month', y='passengers'); foco. x3: los extremos marcados: máximo 622 mil (julio de 1960, verde) y mínimo 104 mil (noviembre de 1949, morado).",
+      "codigo": [
+        "sns.boxenplot(data=df, x='month', y='passengers')"
+      ],
+      "voz": {
+        "x1": "El boxplot marca como atípicos muchos puntos que en realidad son los años altos. El boxenplot apila más cajas y muestra las colas con detalle.",
+        "x2": "Se escribe igual que un boxplot: boxenplot, con el mes en x y los pasajeros en y.",
+        "x3": "Y los extremos saltan a la vista: el máximo, seiscientos veintidós mil, en julio de mil novecientos sesenta; el mínimo, ciento cuatro mil, en noviembre de mil novecientos cuarenta y nueve."
+      },
+      "sub": {
+        "x1": "El boxplot marca como atípicos muchos puntos que en realidad son los años altos. El boxenplot apila más cajas y muestra las colas con detalle.",
+        "x2": "Se escribe igual que un boxplot: boxenplot, con el mes en x y los pasajeros en y.",
+        "x3": "Y los extremos saltan a la vista: el máximo, 622 mil, en julio de 1960; el mínimo, 104 mil, en noviembre de 1949."
+      }
+    },
+    {
+      "id": "heatmap",
+      "capitulo": "Heatmap: años contra meses",
+      "pantalla": "h1: Three.js, fondo blanco: la tabla de 12 × 12 como torres (una por mes y año, altura = pasajeros, color viridis) que crecen; cámara que gira: la diagonal hacia 1960 sube y la fila de julio es la cresta. Rótulos: «año →» y «mes ↓» (amarillo) y «622 mil · julio 1960». h2: celda: tabla = df.pivot(index='month', columns='year', values='passengers'); salida real: los meses en orden ALFABÉTICO (April, August…) en morado «¡cuidado: orden alfabético!». h3: línea tabla = tabla.loc[df['month'].unique()] + sns.heatmap(tabla, cmap='viridis', annot=True, fmt='d'); salida real con los 144 números.",
+      "codigo": [
+        "tabla = df.pivot(index='month', columns='year', values='passengers')",
+        "tabla = tabla.loc[df['month'].unique()]   # enero a diciembre",
+        "sns.heatmap(tabla, cmap='viridis', annot=True, fmt='d')"
+      ],
+      "voz": {
+        "h1": "Un heatmap es una tabla donde el color es el número. Imagina cada celda como una torre: hacia mil novecientos sesenta todo sube, y julio es siempre la cresta.",
+        "h2": "Para armar la tabla, pivot pone los meses en filas y los años en columnas. Pero cuidado: ordena los meses por orden alfabético, abril, agosto, diciembre.",
+        "h3": "Con loc y el orden original los regresas de enero a diciembre, y annot escribe el número en cada celda."
+      },
+      "sub": {
+        "h1": "Un heatmap es una tabla donde el color es el número. Imagina cada celda como una torre: hacia 1960 todo sube, y julio es siempre la cresta.",
+        "h2": "Para armar la tabla, .pivot() pone los meses en filas y los años en columnas. Pero cuidado: ordena los meses por orden alfabético: April, August, December.",
+        "h3": "Con .loc[] y el orden original los regresas de enero a diciembre, y annot=True escribe el número en cada celda."
+      }
+    },
+    {
+      "id": "facet",
+      "capitulo": "Un panel por año",
+      "pantalla": "f1: celda (foco en col='year', col_wrap=4): sns.relplot(data=df, x='month', y='passengers', col='year', col_wrap=4, kind='line'); salida real: 12 paneles de 4 en 4. Anotación en col_wrap: «4 por fila». f2: resaltados: «1949: casi plana» · «1960: el pico más alto» y chip «mismo eje y: se comparan sin trampa». f3: AvisoNotebook.",
+      "codigo": [
+        "sns.relplot(data=df, x='month', y='passengers',",
+        "            col='year', col_wrap=4, kind='line')"
+      ],
+      "voz": {
+        "f1": "Relplot con col igual a year hace un panel por año, y col wrap igual a cuatro los acomoda de cuatro en cuatro.",
+        "f2": "Como todos comparten el eje y, se ve cómo la curva de mil novecientos cuarenta y nueve casi es plana y la de mil novecientos sesenta tiene el pico más alto.",
+        "f3": "Todo este código está en el notebook de Colab; el link está en la descripción."
+      },
+      "sub": {
+        "f1": "relplot con col='year' hace un panel por año, y col_wrap=4 los acomoda de 4 en 4.",
+        "f2": "Como todos comparten el eje y, se ve cómo la curva de 1949 casi es plana y la de 1960 tiene el pico más alto.",
+        "f3": "Todo este código está en el notebook de Colab; el link está en la descripción."
+      }
+    },
+    {
+      "id": "ejemplos",
+      "capitulo": "Dónde se usa",
+      "pantalla": "Tres tarjetas (Ejemplo simplificado) con su línea de código: Industria «Ventas por mes y año de una tienda» (heatmap) · Ciencia «Temperatura mensual: la temporada» (lineplot con hue) · Día a día «Tu recibo de luz por mes» (boxenplot).",
+      "codigo": [
+        "sns.heatmap(ventas, cmap='viridis')                    # tienda",
+        "sns.lineplot(data=clima, x='mes', y='temp', hue='anio') # clima",
+        "sns.boxenplot(data=luz, x='mes', y='kwh')               # tu recibo"
+      ],
+      "voz": {
+        "x4": "Una tienda arma un heatmap de ventas por mes y año para planear inventario.",
+        "x5": "En clima, un lineplot por año muestra la temporada de calor.",
+        "x6": "Y con tu recibo de luz, un boxenplot te dice qué meses se disparan."
+      },
+      "sub": {
+        "x4": "Una tienda arma un heatmap de ventas por mes y año para planear inventario.",
+        "x5": "En clima, un lineplot por año muestra la temporada de calor.",
+        "x6": "Y con tu recibo de luz, un boxenplot te dice qué meses se disparan."
+      }
+    },
+    {
+      "id": "plus",
+      "capitulo": "Plus: Ciencia de Datos",
+      "pantalla": "PlusDatos: celda df['media_12'] = df['passengers'].rolling(12).mean() + lineplot de las dos; salida real: la línea en zigzag y la media móvil naranja, suave. Al lado: «tendencia (media de 12 meses) + temporada (lo que sobra)» y chip «siguiente paso: pronosticar».",
+      "codigo": [
+        "df['media_12'] = df['passengers'].rolling(12).mean()",
+        "sns.lineplot(data=df, x='fecha', y='passengers')",
+        "sns.lineplot(data=df, x='fecha', y='media_12')"
+      ],
+      "voz": {
+        "pl1": "En ciencia de datos, antes de pronosticar separas la tendencia de la temporada. Rolling de doce promedia un año completo y borra el zigzag.",
+        "pl2": "Lo que queda es la tendencia limpia, y lo que sobra es la temporada: las dos piezas de un modelo de pronóstico."
+      },
+      "sub": {
+        "pl1": "En ciencia de datos, antes de pronosticar separas la tendencia de la temporada. .rolling(12) promedia un año completo y borra el zigzag.",
+        "pl2": "Lo que queda es la tendencia limpia, y lo que sobra es la temporada: las dos piezas de un modelo de pronóstico."
+      }
+    },
+    {
+      "id": "reto",
+      "capitulo": "Reto y resumen",
+      "pantalla": "RetoResumen. Reto: «Con groupby('year') suma los pasajeros de cada año y usa pct_change(): 1) ¿Qué año creció más respecto al anterior y en qué porcentaje? 2) ¿Qué mes fue el más bajo de 1960?». Pista: «tabla[1960].idxmin() · respuestas en los comentarios». Resumen: «tendencia: lineplot con fechas» · «temporada: hue='year'» · «heatmap: cuidado con el orden de pivot».",
+      "codigo": [],
+      "voz": {
+        "r1": "Tu reto: suma los pasajeros de cada año y usa pct change. ¿Qué año creció más respecto al anterior, y en qué porcentaje? Y de paso, ¿qué mes fue el más bajo de mil novecientos sesenta? Escríbelo en los comentarios.",
+        "r2": "Resumen: para la tendencia, un lineplot con fechas; para la temporada, un color por año.",
+        "r3": "Boxen para los extremos, heatmap para ver todo de un golpe, y cuidado con el orden que deja pivot."
+      },
+      "sub": {
+        "r1": "Tu reto: suma los pasajeros de cada año y usa .pct_change(). ¿Qué año creció más respecto al anterior, y en qué porcentaje? Y de paso, ¿qué mes fue el más bajo de 1960? Escríbelo en los comentarios.",
+        "r2": "Resumen: para la tendencia, un lineplot con fechas; para la temporada, un color por año.",
+        "r3": "Boxen para los extremos, heatmap para ver todo de un golpe, y cuidado con el orden que deja .pivot()."
+      }
+    },
+    {
+      "id": "cierre",
+      "capitulo": "Cierre",
+      "pantalla": "Tarjeta «FIN DE LA SERIE · Visualización en Python» con cuatro miniaturas reales (una por video de la serie) + AvisoNotebook. Después, la pantalla final «¿Te sirvió?» de 10 s.",
+      "codigo": [],
+      "voz": {
+        "z1": "Con esto termina visualización en Python: de tu primera gráfica a leer doce años en una imagen. Todo el código está en el notebook de Colab, con el link en la descripción. Nos vemos en la siguiente serie."
+      },
+      "sub": {
+        "z1": "Con esto termina Visualización en Python: de tu primera gráfica a leer 12 años en una imagen. Todo el código está en el notebook de Colab, con el link en la descripción. Nos vemos en la siguiente serie."
+      }
+    }
+  ]
+}
