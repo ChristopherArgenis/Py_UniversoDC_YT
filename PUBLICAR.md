@@ -799,10 +799,10 @@ Plantilla por video:
 **Alternativas:** Series de tiempo con Seaborn | Visualización en Python · Tendencias y temporadas | Visualización en Python
 **Publicación:** lista de reproducción «Visualización en Python» (cierra la serie)
 **Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: línea en zigzag → sns.heatmap en 1 línea, en pantalla ≈0:09; intro del logo de Python después del gancho)
-**3D (fondo blanco):** la tabla 12 × 12 como torres con color viridis; julio de 1960 es la cresta (622 mil)
+**3D (fondo blanco):** la tabla 12 × 12 como torres con color viridis; el verano es la cresta cada año y julio de 1960 el máximo (622 mil)
 **Video:** `out/V04-Tiempo.mp4` (3:58, 1920×1080, con la pantalla final de 10 s)
 **Fecha de publicación (calendario):** mar 12 ene 2027
-**Miniatura:** `Mini-V04` · «JULIO SIEMPRE GANA» (logo junto a JULIO, subrayado verde) + heatmap real ✓; mismo acomodo aprobado en Mini-V03
+**Miniatura:** `Mini-V04` · «VERANO SIEMPRE GANA» (logo junto a GANA, subrayado verde) + la serie de tiempo real de 144 meses con el pico de cada año marcado ✓ (siempre julio o agosto: 7 y 5 años, comprobado); mismo acomodo aprobado en Mini-V03
 **Notebook:** Notebook/Visualizacion-Python/04-series-de-tiempo.ipynb (falta merge a main)
 **Datos:** pasajeros aéreos internacionales por mes 1949–1960, en miles (Box y Jenkins, 1976) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/flights.csv
 **Descripción:** `videos/v04-tiempo/descripcion.txt`

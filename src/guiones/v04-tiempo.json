@@ -107,12 +107,12 @@
         "sns.heatmap(tabla, cmap='viridis', annot=True, fmt='d')"
       ],
       "voz": {
-        "h1": "Un heatmap es una tabla donde el color es el número. Imagina cada celda como una torre: hacia mil novecientos sesenta todo sube, y julio es siempre la cresta.",
+        "h1": "Un heatmap es una tabla donde el color es el número. Imagina cada celda como una torre: hacia mil novecientos sesenta todo sube, y el verano es siempre la cresta.",
         "h2": "Para armar la tabla, pivot pone los meses en filas y los años en columnas. Pero cuidado: ordena los meses por orden alfabético, abril, agosto, diciembre.",
         "h3": "Con loc y el orden original los regresas de enero a diciembre, y annot escribe el número en cada celda."
       },
       "sub": {
-        "h1": "Un heatmap es una tabla donde el color es el número. Imagina cada celda como una torre: hacia 1960 todo sube, y julio es siempre la cresta.",
+        "h1": "Un heatmap es una tabla donde el color es el número. Imagina cada celda como una torre: hacia 1960 todo sube, y el verano es siempre la cresta.",
         "h2": "Para armar la tabla, .pivot() pone los meses en filas y los años en columnas. Pero cuidado: ordena los meses por orden alfabético: April, August, December.",
         "h3": "Con .loc[] y el orden original los regresas de enero a diciembre, y annot=True escribe el número en cada celda."
       }

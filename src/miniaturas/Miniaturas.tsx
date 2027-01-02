@@ -1243,23 +1243,23 @@ export const MiniV03: React.FC = () => (
   </FondoLienzo>
 );
 
-// Visualización en Python 4 · series de tiempo: el heatmap real muestra que julio es la cresta cada año.
-// Mismo acomodo aprobado en Mini-V03: bloque de texto y tarjeta con el mismo alto, logo junto a la palabra clave.
+// Visualización en Python 4 · series de tiempo: la línea real de 144 meses con el pico de cada año marcado
+// (siempre julio o agosto: comprobado con el código). Mismo acomodo aprobado en Mini-V03.
 export const MiniV04: React.FC = () => (
   <FondoLienzo foco={[930, 360]} ejes={false}>
     <div style={{ position: "absolute", left: 96, top: 150, height: 424, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 124, lineHeight: 0.9, color: VZ.amarillo, ...CONTORNO_VZ }}>JULIO</div>
-        <div style={{ background: "#0b1a33", borderRadius: 26, padding: 12, border: `4px solid ${VZ.rejilla}66`, boxShadow: "0 16px 40px #000a", display: "flex" }}>
-          <LogoPy alto={86} />
-        </div>
-      </div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 0.9, color: VZ.amarillo, ...CONTORNO_VZ }}>VERANO</div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>SIEMPRE</div>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>GANA</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, lineHeight: 1, color: VZ.tinta, ...CONTORNO_VZ }}>GANA</div>
+          <div style={{ background: "#0b1a33", borderRadius: 22, padding: 10, border: `4px solid ${VZ.rejilla}66`, boxShadow: "0 16px 40px #000a", display: "flex" }}>
+            <LogoPy alto={76} />
+          </div>
+        </div>
         <div style={{ marginTop: 14, width: 250, height: 12, borderRadius: 6, background: VZ.verde }} />
       </div>
     </div>
-    <TarjetaGrafica src="graficas/v04/heatmap.png" ancho={560} marca="bien" style={{ left: 636, top: 150 }} />
+    <TarjetaGrafica src="graficas/v04/mini_serie.png" ancho={540} marca="bien" style={{ left: 660, top: 150 }} />
   </FondoLienzo>
 );
