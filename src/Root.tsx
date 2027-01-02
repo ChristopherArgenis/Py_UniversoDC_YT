@@ -26,7 +26,7 @@ import { V03, V03Seaborn } from "./videos/V03Seaborn";
 import { V04, V04Tiempo } from "./videos/V04Tiempo";
 import { I04, I04Agrupar } from "./videos/I04Agrupar";
 import { I01, I01Limpiar } from "./videos/I01Limpiar";
-import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, MiniN05V2, MiniN05V3, MiniP01, MiniP02, MiniP03, MiniP04, MiniP04A, MiniP04B, MiniP04C, MiniP05A, MiniP05B, MiniP05C, MiniI01A, MiniI01B, MiniI01C, MiniI02A, MiniI02B, MiniI02C, MiniI02D, MiniI03, MiniI03B, MiniI04, MiniPI01, MiniPI02, MiniPI03, MiniPI04, MiniPI05, MiniV01, MiniV02, MiniV03, MiniPlantilla } from "./miniaturas/Miniaturas";
+import { MiniN01, MiniN02, MiniN03, MiniN04A, MiniN04B, MiniN05, MiniN05V1, MiniN05V2, MiniN05V3, MiniP01, MiniP02, MiniP03, MiniP04, MiniP04A, MiniP04B, MiniP04C, MiniP05A, MiniP05B, MiniP05C, MiniI01A, MiniI01B, MiniI01C, MiniI02A, MiniI02B, MiniI02C, MiniI02D, MiniI03, MiniI03B, MiniI04, MiniPI01, MiniPI02, MiniPI03, MiniPI04, MiniPI05, MiniV01, MiniV02, MiniV03, MiniV04, MiniPlantilla } from "./miniaturas/Miniaturas";
 
 // Cada video largo: <Composition id="NN-Nombre"> con la duración que sale de su guion.
 // Cada miniatura: <Still id="Mini-NN-Nombre"> de 1280×720.
@@ -151,6 +151,7 @@ export const RemotionRoot: React.FC = () => (
       <Still id="Mini-V01" component={MiniV01} width={MINI_W} height={MINI_H} />
       <Still id="Mini-V02" component={MiniV02} width={MINI_W} height={MINI_H} />
       <Still id="Mini-V03" component={MiniV03} width={MINI_W} height={MINI_H} />
+      <Still id="Mini-V04" component={MiniV04} width={MINI_W} height={MINI_H} />
     </Folder>
     <Folder name="Miniaturas">
       <Still id="Mini-00-Plantilla" component={MiniPlantilla} width={MINI_W} height={MINI_H} />

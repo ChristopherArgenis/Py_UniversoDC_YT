@@ -793,3 +793,19 @@ Plantilla por video:
 **#:** #python #seaborn #cienciadedatos #visualizaciondedatos
 **Comentario fijado:** 📦 Reto: boxplot del largo de la aleta por especie con hue='sex'. ¿Qué grupo tiene la mediana más alta y en qué especie es mayor la diferencia entre machos y hembras? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: Gentoo · mediana 216 mm · Adelie y Chinstrap se traslapan.)
 **Solución (para responder comentarios):** Gentoo macho, 221 mm · mayor diferencia en Gentoo: 9 mm (221 − 212); Chinstrap 8.5 mm, Adelie 5 mm
+
+## Visualización en Python · 04 · Gráficas de series de tiempo (último de la serie)
+**Título (elegido por el dueño):** Gráficas de series de tiempo | Visualización en Python
+**Alternativas:** Series de tiempo con Seaborn | Visualización en Python · Tendencias y temporadas | Visualización en Python
+**Publicación:** lista de reproducción «Visualización en Python» (cierra la serie)
+**Plantilla:** A con la LEY de apertura y ESTILO 2 (gancho: línea en zigzag → sns.heatmap en 1 línea, en pantalla ≈0:09; intro del logo de Python después del gancho)
+**3D (fondo blanco):** la tabla 12 × 12 como torres con color viridis; julio de 1960 es la cresta (622 mil)
+**Video:** `out/V04-Tiempo.mp4` (3:58, 1920×1080, con la pantalla final de 10 s)
+**Fecha de publicación (calendario):** mar 12 ene 2027
+**Miniatura:** `Mini-V04` · «JULIO SIEMPRE GANA» (logo junto a JULIO, subrayado verde) + heatmap real ✓; mismo acomodo aprobado en Mini-V03
+**Notebook:** Notebook/Visualizacion-Python/04-series-de-tiempo.ipynb (falta merge a main)
+**Datos:** pasajeros aéreos internacionales por mes 1949–1960, en miles (Box y Jenkins, 1976) · https://raw.githubusercontent.com/mwaskom/seaborn-data/master/flights.csv
+**Descripción:** `videos/v04-tiempo/descripcion.txt`
+**#:** #python #seaborn #cienciadedatos #seriesdetiempo
+**Comentario fijado:** ✈️ Reto: suma los pasajeros de cada año y usa pct_change(). ¿Qué año creció más respecto al anterior y en qué porcentaje? ¿Qué mes fue el más bajo de 1960? Escribe tus respuestas aquí abajo 👇 La solución está oculta en el notebook. (Y la del reto del video anterior: Gentoo macho, 221 mm · la mayor diferencia entre sexos también es en Gentoo, 9 mm.)
+**Solución (para responder comentarios):** 1951, +21.8 % respecto a 1950 · el mes más bajo de 1960 fue noviembre, con 390 mil
